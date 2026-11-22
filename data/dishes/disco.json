@@ -1,0 +1,1250 @@
+{
+  "world": "disco",
+  "version": 1,
+  "dishes": [
+    {
+      "id": "disco-001",
+      "world": "disco",
+      "category": "starter",
+      "name": "Mini caprese bites",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 15,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "cherry tomatoes",
+          "qty": 42,
+          "unit": "g"
+        },
+        {
+          "name": "mozzarella pearls",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "basil",
+          "qty": 3,
+          "unit": "g"
+        },
+        {
+          "name": "balsamic glaze",
+          "qty": 2,
+          "unit": "ml"
+        }
+      ],
+      "blurb": "Skewered, one bite, no plates needed."
+    },
+    {
+      "id": "disco-002",
+      "world": "disco",
+      "category": "starter",
+      "name": "Hummus and crudités cups",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "workMin": 20,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 5,
+      "finishAtServing": false,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "hummus",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "carrot",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "cucumber",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "pepper",
+          "qty": 25,
+          "unit": "g"
+        }
+      ],
+      "blurb": "A cup each, so nobody double dips."
+    },
+    {
+      "id": "disco-003",
+      "world": "disco",
+      "category": "starter",
+      "name": "Popcorn bar",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "popcorn kernels",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "oil",
+          "qty": 3,
+          "unit": "ml"
+        },
+        {
+          "name": "sea salt",
+          "qty": 1,
+          "unit": "g"
+        },
+        {
+          "name": "paprika",
+          "qty": 0.2,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Salty, sweet and smoky in paper cones."
+    },
+    {
+      "id": "disco-004",
+      "world": "disco",
+      "category": "starter",
+      "name": "Spiced nuts",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "nuts"
+      ],
+      "workMin": 10,
+      "waitMin": 20,
+      "makeAhead": true,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "mixed nuts",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "honey or maple",
+          "qty": 4,
+          "unit": "g"
+        },
+        {
+          "name": "rosemary",
+          "qty": 0.3,
+          "unit": "g"
+        },
+        {
+          "name": "sea salt",
+          "qty": 0.5,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Roast ahead, bowls on every table."
+    },
+    {
+      "id": "disco-005",
+      "world": "disco",
+      "category": "starter",
+      "name": "Stuffed dates",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy",
+        "nuts"
+      ],
+      "workMin": 20,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 8,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "medjool dates",
+          "qty": 2,
+          "unit": "pcs"
+        },
+        {
+          "name": "goat cheese",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "walnut",
+          "qty": 6,
+          "unit": "g"
+        },
+        {
+          "name": "honey",
+          "qty": 3,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Sweet, salty and gone in seconds."
+    },
+    {
+      "id": "disco-006",
+      "world": "disco",
+      "category": "starter",
+      "name": "Mini falafel with tahini",
+      "kind": "pareve",
+      "diet": [
+        "vegan"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "workMin": 30,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 7,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "falafel mix",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "oil for frying",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "tahini",
+          "qty": 12,
+          "unit": "g"
+        },
+        {
+          "name": "lemon",
+          "qty": 0.1,
+          "unit": "pcs"
+        }
+      ],
+      "blurb": "Crisp outside, bake to reheat."
+    },
+    {
+      "id": "disco-007",
+      "world": "disco",
+      "category": "starter",
+      "name": "Pigs in a blanket",
+      "kind": "meat",
+      "diet": [],
+      "allergens": [
+        "gluten",
+        "eggs"
+      ],
+      "workMin": 25,
+      "waitMin": 10,
+      "makeAhead": true,
+      "costPerGuestILS": 9,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "mini sausages",
+          "qty": 3,
+          "unit": "pcs"
+        },
+        {
+          "name": "puff pastry",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "egg",
+          "qty": 0.1,
+          "unit": "pcs"
+        },
+        {
+          "name": "mustard",
+          "qty": 5,
+          "unit": "g"
+        }
+      ],
+      "blurb": "The retro crowd pleaser."
+    },
+    {
+      "id": "disco-008",
+      "world": "disco",
+      "category": "starter",
+      "name": "Smoked salmon blini",
+      "kind": "fish",
+      "diet": [],
+      "allergens": [
+        "fish",
+        "gluten",
+        "eggs",
+        "dairy"
+      ],
+      "workMin": 25,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 14,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "blini",
+          "qty": 3,
+          "unit": "pcs"
+        },
+        {
+          "name": "smoked salmon",
+          "qty": 35,
+          "unit": "g"
+        },
+        {
+          "name": "cream cheese",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "dill",
+          "qty": 1,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Assemble just before the doors open."
+    },
+    {
+      "id": "disco-009",
+      "world": "disco",
+      "category": "starter",
+      "name": "Mushroom arancini bites",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "dairy"
+      ],
+      "workMin": 45,
+      "waitMin": 20,
+      "makeAhead": true,
+      "costPerGuestILS": 8,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "risotto rice",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "mushroom",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "mozzarella",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "breadcrumbs",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "egg",
+          "qty": 0.2,
+          "unit": "pcs"
+        }
+      ],
+      "blurb": "Freeze raw, fry or bake on the day."
+    },
+    {
+      "id": "disco-010",
+      "world": "disco",
+      "category": "main",
+      "name": "Mini sliders",
+      "kind": "meat",
+      "diet": [],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "sesame"
+      ],
+      "workMin": 40,
+      "waitMin": 15,
+      "makeAhead": false,
+      "costPerGuestILS": 16,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "beef patty",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "slider bun",
+          "qty": 1.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "cheddar",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "pickles",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "sauce",
+          "qty": 12,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Two bites each. Grill at the last minute."
+    },
+    {
+      "id": "disco-011",
+      "world": "disco",
+      "category": "main",
+      "name": "Veggie sliders",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "dairy",
+        "sesame"
+      ],
+      "workMin": 35,
+      "waitMin": 15,
+      "makeAhead": true,
+      "costPerGuestILS": 12,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "bean and beet patty",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "slider bun",
+          "qty": 1.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "cheddar",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "lettuce",
+          "qty": 8,
+          "unit": "g"
+        },
+        {
+          "name": "sauce",
+          "qty": 12,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Same slider, no meat."
+    },
+    {
+      "id": "disco-012",
+      "world": "disco",
+      "category": "main",
+      "name": "Chicken skewers with lime",
+      "kind": "meat",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 30,
+      "waitMin": 120,
+      "makeAhead": true,
+      "costPerGuestILS": 14,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "chicken thigh",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "lime",
+          "qty": 0.3,
+          "unit": "pcs"
+        },
+        {
+          "name": "garlic",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "soy or tamari",
+          "qty": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "skewers",
+          "qty": 2,
+          "unit": "pcs"
+        }
+      ],
+      "blurb": "Marinate the day before, grill on the night."
+    },
+    {
+      "id": "disco-013",
+      "world": "disco",
+      "category": "main",
+      "name": "Mini pizzas",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "workMin": 35,
+      "waitMin": 30,
+      "makeAhead": true,
+      "costPerGuestILS": 10,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "pizza dough",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "tomato sauce",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "mozzarella",
+          "qty": 35,
+          "unit": "g"
+        },
+        {
+          "name": "basil",
+          "qty": 2,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Bake in batches while the music warms up."
+    },
+    {
+      "id": "disco-014",
+      "world": "disco",
+      "category": "main",
+      "name": "Tacos party",
+      "kind": "meat",
+      "diet": [],
+      "allergens": [
+        "gluten"
+      ],
+      "workMin": 45,
+      "waitMin": 30,
+      "makeAhead": false,
+      "costPerGuestILS": 15,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "mini tortillas",
+          "qty": 3,
+          "unit": "pcs"
+        },
+        {
+          "name": "seasoned beef",
+          "qty": 70,
+          "unit": "g"
+        },
+        {
+          "name": "slaw",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "salsa",
+          "qty": 20,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Build-your-own station, easy for guests."
+    },
+    {
+      "id": "disco-015",
+      "world": "disco",
+      "category": "main",
+      "name": "Falafel and pita pockets",
+      "kind": "pareve",
+      "diet": [
+        "vegan"
+      ],
+      "allergens": [
+        "gluten",
+        "sesame"
+      ],
+      "workMin": 35,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 11,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "falafel",
+          "qty": 4,
+          "unit": "pcs"
+        },
+        {
+          "name": "mini pita",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "tahini",
+          "qty": 12,
+          "unit": "g"
+        },
+        {
+          "name": "salad",
+          "qty": 40,
+          "unit": "g"
+        }
+      ],
+      "blurb": "A vegan main that feels like street food."
+    },
+    {
+      "id": "disco-016",
+      "world": "disco",
+      "category": "main",
+      "name": "Mac and cheese cups",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "workMin": 35,
+      "waitMin": 30,
+      "makeAhead": true,
+      "costPerGuestILS": 10,
+      "finishAtServing": true,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "pasta",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "cheddar",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "milk",
+          "qty": 50,
+          "unit": "ml"
+        },
+        {
+          "name": "breadcrumbs",
+          "qty": 5,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Baked in cups so nobody needs a table."
+    },
+    {
+      "id": "disco-017",
+      "world": "disco",
+      "category": "main",
+      "name": "Baked potato wedges with dips",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 20,
+      "waitMin": 40,
+      "makeAhead": true,
+      "costPerGuestILS": 7,
+      "finishAtServing": true,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "potato",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "oil",
+          "qty": 8,
+          "unit": "ml"
+        },
+        {
+          "name": "sour cream dip",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "paprika",
+          "qty": 0.5,
+          "unit": "g"
+        }
+      ],
+      "blurb": "The cheapest way to fill people up."
+    },
+    {
+      "id": "disco-018",
+      "world": "disco",
+      "category": "main",
+      "name": "Sushi platter",
+      "kind": "fish",
+      "diet": [],
+      "allergens": [
+        "fish",
+        "soy"
+      ],
+      "workMin": 50,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 24,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "sushi rice",
+          "qty": 70,
+          "unit": "g"
+        },
+        {
+          "name": "nori",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "salmon or tuna",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "vegetables",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "soy sauce",
+          "qty": 10,
+          "unit": "ml"
+        }
+      ],
+      "blurb": "Order in or roll the day of. Premium."
+    },
+    {
+      "id": "disco-019",
+      "world": "disco",
+      "category": "dessert",
+      "name": "Mini donuts",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "dairy"
+      ],
+      "workMin": 40,
+      "waitMin": 60,
+      "makeAhead": true,
+      "costPerGuestILS": 7,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "donut dough",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "oil for frying",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "sugar and cinnamon",
+          "qty": 8,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Warm and sugared, on a stick if you like."
+    },
+    {
+      "id": "disco-020",
+      "world": "disco",
+      "category": "dessert",
+      "name": "Glitter brownie bites",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "dairy"
+      ],
+      "workMin": 25,
+      "waitMin": 45,
+      "makeAhead": true,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "dark chocolate",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "butter",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "flour",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "sugar",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "egg",
+          "qty": 0.3,
+          "unit": "pcs"
+        }
+      ],
+      "blurb": "Bake the day before. Edible glitter on top."
+    },
+    {
+      "id": "disco-021",
+      "world": "disco",
+      "category": "dessert",
+      "name": "Chocolate dipped strawberries",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 25,
+      "waitMin": 30,
+      "makeAhead": true,
+      "costPerGuestILS": 8,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "strawberries",
+          "qty": 3,
+          "unit": "pcs"
+        },
+        {
+          "name": "dark chocolate",
+          "qty": 20,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Looks expensive, is not."
+    },
+    {
+      "id": "disco-022",
+      "world": "disco",
+      "category": "dessert",
+      "name": "Ice cream sandwich bar",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 20,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 9,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "cookies",
+          "qty": 2,
+          "unit": "pcs"
+        },
+        {
+          "name": "ice cream",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "sprinkles",
+          "qty": 3,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Set out with toppings, let guests build."
+    },
+    {
+      "id": "disco-023",
+      "world": "disco",
+      "category": "dessert",
+      "name": "Cotton candy",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 5,
+      "finishAtServing": true,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "flossing sugar",
+          "qty": 25,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Rent a machine or buy packs. Pure theatre."
+    },
+    {
+      "id": "disco-024",
+      "world": "disco",
+      "category": "dessert",
+      "name": "Mini cheesecake cups",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 30,
+      "waitMin": 240,
+      "makeAhead": true,
+      "costPerGuestILS": 8,
+      "finishAtServing": false,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "cream cheese",
+          "qty": 45,
+          "unit": "g"
+        },
+        {
+          "name": "biscuit base",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "cream",
+          "qty": 20,
+          "unit": "ml"
+        },
+        {
+          "name": "berry jam",
+          "qty": 10,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Make the day before."
+    },
+    {
+      "id": "disco-025",
+      "world": "disco",
+      "category": "drink",
+      "name": "Disco spritz",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 26,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "aperitif",
+          "qty": 80,
+          "unit": "ml"
+        },
+        {
+          "name": "prosecco",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "soda",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "orange",
+          "qty": 0.5,
+          "unit": "pcs"
+        }
+      ],
+      "blurb": "The signature drink."
+    },
+    {
+      "id": "disco-026",
+      "world": "disco",
+      "category": "drink",
+      "name": "Prosecco",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 0,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 23,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "prosecco",
+          "qty": 400,
+          "unit": "ml"
+        }
+      ],
+      "blurb": "Chill it, pour it, done."
+    },
+    {
+      "id": "disco-027",
+      "world": "disco",
+      "category": "drink",
+      "name": "Mojito",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 15,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 22,
+      "finishAtServing": true,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "white rum",
+          "qty": 50,
+          "unit": "ml"
+        },
+        {
+          "name": "lime",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "mint",
+          "qty": 4,
+          "unit": "g"
+        },
+        {
+          "name": "sugar",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "soda",
+          "qty": 80,
+          "unit": "ml"
+        }
+      ],
+      "blurb": "Muddle in batches."
+    },
+    {
+      "id": "disco-028",
+      "world": "disco",
+      "category": "drink",
+      "name": "Mocktail: pink lemonade fizz",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 4,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "lemon",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "raspberry syrup",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "soda",
+          "qty": 200,
+          "unit": "ml"
+        },
+        {
+          "name": "ice",
+          "qty": 1,
+          "unit": "cup"
+        }
+      ],
+      "blurb": "The non-alcohol option, as pretty as the rest."
+    },
+    {
+      "id": "disco-029",
+      "world": "disco",
+      "category": "drink",
+      "name": "Tonic bar",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 15,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "gin or vodka",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "tonic",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "citrus",
+          "qty": 0.2,
+          "unit": "pcs"
+        }
+      ],
+      "blurb": "One bottle, many combinations."
+    },
+    {
+      "id": "disco-030",
+      "world": "disco",
+      "category": "drink",
+      "name": "Sparkling water with fruit",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "sparkling water",
+          "qty": 250,
+          "unit": "ml"
+        },
+        {
+          "name": "sliced fruit",
+          "qty": 15,
+          "unit": "g"
+        }
+      ],
+      "blurb": "Dancing makes people thirsty."
+    }
+  ]
+}
