@@ -1,0 +1,15 @@
+# Just Throw a Party
+
+"Pick a vibe. We did the rest." A party-planning site that sells ideas only: a generated invitation, a menu, a shopping list and a to-do.
+
+## Product decisions (do not reopen without asking)
+- 7 worlds (Italian, Greek, Disco, Café, Garden, Wine, Coquette). The world shows through colour only, never through doodles or polaroids.
+- The budget chosen in step 2 drives the menu. Allergies and special food needs are always visible.
+- One cost number. One WhatsApp button. No RSVP. No task tracking (no checkboxes on to-dos or shopping).
+- Guest page: chip-in only if the host switched it on.
+- Past parties lead to a "the day after" page (not built yet).
+
+## Code
+- React + Vite, hash routing. `src/lib/engine.js` holds cost, menu, shopping and to-do logic. Dish data lives in `data/dishes/<world>.json` (schema: `docs/dish-schema.md`), ingredient pack sizes in `data/catalog.json`.
+- `design/` has the original canvas sources for reference only.
+- State is in localStorage (`jtap2`, 3 h expiry) until there is a backend.

@@ -1,0 +1,441 @@
+{
+  "aisles": [
+    "Produce",
+    "Bakery",
+    "Dairy and eggs",
+    "Meat and fish",
+    "Pantry",
+    "Drinks",
+    "Easy to forget",
+    "Ready-made",
+    "Your dishes"
+  ],
+  "forget": [
+    [
+      "Aluminium foil",
+      "1 roll"
+    ],
+    [
+      "Trash bags",
+      "1 roll"
+    ],
+    [
+      "Paper towels",
+      "1 pack"
+    ],
+    [
+      "Matches or a lighter",
+      "1"
+    ]
+  ],
+  "items": {
+    "Tomatoes": {
+      "aisle": "Produce",
+      "mode": "kg",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Cherry tomatoes": {
+      "aisle": "Produce",
+      "mode": "kg",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Mushrooms": {
+      "aisle": "Produce",
+      "mode": "kg",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Eggplants": {
+      "aisle": "Produce",
+      "mode": "kg",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Lemons": {
+      "aisle": "Produce",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Oranges": {
+      "aisle": "Produce",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Peaches": {
+      "aisle": "Produce",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Garlic": {
+      "aisle": "Produce",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": "head",
+      "packNoun": "head",
+      "basic": false
+    },
+    "Onions": {
+      "aisle": "Produce",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Basil": {
+      "aisle": "Produce",
+      "mode": "bunch",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Rosemary": {
+      "aisle": "Produce",
+      "mode": "bunch",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Mint": {
+      "aisle": "Produce",
+      "mode": "bunch",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Parsley": {
+      "aisle": "Produce",
+      "mode": "bunch",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Thyme": {
+      "aisle": "Produce",
+      "mode": "bunch",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Berries": {
+      "aisle": "Produce",
+      "mode": "pk",
+      "packSize": 250,
+      "packUnit": "g",
+      "packNoun": "punnet",
+      "basic": false
+    },
+    "Baguette": {
+      "aisle": "Bakery",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": "loaf",
+      "packNoun": "loaf",
+      "basic": false
+    },
+    "Savoiardi": {
+      "aisle": "Bakery",
+      "mode": "pk",
+      "packSize": 200,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Puff pastry": {
+      "aisle": "Bakery",
+      "mode": "pk",
+      "packSize": 2,
+      "packUnit": "sheets",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Mascarpone": {
+      "aisle": "Dairy and eggs",
+      "mode": "pk",
+      "packSize": 500,
+      "packUnit": "g",
+      "packNoun": "tub",
+      "basic": false
+    },
+    "Cream": {
+      "aisle": "Dairy and eggs",
+      "mode": "pk",
+      "packSize": 500,
+      "packUnit": "ml",
+      "packNoun": "carton",
+      "basic": false
+    },
+    "Milk": {
+      "aisle": "Dairy and eggs",
+      "mode": "pk",
+      "packSize": 1000,
+      "packUnit": "ml",
+      "packNoun": "carton",
+      "basic": false
+    },
+    "Parmesan": {
+      "aisle": "Dairy and eggs",
+      "mode": "pk",
+      "packSize": 200,
+      "packUnit": "g",
+      "packNoun": "piece",
+      "basic": false
+    },
+    "Eggs": {
+      "aisle": "Dairy and eggs",
+      "mode": "pk",
+      "packSize": 12,
+      "packUnit": null,
+      "packNoun": "tray",
+      "basic": false
+    },
+    "Mozzarella balls": {
+      "aisle": "Dairy and eggs",
+      "mode": "pk",
+      "packSize": 250,
+      "packUnit": "g",
+      "packNoun": "tub",
+      "basic": false
+    },
+    "Butter": {
+      "aisle": "Dairy and eggs",
+      "mode": "pk",
+      "packSize": 200,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Vanilla ice cream": {
+      "aisle": "Dairy and eggs",
+      "mode": "pk",
+      "packSize": 1000,
+      "packUnit": "ml",
+      "packNoun": "tub",
+      "basic": false
+    },
+    "Whole chicken": {
+      "aisle": "Meat and fish",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Sea bass fillets": {
+      "aisle": "Meat and fish",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Tagliatelle": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 500,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Spaghetti": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 500,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Arborio rice": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 1000,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Olives": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 350,
+      "packUnit": "g",
+      "packNoun": "jar",
+      "basic": false
+    },
+    "Gelatin sheets": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 20,
+      "packUnit": "sheets",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Ground coffee": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 250,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Cocoa": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 100,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": false
+    },
+    "Vanilla pod": {
+      "aisle": "Pantry",
+      "mode": "n",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": false
+    },
+    "Capers": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 100,
+      "packUnit": "g",
+      "packNoun": "jar",
+      "basic": false
+    },
+    "Balsamic glaze": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 250,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": false
+    },
+    "Sugar": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 1000,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": true
+    },
+    "Olive oil": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 750,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": true
+    },
+    "Flour": {
+      "aisle": "Pantry",
+      "mode": "pk",
+      "packSize": 1000,
+      "packUnit": "g",
+      "packNoun": "pack",
+      "basic": true
+    },
+    "Salt and pepper": {
+      "aisle": "Pantry",
+      "mode": "one",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": true
+    },
+    "Chili flakes": {
+      "aisle": "Pantry",
+      "mode": "one",
+      "packSize": null,
+      "packUnit": null,
+      "packNoun": null,
+      "basic": true
+    },
+    "Aperol": {
+      "aisle": "Drinks",
+      "mode": "pk",
+      "packSize": 700,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": false
+    },
+    "Prosecco": {
+      "aisle": "Drinks",
+      "mode": "pk",
+      "packSize": 750,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": false
+    },
+    "Soda": {
+      "aisle": "Drinks",
+      "mode": "pk",
+      "packSize": 1500,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": false
+    },
+    "Still water": {
+      "aisle": "Drinks",
+      "mode": "pk",
+      "packSize": 1500,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": false
+    },
+    "Ice": {
+      "aisle": "Drinks",
+      "mode": "pk",
+      "packSize": 2000,
+      "packUnit": "g",
+      "packNoun": "bag",
+      "basic": false
+    },
+    "Limoncello": {
+      "aisle": "Drinks",
+      "mode": "pk",
+      "packSize": 700,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": false
+    },
+    "Tonic": {
+      "aisle": "Drinks",
+      "mode": "pk",
+      "packSize": 1000,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": false
+    },
+    "Elderflower cordial": {
+      "aisle": "Drinks",
+      "mode": "pk",
+      "packSize": 750,
+      "packUnit": "ml",
+      "packNoun": "bottle",
+      "basic": false
+    }
+  }
+}
