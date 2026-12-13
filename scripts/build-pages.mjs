@@ -32,7 +32,6 @@ function tweak(name, t, s) {
     const link = `<a href="#/World${w.id[0].toUpperCase()}${w.id.slice(1)}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;transform:rotate(-2deg)">see the inspiration</a>`;
     t = t.replace(/(Pick this vibe<svg[\s\S]*?<\/svg><\/a>)/, '$1' + link);
   }
-  if (name === 'Piece-2qpu') t = t.split(file(ORIG_BUNT)).join(file(ITALIAN_BUNT_HOME));
   if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
   if (w || name === 'Piece-2qpu') { t = t.replace('width:1440px;height:900px', 'width:1440px;height:840px').replace('<span>© 2026</span>', ''); }
   for (const [k, id] of Object.entries(OLD_STEP_BUNT)) { t = t.split(file(id)).join('/blob/bunt-s-' + k + '.png'); s = s.split(file(id)).join('/blob/bunt-s-' + k + '.png'); }
@@ -62,17 +61,22 @@ function tweak(name, t, s) {
     t = t.replace(/(<div style="margin-top:(?:16|22)px;text-align:center;font-size:16px">(?:New here|Already have))/, g + '$1');
     s = s.replace('renderVals() { return {}; }', "renderVals() { return { google: () => { if (window.__jtapGoogle) window.__jtapGoogle(); } }; }");
   }
-  if (name === 'HomeHow') t = t.replace('left:200px;top:56px;width:1358px', 'left:78px;top:56px;width:1358px');
+  if (name === 'HomeHow') t = t.replace('left:200px;top:56px;width:1358px', 'left:91px;top:56px;width:1358px');
   if (name === 'HomeHow') t = t.replace('id="how" style="width:1440px;height:716px', 'id="how" style="width:1440px;height:840px');
   if (name === 'HomeLoading') t = t.replace('width:1440px;height:760px', 'width:1440px;height:840px').replace('height:664px', 'height:744px');
   if (/^World/.test(name)) t = t.replace(/(id="top" style="width:1440px;height:\d+px;)background:#FBF3E4;/, '$1background:#FBF3E4 radial-gradient(rgba(42,31,26,.14) 1.6px,transparent 1.7px) 0 0 / 26px 26px;');
   // logged-in state: "Hi, name" replaces Log in, and a My parties tab appears
   t = t.replace(/<a href="#\/Login" style="([^"]*)">Log in<\/a>/, (m, st) => '<sc-if value="{{ !uIn }}">' + m + '</sc-if><sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:6px 20px 6px 8px;border:2px solid #2A1F1A;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;background:#FBF3E4;box-shadow:3px 3px 0 #2A1F1A"><span style="width:30px;height:30px;border-radius:50%;background:#F3D057;border:2px solid #2A1F1A;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:15px">{{ uInit }}</span>Hi, {{ uName }}</a></sc-if>');
   t = t.replace(/(<div style="position:absolute;left:50%;top:22px[^>]*>)(<a href="#\/HomeHow")/, '$1<sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:8px 18px;border-radius:999px;display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box">My parties</a></sc-if>$2');
+  t = t.replace(/<a href="#\/HomeHow"[^>]*>How it works<\/a>/g, '');
+  t = t.replace(/(<div style="position:absolute;left:50%;top:22px[^>]*>(?:(?!<div)[\s\S])*?<\/div>)/, (m) => /My parties/.test(m) ? '<sc-if value="{{ uIn }}">' + m + '</sc-if>' : m);
+  t = t.replace(/<div style="position:absolute;left:0;right:0;bottom:0;height:44px;background:#6F9B2B"><div [^>]*><\/div><\/div>/g, '');
+  if (/^World/.test(name)) t = t.split('left:91px;top:-80px').join('left:91px;top:-40px');
+  if (name === 'WorldItalian2') t = t.split(file(ITALIAN_BUNT_HOME)).join(file(ORIG_BUNT)).split('https://pin.it/7IaClXUuB').join('https://www.pinterest.com/justthrowaparty/italian-summer/');
   if (name === 'MyParties') {
     t = t.replace('>N</span>Noa<', '>{{ uInit }}</span>Hi, {{ uName }}<').replace('Hi Noa, here are your parties', 'Hi {{ uName }}, here are your parties');
     t = t.replace(/<sc-if value="\{\{ banner \}\}"[\s\S]*?<\/sc-if>/, '');
-    t = t.replace(/<img src="\{\{ wBunt \}\}"[^>]*scaleX\(-1\)[^>]*>/, '').replace(/<img src="\{\{ wBunt \}\}"[^>]*>/, '<img src="' + file(ORIG_BUNT) + '" alt="" style="position:absolute;left:78px;top:-10px;width:1358px;height:440px;pointer-events:none;z-index:1">');
+    t = t.replace(/<img src="\{\{ wBunt \}\}"[^>]*scaleX\(-1\)[^>]*>/, '').replace(/<img src="\{\{ wBunt \}\}"[^>]*>/, '<img src="' + file(ORIG_BUNT) + '" alt="" style="position:absolute;left:91px;top:-40px;width:1358px;height:440px;pointer-events:none;z-index:1">');
     const a = t.indexOf('<div style="background:#FBF3E4;border:2px solid #2A1F1A;border-radius:16px;box-shadow:4px 4px 0 #2A1F1A;box-sizing:border-box;padding:26px 28px 24px;margin:6px 0 24px">');
     const b = t.indexOf('<div style="display:flex;gap:24px;margin-top:26px;font-size:16px">');
     const btn = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:0 20px;background:#FBF3E4;color:#2A1F1A;font-weight:600;font-size:16px;border:2px solid #2A1F1A;border-radius:999px;box-shadow:2px 2px 0 #2A1F1A;cursor:pointer;text-decoration:none';
@@ -129,6 +133,7 @@ function inspirationPage(raw, w, i) {
   let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
   t = t.split('Italian Summer drawing').join(w.name + ' drawing').split('Italian Summer').join(w.name);
   t = t.split(file('f1348c38d3d9dde8960c4ee0a3625f80')).join(file(w.img));
+  t = t.split(file(ITALIAN_BUNT_HOME)).join(file(ORIG_BUNT));
   t = t.replace(/(<p style="font-size:22px[^>]*>)[^<]*(<\/p>)/, '$1' + w.desc + '$2');
   ['Red-checked invite', 'Antipasti menu', 'Spritz &amp; limoncello list', 'Long-table setup'].forEach((c, k) => { t = t.replace(c, w.chips[k]); });
   // the photo grids (Italian board only) become four mood cards
