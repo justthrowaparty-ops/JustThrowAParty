@@ -73,10 +73,10 @@ function DCRoute() {
   const page = PAGES[name];
   const mob = name.endsWith('M') && name !== 'HomeM' || name === 'HomeM';
   const width = mob ? 390 : 1440;
-  const fit = !mobile && LANDING.has(name);
+  const fit = !mobile && !mob;
   let scale = mob ? Math.min(w / 390, 1.8) : Math.min(w / 1440, 2.2);
   if (!mob && !page) scale = 1;
-  if (fit) scale = Math.max(0.55, Math.min(scale, vh / 840));
+  if (fit) scale = Math.max(0.55, Math.min(w / 1440, vh / 840)); // every desktop page uses the home page's size
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [name]);
   // Pinterest board embeds on the inspiration pages (loaded only where a board is shown)
   useEffect(() => {

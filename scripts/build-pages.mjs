@@ -61,6 +61,8 @@ function tweak(name, t, s) {
     t = t.replace(/(<div style="margin-top:(?:16|22)px;text-align:center;font-size:16px">(?:New here|Already have))/, g + '$1');
     s = s.replace('renderVals() { return {}; }', "renderVals() { return { google: () => { if (window.__jtapGoogle) window.__jtapGoogle(); } }; }");
   }
+  if (name === 'HomeHow') t = t.replace('id="how" style="width:1440px;height:716px', 'id="how" style="width:1440px;height:840px');
+  if (name === 'HomeLoading') t = t.replace('width:1440px;height:760px', 'width:1440px;height:840px').replace('height:664px', 'height:744px');
   // logged-in state: "Hi, name" replaces Log in, and a My parties tab appears
   t = t.replace(/<a href="#\/Login" style="([^"]*)">Log in<\/a>/, (m, st) => '<sc-if value="{{ !uIn }}">' + m + '</sc-if><sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:6px 20px 6px 8px;border:2px solid #2A1F1A;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;background:#FBF3E4;box-shadow:3px 3px 0 #2A1F1A"><span style="width:30px;height:30px;border-radius:50%;background:#F3D057;border:2px solid #2A1F1A;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:15px">{{ uInit }}</span>Hi, {{ uName }}</a></sc-if>');
   t = t.replace(/(<div style="position:absolute;left:50%;top:22px[^>]*>)(<a href="#\/HomeHow")/, '$1<sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:8px 18px;border-radius:999px;display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box">My parties</a></sc-if>$2');
