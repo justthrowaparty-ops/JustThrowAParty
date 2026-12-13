@@ -9,7 +9,37 @@ import { DCPage } from './dc/runtime';
 import PAGES from './dc/pages';
 import Admin from './pages/Admin';
 
-if (typeof window !== 'undefined') window.__jtapGoogle = () => { if (sb) sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }); };
+// ---- sign-in state shared with the canvas pages (they read it through window.__jtapGlobals) ----
+const AUTH = { user: null, rows: null };
+const WNAMES = ['Italian night', 'Greek night', 'Disco night', 'Birthday café', 'Garden party', 'Wine tasting', 'Coquette day'];
+const fmtDay = (iso) => { try { return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return ''; } };
+const userName = (u) => { const n = (u && (u.user_metadata?.full_name || u.user_metadata?.name)) || (u && u.email ? u.email.split('@')[0] : ''); return (n || '').split(' ')[0]; };
+let afterAuth = () => {};
+const loadPlan = (plan, patch) => { try { localStorage.setItem('jtap2', JSON.stringify({ ...(plan || {}), ...(patch || {}), t: Date.now() })); } catch (e) {} };
+if (typeof window !== 'undefined') {
+  window.__jtapGoogle = () => { if (!sb) return; try { sessionStorage.setItem('jtap_go', '1'); } catch (e) {} sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }); };
+  window.__jtapSaveParty = async (P) => {
+    if (!sb || !AUTH.user || !P || !P.pid) return;
+    await sb.from('parties').upsert({ user_id: AUTH.user.id, plan_id: P.pid, world: P.world || 0, party_date: P.date || null, place: P.place || '', guests: P.guests || 0, plan: P }, { onConflict: 'user_id,plan_id' });
+  };
+  window.__jtapGlobals = () => {
+    const name = userName(AUTH.user);
+    const today = new Date().toISOString().slice(0, 10);
+    const rows = AUTH.rows || [];
+    const cards = rows.map((r) => {
+      const past = r.party_date && r.party_date < today;
+      return {
+        kicker: past ? 'last time' : 'coming up',
+        title: WNAMES[r.world] || WNAMES[0],
+        meta: [fmtDay(r.party_date), r.guests ? r.guests + ' guests' : '', r.place].filter(Boolean).join(' · '),
+        openHref: past ? '#/HomeAfter' : '#/HomeStep6', openLabel: past ? 'See how it went' : 'Open my plan',
+        open: () => loadPlan(r.plan),
+        again: () => loadPlan(r.plan, { date: undefined, pid: undefined, t: Date.now() }),
+      };
+    });
+    return { uIn: !!AUTH.user, uName: name, uInit: (name[0] || '').toUpperCase(), parties: cards, noParties: !!AUTH.user && AUTH.rows !== null && !cards.length, logout: () => { if (sb) sb.auth.signOut(); } };
+  };
+}
 
 const HOME = 'Piece-2qpu';
 
@@ -23,7 +53,7 @@ function Stub({ name }) {
   );
 }
 
-const LANDING = new Set(['Piece-2qpu', 'HomeGreek', 'HomeDisco', 'HomeCafe', 'HomeGarden', 'HomeWine', 'HomeCoquette']);
+const LANDING = new Set(['Piece-2qpu', 'HomeGreek', 'HomeDisco', 'HomeCafe', 'HomeGarden', 'HomeWine', 'HomeCoquette', 'Login', 'Signup']);
 const SCALLOP = (/url\('(data:image\/svg[^']*)'\)/.exec(PAGES[HOME].template) || [])[1];
 const useSize = () => {
   const [sz, setSz] = useState([window.innerWidth, window.innerHeight]);
@@ -98,6 +128,31 @@ export default function App() {
     document.addEventListener('click', f);
     return () => document.removeEventListener('click', f);
   }, [nav]);
+  useEffect(() => {
+    if (!sb) return;
+    const refresh = async (session) => {
+      AUTH.user = session ? session.user : null;
+      if (AUTH.user) {
+        try {
+          const P = JSON.parse(localStorage.getItem('jtap2') || '{}');
+          if (P.pid && window.__jtapSaveParty) await window.__jtapSaveParty(P);
+        } catch (e) {}
+        const { data } = await sb.from('parties').select('*').order('party_date', { ascending: true });
+        const today = new Date().toISOString().slice(0, 10);
+        const rows = data || [];
+        AUTH.rows = [...rows.filter((r) => !r.party_date || r.party_date >= today), ...rows.filter((r) => r.party_date && r.party_date < today).reverse()];
+      } else AUTH.rows = null;
+      bump((x) => x + 1);
+    };
+    sb.auth.getSession().then(({ data }) => refresh(data.session));
+    const { data: sub } = sb.auth.onAuthStateChange((ev, session) => {
+      refresh(session);
+      if (ev === 'SIGNED_IN') { try { if (sessionStorage.getItem('jtap_go')) { sessionStorage.removeItem('jtap_go'); nav('/MyParties'); } } catch (e) {} }
+      if (ev === 'SIGNED_OUT') nav('/');
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+  useEffect(() => { if (AUTH.user && (loc.pathname === '/Login' || loc.pathname === '/Signup')) nav('/MyParties', { replace: true }); }, [loc.pathname, AUTH.user]);
   useEffect(() => { if (!started) { started = true; startTracking(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
   useEffect(() => {
     if (loc.pathname.startsWith('/admin')) return;

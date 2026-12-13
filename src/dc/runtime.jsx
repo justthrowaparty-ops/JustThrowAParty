@@ -135,7 +135,7 @@ export function DCPage({ page }) {
   const compiled = useMemo(() => load(page), [page]);
   const inst = useRef(null);
   if (!inst.current) { inst.current = new compiled.Component({}); inst.current._host = force; }
-  const vals = inst.current.renderVals();
+  const vals = Object.assign({}, window.__jtapGlobals ? window.__jtapGlobals() : {}, inst.current.renderVals());
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: compiled.css }} />

@@ -50,3 +50,23 @@ grant insert on events to anon, authenticated;
 grant select on events, admins to authenticated;
 grant usage, select on all sequences in schema public to anon, authenticated;
 grant execute on function is_admin() to anon, authenticated;
+
+
+-- Saved parties (one row per plan, owned by the signed-in user)
+create table if not exists parties (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  plan_id text not null,
+  world int not null default 0,
+  party_date date,
+  place text not null default '',
+  guests int not null default 0,
+  plan jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (user_id, plan_id)
+);
+alter table parties enable row level security;
+drop policy if exists parties_own on parties;
+create policy parties_own on parties for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update, delete on parties to authenticated;
