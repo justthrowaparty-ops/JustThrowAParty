@@ -1,0 +1,43 @@
+-- Run once in Supabase: SQL Editor -> paste -> Run. Safe to re-run.
+create table if not exists worlds (
+  id text primary key, name text not null, night text not null, acc text not null, rgb text not null,
+  pat text not null default 'p', cap text default '', cheer text default '', "table" text default '', lead text default '',
+  sort int default 100, active boolean default true, created_at timestamptz default now()
+);
+create table if not exists dishes (
+  id text primary key, world text not null references worlds(id) on update cascade,
+  category text not null check (category in ('starter','main','dessert','drink')),
+  name text not null, kind text not null default 'pareve' check (kind in ('dairy','meat','fish','pareve')),
+  diet text[] default '{}', allergens text[] default '{}',
+  work_min int default 0, wait_min int default 0, make_ahead boolean default false,
+  cost_per_guest numeric not null default 0, finish_at_serving boolean default false,
+  serving_style text default 'plate', ingredients jsonb default '[]', steps jsonb default '[]',
+  blurb text default '', active boolean default true, created_at timestamptz default now()
+);
+create table if not exists events (
+  id bigint generated always as identity primary key, created_at timestamptz default now(),
+  session_id text not null, name text not null, path text, label text, world text, props jsonb default '{}'
+);
+create index if not exists events_created on events (created_at desc);
+create table if not exists admins (email text primary key);
+
+create or replace function is_admin() returns boolean language sql security definer stable as $$
+  select exists (select 1 from admins where lower(email) = lower(coalesce(auth.jwt() ->> 'email', '')))
+$$;
+
+alter table worlds enable row level security;
+alter table dishes enable row level security;
+alter table events enable row level security;
+alter table admins enable row level security;
+
+drop policy if exists worlds_read on worlds;  create policy worlds_read on worlds for select using (active or is_admin());
+drop policy if exists worlds_admin on worlds; create policy worlds_admin on worlds for all using (is_admin()) with check (is_admin());
+drop policy if exists dishes_read on dishes;  create policy dishes_read on dishes for select using (active or is_admin());
+drop policy if exists dishes_admin on dishes; create policy dishes_admin on dishes for all using (is_admin()) with check (is_admin());
+-- anyone may add an event, only admins may read them
+drop policy if exists events_insert on events; create policy events_insert on events for insert with check (length(name) < 80 and length(session_id) < 64);
+drop policy if exists events_read on events;   create policy events_read on events for select using (is_admin());
+drop policy if exists admins_read on admins;   create policy admins_read on admins for select using (is_admin());
+
+-- Add yourself as admin (change the email, run once):
+-- insert into admins (email) values ('you@example.com') on conflict do nothing;

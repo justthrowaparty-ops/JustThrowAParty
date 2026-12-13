@@ -13,3 +13,8 @@
 - React + Vite, hash routing. `src/lib/engine.js` holds cost, menu, shopping and to-do logic. Dish data lives in `data/dishes/<world>.json` (schema: `docs/dish-schema.md`), ingredient pack sizes in `data/catalog.json`.
 - `design/` has the original canvas sources for reference only.
 - State is in localStorage (`jtap2`, 3 h expiry) until there is a backend.
+
+## Data and analytics
+- Supabase holds worlds, dishes and events (`supabase/schema.sql`). Without env vars the site uses the bundled JSON in `data/` and still works.
+- Own analytics in `src/lib/track.js`; admin page `#/admin` (magic-link login, `admins` table).
+- A world with no dishes shows "Menu coming soon" and cannot be picked.

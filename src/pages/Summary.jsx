@@ -19,7 +19,7 @@ export default function Summary({ P, reset }) {
       <div className="card" style={{ background: 'rgba(243,208,87,.35)' }}>
         <div className="cost"><b>{costLine(P)}</b></div><p className="sub" style={{ margin: '6px 0 0', fontSize: 14 }}>{budgetNote(P)}</p>
       </div>
-      <p><a className="btn" href={'https://wa.me/?text=' + encodeURIComponent(msg)} target="_blank" rel="noreferrer">Send on WhatsApp</a></p>
+      <p><a className="btn" data-track="whatsapp_share" href={'https://wa.me/?text=' + encodeURIComponent(msg)} target="_blank" rel="noreferrer">Send on WhatsApp</a></p>
       <div className="tabs" role="tablist">{[['plan', 'Plan'], ['shop', 'Shopping'], ['menu', 'Menu']].map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{l}</button>)}</div>
       {tab === 'plan' && <div className="card todo"><h3>to do</h3><p className="sub" style={{ fontSize: 14 }}>Slow dishes first, everything done before guests arrive.</p>{todoOf(P).map((g) => <div key={g.when}><b>{g.when}</b><ul>{g.items.map((x, i) => <li key={i}>{x}</li>)}</ul></div>)}</div>}
       {tab === 'shop' && <div className="card">{shopAisles().map((a) => { const L = items.filter((x) => x.a === a); if (!L.length) return null; return (<div key={a}><div className="sec" style={{ fontSize: 20 }}>{a}</div>{L.map((x) => <div key={x.id} className="dish"><div><b>{x.n}</b>{x.basic && <span className="pill">you probably have it</span>}<small>{x.d.join(', ')}</small></div><span>{x.q}</span></div>)}</div>); })}</div>}
