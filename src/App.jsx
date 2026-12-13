@@ -23,7 +23,9 @@ if (typeof window !== 'undefined') {
     await sb.from('parties').upsert({ user_id: AUTH.user.id, plan_id: P.pid, world: P.world || 0, party_date: P.date || null, place: P.place || '', guests: P.guests || 0, plan: P }, { onConflict: 'user_id,plan_id' });
   };
   window.__jtapGlobals = () => {
-    const name = userName(AUTH.user);
+    let hint = null; try { hint = JSON.parse(localStorage.getItem('jtap_u') || 'null'); } catch (e) {}
+    const showHint = !AUTH.ready && !!hint;
+    const name = AUTH.user ? userName(AUTH.user) : showHint ? hint.n : '';
     const today = new Date().toISOString().slice(0, 10);
     const rows = AUTH.rows || [];
     const cards = rows.map((r) => {
@@ -37,7 +39,7 @@ if (typeof window !== 'undefined') {
         again: () => loadPlan(r.plan, { date: undefined, pid: undefined, t: Date.now() }),
       };
     });
-    return { uIn: !!AUTH.user, uName: name, uInit: (name[0] || '').toUpperCase(), parties: cards, noParties: !!AUTH.user && AUTH.rows !== null && !cards.length, logout: () => { if (sb) sb.auth.signOut(); } };
+    return { uIn: !!AUTH.user || showHint, uName: name, uInit: (name[0] || '').toUpperCase(), parties: cards, noParties: !!AUTH.user && AUTH.rows !== null && !cards.length, logout: () => { if (sb) sb.auth.signOut(); } };
   };
 }
 
@@ -167,6 +169,7 @@ export default function App() {
         const rows = data || [];
         AUTH.rows = [...rows.filter((r) => !r.party_date || r.party_date >= today), ...rows.filter((r) => r.party_date && r.party_date < today).reverse()];
       } else AUTH.rows = null;
+      try { if (AUTH.user) localStorage.setItem('jtap_u', JSON.stringify({ n: userName(AUTH.user) })); else localStorage.removeItem('jtap_u'); } catch (e) {}
       AUTH.ready = true;
       bump((x) => x + 1);
     };

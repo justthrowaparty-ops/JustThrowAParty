@@ -21,13 +21,14 @@ function tweak(name, t, s) {
   // no footer tagline, no "All vibes" in the nav
   t = t.replace(/<span>Just Throw a Party · Pick a vibe\. We did the rest\.<\/span>/g, '<span></span>');
   t = t.replace(/<a [^>]*>All vibes<\/a>/g, '');
+  t = t.replace(/<a [^>]*>FAQ<\/a>/g, '');
+  if (name === 'WorldItalian2') t = t.split('#/HomeGreek').join('#/WorldGreek');
   t = t.replace(/#\/HomeO3/g, '#/Piece-2qpu');
   t = t.replace(/(<a href="[^"]*" style="position:absolute;left:56px;top:22px[^>]*>(?:<svg[\s\S]*?<\/svg>))All vibes/, '$1Back');
   t = t.replace(/Next: [^<.]*\./g, '');
   // bunting in the colours of each world; a "see the inspiration" link on every vibe
   const w = WLD.find((x) => x.page === name);
   if (w) {
-    t = t.split(file(ORIG_BUNT)).join('/blob/bunt-h-' + w.id + '.png');
     const link = `<a href="#/World${w.id[0].toUpperCase()}${w.id.slice(1)}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;transform:rotate(-2deg)">see the inspiration</a>`;
     t = t.replace(/(Pick this vibe<svg[\s\S]*?<\/svg><\/a>)/, '$1' + link);
   }
@@ -71,6 +72,7 @@ function tweak(name, t, s) {
   if (name === 'MyParties') {
     t = t.replace('>N</span>Noa<', '>{{ uInit }}</span>Hi, {{ uName }}<').replace('Hi Noa, here are your parties', 'Hi {{ uName }}, here are your parties');
     t = t.replace(/<sc-if value="\{\{ banner \}\}"[\s\S]*?<\/sc-if>/, '');
+    t = t.replace(/<img src="\{\{ wBunt \}\}"[^>]*scaleX\(-1\)[^>]*>/, '').replace(/<img src="\{\{ wBunt \}\}"[^>]*>/, '<img src="' + file(ORIG_BUNT) + '" alt="" style="position:absolute;left:78px;top:-10px;width:1358px;height:440px;pointer-events:none;z-index:1">');
     const a = t.indexOf('<div style="background:#FBF3E4;border:2px solid #2A1F1A;border-radius:16px;box-shadow:4px 4px 0 #2A1F1A;box-sizing:border-box;padding:26px 28px 24px;margin:6px 0 24px">');
     const b = t.indexOf('<div style="display:flex;gap:24px;margin-top:26px;font-size:16px">');
     const btn = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:0 20px;background:#FBF3E4;color:#2A1F1A;font-weight:600;font-size:16px;border:2px solid #2A1F1A;border-radius:999px;box-shadow:2px 2px 0 #2A1F1A;cursor:pointer;text-decoration:none';
@@ -78,6 +80,7 @@ function tweak(name, t, s) {
     const empty = `<sc-if value="{{ noParties }}"><div style="background:#FBF3E4;border:2px solid #2A1F1A;border-radius:16px;box-shadow:4px 4px 0 #2A1F1A;padding:26px 28px;margin:6px 4px 20px"><div style="font-family:'Gloock',serif;font-size:34px;line-height:1.05">No parties yet</div><div style="font-size:17px;margin-top:6px">Plan one and it will wait for you here.</div></div></sc-if>`;
     const fresh = `<a href="#/Piece-2qpu" style="display:block;border:2px dashed #2A1F1A;border-radius:16px;padding:20px 24px;margin:6px 4px 0;color:#2A1F1A;text-decoration:none"><div style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#B3202A;margin:0 0 6px">something new</div><div style="font-family:'Gloock',serif;font-size:28px;line-height:1.1">Plan a new party</div><div style="font-size:16px;margin-top:4px">Pick a vibe, we do the rest.</div></a>`;
     if (a > 0 && b > a) t = t.slice(0, a) + '<div style="max-height:560px;overflow:auto;padding:2px">' + card + empty + fresh + '</div>' + t.slice(b);
+    t = t.replace('left:170px;top:28px;width:1100px;bottom:60px', 'left:170px;top:98px;width:1100px;bottom:60px').replace('position:absolute;left:214px;top:84px;width:1012px', 'position:absolute;left:214px;top:154px;width:1012px');
     s = s.replace('this.state = { P: loadP(), banner: true }', 'this.state = { P: Object.assign(loadP(), { world: 0 }), banner: false }');
     t = t.replace(/<a href="#" style="[^"]*">Account<\/a>/, '').replace(/<a href="#\/Login" style="([^"]*)">Log out<\/a>/, '<a href="#/" onClick="{{ logout }}" style="$1">Log out</a>');
   }
@@ -119,27 +122,25 @@ const ORIG_BUNT = 'bc184ff2e33f0665a4f770661f0f33a9';
 const file = (id) => '/blob/' + blobs[id];
 
 const SEC_TITLE = { mood: 'the feeling', 'table-setup': 'the table', food: 'the food' };
-const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${acc}">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug}/" data-w="1300" style="min-height:420px"></div>`;
+const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug}/" data-w="1300" style="min-height:420px"></div>`;
 const SECS = { greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'] };
 function inspirationPage(raw, w, i) {
   const nxt = WLD[(i + 1) % WLD.length];
   let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
-  t = t.split('#B3202A').join(w.acc);
   t = t.split('Italian Summer drawing').join(w.name + ' drawing').split('Italian Summer').join(w.name);
   t = t.split(file('f1348c38d3d9dde8960c4ee0a3625f80')).join(file(w.img));
-  t = t.split(file(ITALIAN_BUNT_HOME)).join('/blob/bunt-h-' + w.id + '.png');
   t = t.replace(/(<p style="font-size:22px[^>]*>)[^<]*(<\/p>)/, '$1' + w.desc + '$2');
   ['Red-checked invite', 'Antipasti menu', 'Spritz &amp; limoncello list', 'Long-table setup'].forEach((c, k) => { t = t.replace(c, w.chips[k]); });
   // the photo grids (Italian board only) become four mood cards
   const a = t.indexOf('<div style="padding:50px 56px 0">'), b = t.indexOf('<div style="position:sticky;bottom:64px');
   const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:5px 5px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && w.id !== 'garden' && w.id !== 'wine' && w.id !== 'coquette' ? '#FBF3E4' : '#2A1F1A'};display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:240px;box-sizing:border-box;font-family:'Gloock',serif;font-size:34px;line-height:1.1">${txt}</div>`;
   const boardBlock = `<div style="padding:50px 56px 0">${(SECS[w.id] || []).map((sl, k) => secHtml(w.acc, sl, w.board, k === 0)).join('')}</div>`;
-  const mood0 = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 26px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${w.acc}">the feeling</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">${w.mood.map(card).join('')}</div>`;
+  const mood0 = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 26px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">the feeling</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">${w.mood.map(card).join('')}</div>`;
   const mood = w.board ? boardBlock : mood0;
   t = t.slice(0, a) + mood + t.slice(b);
   // pinterest block, next vibe
   if (w.board) t = t.replace('https://pin.it/7IaClXUuB', w.board).replace('Open the full board on Pinterest', 'Open the board on Pinterest'); else t = t.replace(/<div style="max-width:560px">.*?<\/a><\/div>(<div style="text-align:right)/s, '<div></div>$1');
-  t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join(nxt.page + '.dc.html');
+  t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join('World' + nxt.id[0].toUpperCase() + nxt.id.slice(1) + '.dc.html');
   t = t.replace(/(<a href=")HomeO3\.dc\.html(" style="position:absolute;left:56px;top:22px)/, '$1' + w.page + '.dc.html$2');
   t = t.replace(/height:2080px/, 'height:' + (w.board ? 1250 + 600 * (SECS[w.id] || []).length : 1620) + 'px');
   return t;
