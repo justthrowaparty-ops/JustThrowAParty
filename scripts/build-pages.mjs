@@ -14,7 +14,7 @@ function dateVals(P) {
   const d = new Date((P.date || nextSat()) + 'T12:00:00');
   const dm = d.getDate() + ' ' + __MON[d.getMonth()];
   const place = (P.place || '').trim() || 'My place';
-  return { dateIso: __iso(d), dateMin: __iso(new Date()), dateShort: __DAY[d.getDay()].slice(0, 3) + ', ' + d.getDate() + ' ' + __MON[d.getMonth()].slice(0, 3), dateLong: __DAY[d.getDay()] + ' ' + dm, dateFull: dm + ' ' + d.getFullYear(), dateStack: d.getDate() + '\\n' + __MON[d.getMonth()].toLowerCase() + '\\n' + d.getFullYear(), dateLow: (dm + ' ' + d.getFullYear()).toLowerCase(), placeTxt: place, placeLow: place.toLowerCase() };
+  return { dateIso: __iso(d), dateMin: __iso(new Date()), dateShort: __DAY[d.getDay()].slice(0, 3) + ', ' + d.getDate() + ' ' + __MON[d.getMonth()].slice(0, 3), dateLong: __DAY[d.getDay()] + ' ' + dm, dateFull: dm + ' ' + d.getFullYear(), dateStack: d.getDate() + '\\n' + __MON[d.getMonth()].toLowerCase() + '\\n' + d.getFullYear(), dateLow: (dm + ' ' + d.getFullYear()).toLowerCase(), tStart: Math.min(56, Math.floor(560 / ((10 + (WORLDS[P.world] || '').length) * 0.47))), tLoad: Math.min(52, Math.floor(640 / ((15 + (WORLDS[P.world] || '').length) * 0.47))), tReady: Math.min(64, Math.floor(700 / ((14 + (WORLDS[P.world] || '').length) * 0.47))), placeTxt: place, placeLow: place.toLowerCase() };
 }
 `;
 function tweak(name, t, s) {
@@ -35,6 +35,14 @@ function tweak(name, t, s) {
   if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
   if (w || name === 'Piece-2qpu') { t = t.replace('width:1440px;height:900px', 'width:1440px;height:840px').replace('<span>© 2026</span>', ''); }
   for (const [k, id] of Object.entries(OLD_STEP_BUNT)) { t = t.split(file(id)).join('/blob/bunt-s-' + k + '.png'); s = s.split(file(id)).join('/blob/bunt-s-' + k + '.png'); }
+  t = t.replace(/font-size:56px;line-height:1;letter-spacing:-\.02em;margin:0">Plan your/, 'font-size:{{ tStart }}px;line-height:1;letter-spacing:-.02em;margin:0;white-space:nowrap">Plan your');
+  t = t.replace(/font-size:52px;line-height:1;letter-spacing:-\.02em;margin:0">Cooking up/, 'font-size:{{ tLoad }}px;line-height:1;letter-spacing:-.02em;margin:0;white-space:nowrap">Cooking up');
+  t = t.replace(/font-size:64px;line-height:1;letter-spacing:-\.02em;margin:0 0 12px">Your \{\{ party \}\} is ready/, 'font-size:{{ tReady }}px;line-height:1;letter-spacing:-.02em;margin:0 0 12px;white-space:nowrap">Your {{ party }} is ready');
+  const WIDX = { WorldItalian2: 0, WorldItalian2M: 0, WorldGreek: 1, WorldDisco: 2, WorldCafe: 3, WorldGarden: 4, WorldWine: 5, WorldCoquette: 6 };
+  if (name in WIDX) {
+    t = t.replace(/<a class="cta" href="#\/HomeStart"/g, '<a class="cta" onClick="{{ pick }}" href="#/HomeStart"');
+    s = s.replace('renderVals() { return {}; }', "renderVals() { return { pick: () => { try { localStorage.setItem('jtap2', JSON.stringify({ world: " + WIDX[name] + ", t: Date.now() })); } catch (e) {} } }; }");
+  }
   // date + place come from the plan
   t = t.replace(/Saturday 14 June/g, '{{ dateLong }}').replace(/14 June 2026/g, '{{ dateFull }}').replace(/14 june 2026/g, '{{ dateLow }}').replace(/my house, tlv/g, '{{ placeLow }}');
   t = t.replace(/14\njune\n2026/g, '{{ dateStack }}');
@@ -48,13 +56,13 @@ function tweak(name, t, s) {
 }
 
 const WLD = [
-  { id: 'greek', page: 'HomeGreek', name: 'Greek Summer', acc: '#2F5DA8', img: 'f8f19836c6920e04d905afeece6c8479', chips: ['Whitewash invite', 'Meze menu', 'Ouzo &amp; wine list', 'Blue-and-white table'],
+  { id: 'greek', board: 'https://www.pinterest.com/justthrowaparty/greek-summer/', page: 'HomeGreek', name: 'Greek Summer', acc: '#2F5DA8', img: 'f8f19836c6920e04d905afeece6c8479', chips: ['Whitewash invite', 'Meze menu', 'Ouzo &amp; wine list', 'Blue-and-white table'],
     desc: 'Sun on whitewashed walls, plates in the middle of the table and a lunch that quietly turns into dinner. Everyone reaches, everyone shares.', mood: ['whitewashed walls', 'one very long lunch', 'blue shutters', 'plates to share'] },
-  { id: 'disco', page: 'HomeDisco', name: 'Disco Night', acc: '#161319', img: '2534d7fed16a6544f3fc51401c81c4ac', chips: ['Glitter invite', 'Playlist starter', 'Mocktail &amp; cocktail menu', 'Mirror-ball decor list'],
+  { id: 'disco', board: 'https://www.pinterest.com/justthrowaparty/disco-night/', page: 'HomeDisco', name: 'Disco Night', acc: '#161319', img: '2534d7fed16a6544f3fc51401c81c4ac', chips: ['Glitter invite', 'Playlist starter', 'Mocktail &amp; cocktail menu', 'Mirror-ball decor list'],
     desc: 'Lights down, volume up. Small bites you can eat with one hand, drinks that keep up, and a dance floor in the living room.', mood: ['mirror ball', 'one hand, one bite', 'silver and wine red', 'last song at midnight'] },
   { id: 'cafe', page: 'HomeCafe', name: 'Birthday Café', acc: '#522B1A', img: 'eadef097d819afd71d781a357350d88c', chips: ['Cherry-red invite', 'Brunch menu', 'Pastry shopping list', 'Coffee-bar setup'],
     desc: 'Pastries first, candles later. A birthday that feels like the best corner table at your favourite café.', mood: ['warm croissants', 'iced coffee, red straw', 'candles later', 'the corner table'] },
-  { id: 'garden', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
+  { id: 'garden', board: 'https://www.pinterest.com/justthrowaparty/garden-party/', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
     desc: 'Golden hour, lemonade in jugs and string lights coming on as the sun goes down. Shoes optional.', mood: ['golden hour', 'a jug of lemonade', 'wildflowers in a vase', 'bare feet'] },
   { id: 'wine', page: 'HomeWine', name: 'Wine Tasting', acc: '#C99A12', img: '911a1fefa771dd356280094c8144c3c6', chips: ['Cork-stamped invite', 'Tasting menu', 'Cheese-board list', 'Glass &amp; pairing setup'],
     desc: 'A few good bottles, a plate built around every glass, and a table full of people pretending to taste cherry.', mood: ['a few good bottles', 'swirl and sip', 'cheese, always', 'pretend to taste cherry'] },
@@ -78,10 +86,12 @@ function inspirationPage(raw, w, i) {
   // the photo grids (Italian board only) become four mood cards
   const a = t.indexOf('<div style="padding:50px 56px 0">'), b = t.indexOf('<div style="position:sticky;bottom:64px');
   const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:5px 5px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && w.id !== 'garden' && w.id !== 'wine' && w.id !== 'coquette' ? '#FBF3E4' : '#2A1F1A'};display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:240px;box-sizing:border-box;font-family:'Gloock',serif;font-size:34px;line-height:1.1">${txt}</div>`;
-  const mood = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 26px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${w.acc}">the feeling</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">${w.mood.map(card).join('')}</div>`;
+  const boardBlock = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${w.acc}">the board</span></div><div class="pinslot" data-href="${w.board}" data-w="1300" style="min-height:420px"></div></div>`;
+  const mood0 = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 26px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${w.acc}">the feeling</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">${w.mood.map(card).join('')}</div>`;
+  const mood = w.board ? boardBlock : mood0;
   t = t.slice(0, a) + mood + t.slice(b);
   // pinterest block, next vibe
-  t = t.replace(/<div style="max-width:560px">.*?<\/a><\/div>(<div style="text-align:right)/s, '<div></div>$1');
+  if (w.board) t = t.replace('https://pin.it/7IaClXUuB', w.board).replace('Open the full board on Pinterest', 'Open the board on Pinterest'); else t = t.replace(/<div style="max-width:560px">.*?<\/a><\/div>(<div style="text-align:right)/s, '<div></div>$1');
   t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join(nxt.page + '.dc.html');
   t = t.replace(/(<a href=")HomeO3\.dc\.html(" style="position:absolute;left:56px;top:22px)/, '$1' + w.page + '.dc.html$2');
   t = t.replace(/height:2080px/, 'height:1620px');

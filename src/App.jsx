@@ -46,6 +46,23 @@ function DCRoute() {
   if (!mob && !page) scale = 1;
   if (fit) scale = Math.max(0.55, Math.min(scale, vh / 840));
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [name]);
+  // Pinterest board embeds on the inspiration pages (loaded only where a board is shown)
+  useEffect(() => {
+    const slots = Array.from(document.querySelectorAll('.pinslot'));
+    if (!slots.length) return;
+    const go = () => {
+      slots.forEach((el) => {
+        if (el.firstChild) return;
+        const a = document.createElement('a');
+        a.setAttribute('data-pin-do', 'embedBoard'); a.setAttribute('data-pin-board-width', el.dataset.w || '1200');
+        a.setAttribute('data-pin-scale-height', '360'); a.setAttribute('data-pin-scale-width', '115'); a.href = el.dataset.href;
+        el.appendChild(a);
+      });
+      if (window.PinUtils) window.PinUtils.build();
+    };
+    if (window.PinUtils) go();
+    else { const sc = document.createElement('script'); sc.async = true; sc.src = 'https://assets.pinterest.com/js/pinit.js'; sc.onload = go; document.body.appendChild(sc); }
+  }, [name]);
   if (!page) return <Stub name={name} />;
   const board = <div className="dcfade" style={{ width, zoom: scale, flex: 'none' }}><DCPage key={name} page={page} /></div>;
   if (!fit) return <div style={{ width: width * scale, margin: '0 auto', overflowX: 'clip' }}>{board}</div>;
