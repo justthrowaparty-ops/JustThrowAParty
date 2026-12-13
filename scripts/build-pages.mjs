@@ -14,13 +14,27 @@ function dateVals(P) {
   const d = new Date((P.date || nextSat()) + 'T12:00:00');
   const dm = d.getDate() + ' ' + __MON[d.getMonth()];
   const place = (P.place || '').trim() || 'My place';
-  return { dateIso: __iso(d), dateMin: __iso(new Date()), dateShort: __DAY[d.getDay()].slice(0, 3) + ', ' + dm, dateLong: __DAY[d.getDay()] + ' ' + dm, dateFull: dm + ' ' + d.getFullYear(), dateStack: d.getDate() + '\\n' + __MON[d.getMonth()].toLowerCase() + '\\n' + d.getFullYear(), dateLow: (dm + ' ' + d.getFullYear()).toLowerCase(), placeTxt: place, placeLow: place.toLowerCase() };
+  return { dateIso: __iso(d), dateMin: __iso(new Date()), dateShort: __DAY[d.getDay()].slice(0, 3) + ', ' + d.getDate() + ' ' + __MON[d.getMonth()].slice(0, 3), dateLong: __DAY[d.getDay()] + ' ' + dm, dateFull: dm + ' ' + d.getFullYear(), dateStack: d.getDate() + '\\n' + __MON[d.getMonth()].toLowerCase() + '\\n' + d.getFullYear(), dateLow: (dm + ' ' + d.getFullYear()).toLowerCase(), placeTxt: place, placeLow: place.toLowerCase() };
 }
 `;
 function tweak(name, t, s) {
   // no footer tagline, no "All vibes" in the nav
   t = t.replace(/<span>Just Throw a Party · Pick a vibe\. We did the rest\.<\/span>/g, '<span></span>');
   t = t.replace(/<a [^>]*>All vibes<\/a>/g, '');
+  t = t.replace(/#\/HomeO3/g, '#/Piece-2qpu');
+  t = t.replace(/(<a href="[^"]*" style="position:absolute;left:56px;top:22px[^>]*>(?:<svg[\s\S]*?<\/svg>))All vibes/, '$1Back');
+  t = t.replace(/Next: [^<.]*\./g, '');
+  // bunting in the colours of each world; a "see the inspiration" link on every vibe
+  const w = WLD.find((x) => x.page === name);
+  if (w) {
+    t = t.split(file(ORIG_BUNT)).join('/blob/bunt-h-' + w.id + '.png');
+    const link = `<a href="#/World${w.id[0].toUpperCase()}${w.id.slice(1)}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:${w.acc};text-decoration-thickness:3px;transform:rotate(-2deg)">see the inspiration</a>`;
+    t = t.replace(/(Pick this vibe<svg[\s\S]*?<\/svg><\/a>)/, '$1' + link);
+  }
+  if (name === 'Piece-2qpu') t = t.split(file(ORIG_BUNT)).join(file(ITALIAN_BUNT_HOME));
+  if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
+  if (w || name === 'Piece-2qpu') { t = t.replace('width:1440px;height:900px', 'width:1440px;height:840px').replace('<span>© 2026</span>', ''); }
+  for (const [k, id] of Object.entries(OLD_STEP_BUNT)) { t = t.split(file(id)).join('/blob/bunt-s-' + k + '.png'); s = s.split(file(id)).join('/blob/bunt-s-' + k + '.png'); }
   // date + place come from the plan
   t = t.replace(/Saturday 14 June/g, '{{ dateLong }}').replace(/14 June 2026/g, '{{ dateFull }}').replace(/14 june 2026/g, '{{ dateLow }}').replace(/my house, tlv/g, '{{ placeLow }}');
   t = t.replace(/14\njune\n2026/g, '{{ dateStack }}');
@@ -32,6 +46,48 @@ function tweak(name, t, s) {
   s = s.replace('timeTxt: fmtClock(P.start),', "place: P.place, onPlace: (e) => this.upd({ place: e.target.value }), onDate: (e) => { if (e.target.value) this.upd({ date: e.target.value }); }, openDate: (e) => { try { e.target.showPicker(); } catch (x) {} }, timeTxt: fmtClock(P.start),");
   return { template: t, script: s };
 }
+
+const WLD = [
+  { id: 'greek', page: 'HomeGreek', name: 'Greek Summer', acc: '#2F5DA8', img: 'f8f19836c6920e04d905afeece6c8479', chips: ['Whitewash invite', 'Meze menu', 'Ouzo &amp; wine list', 'Blue-and-white table'],
+    desc: 'Sun on whitewashed walls, plates in the middle of the table and a lunch that quietly turns into dinner. Everyone reaches, everyone shares.', mood: ['whitewashed walls', 'one very long lunch', 'blue shutters', 'plates to share'] },
+  { id: 'disco', page: 'HomeDisco', name: 'Disco Night', acc: '#161319', img: '2534d7fed16a6544f3fc51401c81c4ac', chips: ['Glitter invite', 'Playlist starter', 'Mocktail &amp; cocktail menu', 'Mirror-ball decor list'],
+    desc: 'Lights down, volume up. Small bites you can eat with one hand, drinks that keep up, and a dance floor in the living room.', mood: ['mirror ball', 'one hand, one bite', 'silver and wine red', 'last song at midnight'] },
+  { id: 'cafe', page: 'HomeCafe', name: 'Birthday Café', acc: '#522B1A', img: 'eadef097d819afd71d781a357350d88c', chips: ['Cherry-red invite', 'Brunch menu', 'Pastry shopping list', 'Coffee-bar setup'],
+    desc: 'Pastries first, candles later. A birthday that feels like the best corner table at your favourite café.', mood: ['warm croissants', 'iced coffee, red straw', 'candles later', 'the corner table'] },
+  { id: 'garden', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
+    desc: 'Golden hour, lemonade in jugs and string lights coming on as the sun goes down. Shoes optional.', mood: ['golden hour', 'a jug of lemonade', 'wildflowers in a vase', 'bare feet'] },
+  { id: 'wine', page: 'HomeWine', name: 'Wine Tasting', acc: '#C99A12', img: '911a1fefa771dd356280094c8144c3c6', chips: ['Cork-stamped invite', 'Tasting menu', 'Cheese-board list', 'Glass &amp; pairing setup'],
+    desc: 'A few good bottles, a plate built around every glass, and a table full of people pretending to taste cherry.', mood: ['a few good bottles', 'swirl and sip', 'cheese, always', 'pretend to taste cherry'] },
+  { id: 'coquette', page: 'HomeCoquette', name: 'Coquette', acc: '#E07FA9', img: '2346eb6139110a2813053e86457c1107', chips: ['Satin-bow invite', 'Pink drinks menu', 'Bows &amp; ribbons list', 'Pearl table setup'],
+    desc: 'Pink drinks, bows on everything, pearls and satin. Pretty plates and a table that looks like a gift.', mood: ['bows on everything', 'pink drinks', 'pearls and satin', 'a table like a gift'] },
+];
+const ITALIAN_BUNT_HOME = '0b8269e81700043dd8c529fedd680ed4';
+const OLD_STEP_BUNT = { greek: 'c691e976c2a1072a7d898c9439ae850a', disco: '3f6da4865290b1f35c95c94c43cae516', cafe: '212e9f4db9262492727f9d0212f7b5a1', garden: 'fc66d75bbc4b70eeaf8ceb387aa66af0', wine: '2efc7bc6d8709268d986cf6e06f89d16', coquette: '0404b6bfccb092cc55fcad95e6227476' };
+const ORIG_BUNT = 'bc184ff2e33f0665a4f770661f0f33a9';
+const file = (id) => '/blob/' + blobs[id];
+
+function inspirationPage(raw, w, i) {
+  const nxt = WLD[(i + 1) % WLD.length];
+  let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
+  t = t.split('#B3202A').join(w.acc);
+  t = t.split('Italian Summer drawing').join(w.name + ' drawing').split('Italian Summer').join(w.name);
+  t = t.split(file('f1348c38d3d9dde8960c4ee0a3625f80')).join(file(w.img));
+  t = t.split(file(ITALIAN_BUNT_HOME)).join('/blob/bunt-h-' + w.id + '.png');
+  t = t.replace(/(<p style="font-size:22px[^>]*>)[^<]*(<\/p>)/, '$1' + w.desc + '$2');
+  ['Red-checked invite', 'Antipasti menu', 'Spritz &amp; limoncello list', 'Long-table setup'].forEach((c, k) => { t = t.replace(c, w.chips[k]); });
+  // the photo grids (Italian board only) become four mood cards
+  const a = t.indexOf('<div style="padding:50px 56px 0">'), b = t.indexOf('<div style="position:sticky;bottom:64px');
+  const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:5px 5px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && w.id !== 'garden' && w.id !== 'wine' && w.id !== 'coquette' ? '#FBF3E4' : '#2A1F1A'};display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:240px;box-sizing:border-box;font-family:'Gloock',serif;font-size:34px;line-height:1.1">${txt}</div>`;
+  const mood = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 26px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${w.acc}">the feeling</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">${w.mood.map(card).join('')}</div>`;
+  t = t.slice(0, a) + mood + t.slice(b);
+  // pinterest block, next vibe
+  t = t.replace(/<div style="max-width:560px">.*?<\/a><\/div>(<div style="text-align:right)/s, '<div></div>$1');
+  t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join(nxt.page + '.dc.html');
+  t = t.replace(/(<a href=")HomeO3\.dc\.html(" style="position:absolute;left:56px;top:22px)/, '$1' + w.page + '.dc.html$2');
+  t = t.replace(/height:2080px/, 'height:1620px');
+  return t;
+}
+
 const names = [];
 for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
   const name = f.replace('.dc.html', '');
@@ -47,6 +103,17 @@ for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
   ({ template, script } = tweak(name, template, script));
   fs.writeFileSync(path.join(OUT, name + '.js'), 'export default ' + JSON.stringify({ name, template, script }) + ';\n');
   names.push(name);
+  if (name === 'WorldItalian2') {
+    const rawFull = s.slice(a, b);
+    WLD.forEach((w, i) => {
+      const nm = 'World' + w.id[0].toUpperCase() + w.id.slice(1);
+      let tt = inspirationPage(rawFull, w, i);
+      tt = fix(tt);
+      const r = tweak(nm, tt, 'class Component extends DCLogic { renderVals() { return {}; } }');
+      fs.writeFileSync(path.join(OUT, nm + '.js'), 'export default ' + JSON.stringify({ name: nm, template: r.template, script: r.script }) + ';\n');
+      names.push(nm);
+    });
+  }
 }
 fs.writeFileSync(path.join(OUT, 'index.js'), names.map((n) => `import ${JSON.stringify(n).replace(/[^\w]/g, '_').replace(/^_|_$/g, 'P_')} from './${n}.js';`).join('\n') + '\n' +
   'export default {' + names.map((n) => JSON.stringify(n) + ':' + JSON.stringify(n).replace(/[^\w]/g, '_').replace(/^_|_$/g, 'P_')).join(',') + '};\n');

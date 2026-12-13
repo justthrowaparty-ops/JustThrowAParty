@@ -10,11 +10,6 @@ import PAGES from './dc/pages';
 import Admin from './pages/Admin';
 
 const HOME = 'Piece-2qpu';
-const useWidth = () => {
-  const [w, setW] = useState(window.innerWidth);
-  useEffect(() => { const f = () => setW(window.innerWidth); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
-  return w;
-};
 
 // Canvas pages are fixed-width artboards (1440 desktop / 390 mobile). Phones get the mobile board,
 // everything else the desktop one, scaled down to fit narrower windows.
@@ -26,23 +21,42 @@ function Stub({ name }) {
   );
 }
 
+const LANDING = new Set(['Piece-2qpu', 'HomeGreek', 'HomeDisco', 'HomeCafe', 'HomeGarden', 'HomeWine', 'HomeCoquette']);
+const SCALLOP = (/url\('(data:image\/svg[^']*)'\)/.exec(PAGES[HOME].template) || [])[1];
+const useSize = () => {
+  const [sz, setSz] = useState([window.innerWidth, window.innerHeight]);
+  useEffect(() => { const f = () => setSz([window.innerWidth, window.innerHeight]); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  return sz;
+};
+
 function DCRoute() {
   const { name: raw } = useParams();
-  const w = useWidth();
+  const [w, vh] = useSize();
   const mobile = w < 900;
   let name = raw || HOME;
+  if (mobile && LANDING.has(name)) name = 'HomeM';
   const base = name.endsWith('M') && PAGES[name.slice(0, -1)] ? name.slice(0, -1) : name;
   if (mobile && PAGES[base + 'M']) name = base + 'M';
   else if (!mobile && PAGES[base]) name = base;
   const page = PAGES[name];
-  const art = name.endsWith('M') || (mobile && !PAGES[base]) ? 390 : 1440;
-  const scale = mobile ? Math.min(w / 390, 1.8) : Math.min(w / 1440, 2.2);
+  const mob = name.endsWith('M') && name !== 'HomeM' || name === 'HomeM';
+  const width = mob ? 390 : 1440;
+  const fit = !mobile && LANDING.has(name);
+  let scale = mob ? Math.min(w / 390, 1.8) : Math.min(w / 1440, 2.2);
+  if (!mob && !page) scale = 1;
+  if (fit) scale = Math.max(0.55, Math.min(scale, vh / 840));
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [name]);
   if (!page) return <Stub name={name} />;
-  const width = (name.endsWith('M') ? 390 : 1440);
+  const board = <div className="dcfade" style={{ width, zoom: scale, flex: 'none' }}><DCPage key={name} page={page} /></div>;
+  if (!fit) return <div style={{ width: width * scale, margin: '0 auto', overflowX: 'clip' }}>{board}</div>;
+  // landing pages fit the window height; the green header and scalloped edge carry on at the sides
   return (
-    <div style={{ width: width * scale, margin: '0 auto', overflowX: 'clip' }}>
-      <div className="dcfade" style={{ width, zoom: scale }}><DCPage key={name} page={page} /></div>
+    <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', minHeight: '100vh', background: '#FBF3E4 radial-gradient(rgba(42,31,26,.14) ' + 1.6 * scale + 'px, transparent ' + 1.7 * scale + 'px) 0 0 / ' + 26 * scale + 'px ' + 26 * scale + 'px' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, zoom: scale }}>
+        <div style={{ height: 96, background: '#6F9B2B' }} />
+        {SCALLOP && <div style={{ height: 17, marginTop: -3, background: `url('${SCALLOP}') 0 0 repeat-x` }} />}
+      </div>
+      {board}
     </div>
   );
 }
