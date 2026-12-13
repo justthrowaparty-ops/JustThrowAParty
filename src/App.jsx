@@ -99,13 +99,23 @@ function DCRoute() {
   const board = <div className="dcfade" style={{ width, zoom: scale, flex: 'none' }}><DCPage key={name} page={page} /></div>;
   if (!fit) return <div style={{ width: width * scale, margin: '0 auto', overflowX: 'clip' }}>{board}</div>;
   // landing pages fit the window height; the green header and scalloped edge carry on at the sides
+  const foot = /bottom:0;height:44px;background:#6F9B2B/.test(page.template || '');
+  const dots = '#FBF3E4 radial-gradient(rgba(42,31,26,.14) ' + 1.6 * scale + 'px, transparent ' + 1.7 * scale + 'px) 0 0 / ' + 26 * scale + 'px ' + 26 * scale + 'px';
   return (
-    <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', minHeight: '100vh', background: '#FBF3E4 radial-gradient(rgba(42,31,26,.14) ' + 1.6 * scale + 'px, transparent ' + 1.7 * scale + 'px) 0 0 / ' + 26 * scale + 'px ' + 26 * scale + 'px' }}>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, zoom: scale }}>
-        <div style={{ height: 96, background: '#6F9B2B' }} />
-        {SCALLOP && <div style={{ height: 17, marginTop: -3, background: `url('${SCALLOP}') 0 0 repeat-x` }} />}
+    <div style={{ minHeight: '100vh', background: dots, overflowX: 'clip' }} className="dcwide">
+      <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, zoom: scale }}>
+          <div style={{ height: 96, background: '#6F9B2B' }} />
+          {SCALLOP && <div style={{ height: 17, marginTop: -3, background: `url('${SCALLOP}') 0 0 repeat-x` }} />}
+        </div>
+        {foot && (
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zoom: scale }}>
+            {SCALLOP && <div style={{ height: 17, marginBottom: -3, background: `url('${SCALLOP}') 0 0 repeat-x`, transform: 'scaleY(-1)' }} />}
+            <div style={{ height: 44, background: '#6F9B2B' }} />
+          </div>
+        )}
+        {board}
       </div>
-      {board}
     </div>
   );
 }
