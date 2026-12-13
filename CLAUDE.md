@@ -23,3 +23,5 @@
 - Pages are the canvas boards themselves: `design/canvas-sources/*.dc.html` -> `node scripts/build-pages.mjs` -> `src/dc/pages/` (generated, rerun after changing a board). `src/dc/runtime.jsx` interprets them. Images in `public/blob/`.
 - Boards not yet copied (Login, Signup, Faq, HowIt works, WorldItalian2, LoginM, MenuM) show a "Coming soon" stub.
 - Dishes inside the pages come from the boards' own data; Supabase dishes are not wired into them yet.
+- `scripts/build-pages.mjs` also applies small edits to the boards (date and place from the plan, no footer tagline, no "All vibes" in the nav). Change boards there, not in `src/dc/pages/`.
+- Pages scale to the screen width (desktop boards 1440 wide, mobile boards 390 wide below 900 px); page changes cross-fade via the View Transitions API.

@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import { flushSync } from 'react-dom';
+import { Routes, Route, Navigate, useLocation, useParams, useNavigate } from 'react-router-dom';
 import { sb } from './lib/supabase';
 import { loadRemote } from './lib/data';
 import { WORLDS, setWorlds } from './lib/themes';
@@ -28,20 +29,20 @@ function Stub({ name }) {
 function DCRoute() {
   const { name: raw } = useParams();
   const w = useWidth();
-  const mobile = w < 820;
+  const mobile = w < 900;
   let name = raw || HOME;
   const base = name.endsWith('M') && PAGES[name.slice(0, -1)] ? name.slice(0, -1) : name;
   if (mobile && PAGES[base + 'M']) name = base + 'M';
   else if (!mobile && PAGES[base]) name = base;
   const page = PAGES[name];
   const art = name.endsWith('M') || (mobile && !PAGES[base]) ? 390 : 1440;
-  const scale = mobile ? Math.min(w / 390, 1.4) : Math.min(1, w / 1440);
+  const scale = mobile ? Math.min(w / 390, 1.8) : Math.min(w / 1440, 2.2);
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [name]);
   if (!page) return <Stub name={name} />;
   const width = (name.endsWith('M') ? 390 : 1440);
   return (
     <div style={{ width: width * scale, margin: '0 auto', overflowX: 'clip' }}>
-      <div style={{ width, zoom: scale }}><DCPage key={name} page={page} /></div>
+      <div className="dcfade" style={{ width, zoom: scale }}><DCPage key={name} page={page} /></div>
     </div>
   );
 }
@@ -50,6 +51,20 @@ let started = false;
 export default function App() {
   const [, bump] = useState(0);
   const loc = useLocation();
+  const nav = useNavigate();
+  // smooth cross-fade between pages (and between vibes) where the browser supports it
+  useEffect(() => {
+    const f = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#/"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+      e.preventDefault();
+      const to = a.getAttribute('href').slice(1);
+      const go = () => flushSync(() => nav(to));
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go();
+    };
+    document.addEventListener('click', f);
+    return () => document.removeEventListener('click', f);
+  }, [nav]);
   useEffect(() => { if (!started) { started = true; startTracking(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
   useEffect(() => {
     if (loc.pathname.startsWith('/admin')) return;
