@@ -10,7 +10,7 @@ import PAGES from './dc/pages';
 import Admin from './pages/Admin';
 
 // ---- sign-in state shared with the canvas pages (they read it through window.__jtapGlobals) ----
-const AUTH = { user: null, rows: null };
+const AUTH = { user: null, rows: null, ready: false };
 const WNAMES = ['Italian night', 'Greek night', 'Disco night', 'Birthday café', 'Garden party', 'Wine tasting', 'Coquette day'];
 const fmtDay = (iso) => { try { return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return ''; } };
 const userName = (u) => { const n = (u && (u.user_metadata?.full_name || u.user_metadata?.name)) || (u && u.email ? u.email.split('@')[0] : ''); return (n || '').split(' ')[0]; };
@@ -142,6 +142,7 @@ export default function App() {
         const rows = data || [];
         AUTH.rows = [...rows.filter((r) => !r.party_date || r.party_date >= today), ...rows.filter((r) => r.party_date && r.party_date < today).reverse()];
       } else AUTH.rows = null;
+      AUTH.ready = true;
       bump((x) => x + 1);
     };
     sb.auth.getSession().then(({ data }) => refresh(data.session));
@@ -152,6 +153,7 @@ export default function App() {
     });
     return () => sub.subscription.unsubscribe();
   }, []);
+  useEffect(() => { if (AUTH.ready && !AUTH.user && loc.pathname === '/MyParties') nav('/Login', { replace: true }); }, [loc.pathname, AUTH.ready, AUTH.user]);
   useEffect(() => { if (AUTH.user && (loc.pathname === '/Login' || loc.pathname === '/Signup')) nav('/MyParties', { replace: true }); }, [loc.pathname, AUTH.user]);
   useEffect(() => { if (!started) { started = true; startTracking(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
   useEffect(() => {
