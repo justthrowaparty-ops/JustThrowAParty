@@ -41,3 +41,12 @@ drop policy if exists admins_read on admins;   create policy admins_read on admi
 
 -- Add yourself as admin (change the email, run once):
 -- insert into admins (email) values ('you@example.com') on conflict do nothing;
+
+-- API access (needed when "Grant API access to new tables automatically" is off). RLS above still decides who sees what.
+grant usage on schema public to anon, authenticated;
+grant select on worlds, dishes to anon, authenticated;
+grant insert, update, delete on worlds, dishes to authenticated;
+grant insert on events to anon, authenticated;
+grant select on events, admins to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+grant execute on function is_admin() to anon, authenticated;
