@@ -18,3 +18,8 @@
 - Supabase holds worlds, dishes and events (`supabase/schema.sql`). Without env vars the site uses the bundled JSON in `data/` and still works.
 - Own analytics in `src/lib/track.js`; admin page `#/admin` (magic-link login, `admins` table).
 - A world with no dishes shows "Menu coming soon" and cannot be picked.
+
+## Design port
+- Pages are the canvas boards themselves: `design/canvas-sources/*.dc.html` -> `node scripts/build-pages.mjs` -> `src/dc/pages/` (generated, rerun after changing a board). `src/dc/runtime.jsx` interprets them. Images in `public/blob/`.
+- Boards not yet copied (Login, Signup, Faq, HowIt works, WorldItalian2, LoginM, MenuM) show a "Coming soon" stub.
+- Dishes inside the pages come from the boards' own data; Supabase dishes are not wired into them yet.
