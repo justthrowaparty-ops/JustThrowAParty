@@ -119,7 +119,7 @@ function DCRoute() {
     else { const sc = document.createElement('script'); sc.async = true; sc.src = 'https://assets.pinterest.com/js/pinit.js'; sc.onload = go; document.body.appendChild(sc); }
   }, [name]);
   if (!page) return <Stub name={name} />;
-  const board = <div className="dcfade" style={{ width, zoom: scale, flex: 'none' }}><DCPage key={name} page={page} /></div>;
+  const board = <div className="dcfade" style={{ width, zoom: scale, flex: 'none', position: 'relative', zIndex: 3 }}><DCPage key={name} page={page} /></div>;
   if (!fit) return <div style={{ width: width * scale, margin: '0 auto', overflowX: 'clip' }}>{board}</div>;
   // landing pages fit the window height; the green header and scalloped edge carry on at the sides
   const foot = /bottom:0;height:44px;background:#6F9B2B/.test(page.template || '');
