@@ -145,6 +145,7 @@ export default function App() {
       AUTH.ready = true;
       bump((x) => x + 1);
     };
+    AUTH.reload = async () => { const { data } = await sb.auth.getSession(); await refresh(data.session); };
     sb.auth.getSession().then(({ data }) => refresh(data.session));
     const { data: sub } = sb.auth.onAuthStateChange((ev, session) => {
       refresh(session);
@@ -153,6 +154,7 @@ export default function App() {
     });
     return () => sub.subscription.unsubscribe();
   }, []);
+  useEffect(() => { if (loc.pathname === '/MyParties' && AUTH.ready && AUTH.reload) AUTH.reload(); }, [loc.pathname]);
   useEffect(() => { if (AUTH.ready && !AUTH.user && loc.pathname === '/MyParties') nav('/Login', { replace: true }); }, [loc.pathname, AUTH.ready, AUTH.user]);
   useEffect(() => { if (AUTH.user && (loc.pathname === '/Login' || loc.pathname === '/Signup')) nav('/MyParties', { replace: true }); }, [loc.pathname, AUTH.user]);
   useEffect(() => { if (!started) { started = true; startTracking(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
