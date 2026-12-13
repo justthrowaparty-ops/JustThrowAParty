@@ -9,6 +9,8 @@ import { DCPage } from './dc/runtime';
 import PAGES from './dc/pages';
 import Admin from './pages/Admin';
 
+if (typeof window !== 'undefined') window.__jtapGoogle = () => { if (sb) sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }); };
+
 const HOME = 'Piece-2qpu';
 
 // Canvas pages are fixed-width artboards (1440 desktop / 390 mobile). Phones get the mobile board,
