@@ -11,10 +11,11 @@
 4. Project Settings -> API: copy **Project URL** and the **anon public** key (both are safe to expose).
 5. Authentication -> URL Configuration: set Site URL to your live address (step 2 below).
 
-### 2. Hosting: Vercel
-1. vercel.com -> Add New Project -> import this GitHub repo.
-2. Environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from step 1.4.
-3. Deploy. Every push to `main` redeploys.
+### 2. Hosting: Cloudflare Pages (free, commercial use allowed)
+1. dash.cloudflare.com -> Workers & Pages -> Create -> Pages -> connect this GitHub repo.
+2. Build command `npm run build`, output directory `dist`.
+3. Environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from step 1.4.
+4. Deploy. Every push to `main` redeploys. (Vercel's free Hobby plan is for non-commercial use only, so avoid it for a product you sell.)
 
 ### 3. Fill the database
 Open `<your site>/#/admin`, sign in with the email link, then Worlds -> "Upload the built-in worlds and dishes".
