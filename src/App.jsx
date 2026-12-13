@@ -8,6 +8,7 @@ import { track, setTrackWorld, startTracking } from './lib/track';
 import { DCPage } from './dc/runtime';
 import PAGES from './dc/pages';
 import Admin from './pages/Admin';
+import CalPop from './CalPop';
 
 // ---- sign-in state shared with the canvas pages (they read it through window.__jtapGlobals) ----
 const AUTH = { user: null, rows: null, ready: false };
@@ -80,6 +81,25 @@ function DCRoute() {
   if (!mob && !page) scale = 1;
   if (fit) scale = Math.max(0.55, Math.min(w / 1440, vh / 840)); // every desktop page uses the home page's size
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [name]);
+  // bunting strands are cut at the edge of the board on wide screens: keep repeating them out to the screen edge
+  const [bunts, setBunts] = useState([]);
+  useEffect(() => {
+    setBunts([]);
+    if (!fit) return;
+    const scan = () => {
+      const out = [];
+      const bd = document.querySelector('.dcfade'); if (!bd) return;
+      const br = bd.getBoundingClientRect();
+      bd.querySelectorAll('img').forEach((im) => {
+        const s = im.style; if (parseFloat(s.width) !== 1358 || parseFloat(s.height) !== 440) return;
+        const r = im.getBoundingClientRect();
+        out.push({ src: im.getAttribute('src'), left: (r.left - br.left) / scale, top: (r.top - br.top) / scale, mirror: /scaleX\(-1\)/.test(s.transform) });
+      });
+      setBunts(out);
+    };
+    const t = setTimeout(scan, 250), t2 = setTimeout(scan, 900);
+    return () => { clearTimeout(t); clearTimeout(t2); };
+  }, [name, fit]);
   // Pinterest board embeds on the inspiration pages (loaded only where a board is shown)
   useEffect(() => {
     const slots = Array.from(document.querySelectorAll('.pinslot'));
@@ -106,7 +126,7 @@ function DCRoute() {
   return (
     <div style={{ minHeight: '100vh', background: dots, overflowX: 'clip' }} className="dcwide">
       <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, zoom: scale }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, zoom: scale, zIndex: 2 }}>
           <div style={{ height: 96, background: '#6F9B2B' }} />
           {SCALLOP && <div style={{ height: 17, marginTop: -3, background: `url('${SCALLOP}') 0 0 repeat-x` }} />}
         </div>
@@ -114,6 +134,17 @@ function DCRoute() {
           <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zoom: scale }}>
             {SCALLOP && <div style={{ height: 17, marginBottom: -3, background: `url('${SCALLOP}') 0 0 repeat-x`, transform: 'scaleY(-1)' }} />}
             <div style={{ height: 44, background: '#6F9B2B' }} />
+          </div>
+        )}
+        {bunts.length > 0 && (
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 600, zoom: scale, zIndex: 1, display: 'flex', pointerEvents: 'none', overflow: 'hidden' }}>
+            <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+              {bunts.filter((b) => b.mirror).flatMap((b) => [0, 1, 2, 3, 4, 5, 6].map((k) => <img key={b.src + b.left + k} src={b.src} alt="" style={{ position: 'absolute', left: `calc(100% + ${b.left - 568 * k}px)`, top: b.top, width: 1358, height: 440, transform: 'scaleX(-1)' }} />))}
+            </div>
+            <div style={{ width: 1440, flex: 'none' }} />
+            <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+              {bunts.filter((b) => !b.mirror).flatMap((b) => [0, 1, 2, 3, 4, 5, 6].map((k) => <img key={b.src + b.left + k} src={b.src} alt="" style={{ position: 'absolute', left: b.left - 1440 + 568 * k, top: b.top, width: 1358, height: 440 }} />))}
+            </div>
           </div>
         )}
         {board}
@@ -142,6 +173,23 @@ export default function App() {
     return () => { document.removeEventListener('click', f, true); document.removeEventListener('keydown', k); };
   }, []);
   useEffect(() => { setMenu(null); }, [loc.pathname]);
+  // invitation text: wraps onto a new line and shrinks if it would run into the next line or leave the card
+  useEffect(() => {
+    const fit = (el) => {
+      const p = el.parentElement; if (!p) return;
+      if (!el.dataset.fs0) el.dataset.fs0 = parseFloat(getComputedStyle(el).fontSize);
+      let fs = parseFloat(el.dataset.fs0); el.style.fontSize = fs + 'px';
+      const sibs = Array.from(p.children).filter((c) => c !== el && c.offsetHeight > 0 && c.offsetTop > el.offsetTop + 6 && getComputedStyle(c).position === 'absolute').map((c) => c.offsetTop);
+      const limit = Math.min(sibs.length ? Math.min(...sibs) : 1e9, p.clientHeight) - 4;
+      let n = 0;
+      while (el.offsetTop + el.offsetHeight > limit && fs > parseFloat(el.dataset.fs0) * 0.4 && n++ < 40) { fs *= 0.94; el.style.fontSize = fs + 'px'; }
+    };
+    const all = () => document.querySelectorAll('[contenteditable="true"]').forEach(fit);
+    const onIn = (e) => { const el = e.target && e.target.closest && e.target.closest('[contenteditable="true"]'); if (el) fit(el); };
+    document.addEventListener('input', onIn);
+    const t = setTimeout(all, 400);
+    return () => { document.removeEventListener('input', onIn); clearTimeout(t); };
+  }, [loc.pathname]);
   // smooth cross-fade between pages (and between vibes) where the browser supports it
   useEffect(() => {
     const f = (e) => {
@@ -200,6 +248,7 @@ export default function App() {
         <Route path="/:name" element={<DCRoute />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
+      <CalPop />
       {menu && AUTH.user && (
         <div data-usermenu="1" style={{ position: 'fixed', right: menu.right, top: menu.top, zIndex: 1000, background: '#FBF3E4', border: '2px solid #2A1F1A', borderRadius: 16, boxShadow: '4px 4px 0 #2A1F1A', padding: 6, minWidth: 190 }}>
           <a href="#/MyParties" style={itm}>My parties</a>

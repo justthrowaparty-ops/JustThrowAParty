@@ -69,6 +69,9 @@ function tweak(name, t, s) {
   t = t.replace(/<a href="#\/Login" style="([^"]*)">Log in<\/a>/, (m, st) => '<sc-if value="{{ !uIn }}">' + m + '</sc-if><sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:6px 20px 6px 8px;border:2px solid #2A1F1A;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;background:#FBF3E4;box-shadow:3px 3px 0 #2A1F1A"><span style="width:30px;height:30px;border-radius:50%;background:#F3D057;border:2px solid #2A1F1A;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:15px">{{ uInit }}</span>Hi, {{ uName }}</a></sc-if>');
   t = t.replace(/(<div style="position:absolute;left:50%;top:22px[^>]*>)(<a href="#\/HomeHow")/, '$1<sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:8px 18px;border-radius:999px;display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box">My parties</a></sc-if>$2');
   t = t.replace(/<a href="#\/HomeHow"[^>]*>How it works<\/a>/g, '');
+  t = t.replace(/<div style="margin-top:14px;padding-top:10px;border-top:2px dotted rgba\(42,31,26,\.3\);font-size:12\.5px;opacity:\.75">prototype view:.*?logged in<\/span><\/div>/g, '');
+  t = t.replace(/ that opens right here, step \d\./g, ' that opens right here.');
+  t = t.replace('Just the link, no newsletter. Have an account?', 'Just the link, no newsletter.<div style="height:10px"></div>Have an account?');
   t = t.replace(/(<div style="position:absolute;left:50%;top:22px[^>]*>(?:(?!<div)[\s\S])*?<\/div>)/, (m) => /My parties/.test(m) ? '<sc-if value="{{ uIn }}">' + m + '</sc-if>' : m);
   t = t.replace(/<div style="position:absolute;left:0;right:0;bottom:0;height:44px;background:#6F9B2B"><div [^>]*><\/div><\/div>/g, '');
   if (/^World/.test(name)) t = t.split('left:91px;top:-80px').join('left:91px;top:-40px');

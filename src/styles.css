@@ -73,3 +73,5 @@ h1.t{font-size:40px;line-height:1.05;margin:6px 0 4px}
 @keyframes vtout{to{opacity:0;transform:scale(.985)}}
 @keyframes vtin{from{opacity:0;transform:scale(1.015)}}
 @media (prefers-reduced-motion:reduce){.dcfade{animation:none}}
+
+[contenteditable="true"] { white-space: pre-line !important; overflow-wrap: anywhere; padding-left: 14px; padding-right: 14px; box-sizing: border-box; }
