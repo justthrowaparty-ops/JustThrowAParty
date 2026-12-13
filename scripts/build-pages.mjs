@@ -43,6 +43,12 @@ function tweak(name, t, s) {
     t = t.replace(/<a class="cta" href="#\/HomeStart"/g, '<a class="cta" onClick="{{ pick }}" href="#/HomeStart"');
     s = s.replace('renderVals() { return {}; }', "renderVals() { return { pick: () => { try { localStorage.setItem('jtap2', JSON.stringify({ world: " + WIDX[name] + ", t: Date.now() })); } catch (e) {} } }; }");
   }
+  if (name === 'WorldItalian2') {
+    const sec = (title, slug) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${slug === 'decorations' ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${title}</span></div><div class="pinslot" data-href="https://www.pinterest.com/justthrowaparty/italian-summer/${slug}/" data-w="1300" style="min-height:420px"></div>`;
+    const a1 = t.indexOf('<div style="padding:50px 56px 0">'), b1 = t.indexOf('<div style="position:sticky;bottom:64px');
+    if (a1 > 0 && b1 > a1) t = t.slice(0, a1) + '<div style="padding:50px 56px 0">' + [['the feeling', 'decorations'], ['the table', 'table-setup'], ['the food', 'food'], ['the invitation', 'invitation']].map((x) => sec(x[0], x[1])).join('') + t.slice(b1);
+    t = t.replace(/height:2080px/, 'height:3300px');
+  }
   // date + place come from the plan
   t = t.replace(/Saturday 14 June/g, '{{ dateLong }}').replace(/14 June 2026/g, '{{ dateFull }}').replace(/14 june 2026/g, '{{ dateLow }}').replace(/my house, tlv/g, '{{ placeLow }}');
   t = t.replace(/14\njune\n2026/g, '{{ dateStack }}');
