@@ -129,7 +129,7 @@ function DCRoute() {
       <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
         <div style={{ position: 'absolute', left: 0, right: 0, top: 0, zoom: scale, zIndex: 2 }}>
           <div style={{ height: 96, background: '#6F9B2B' }} />
-          {SCALLOP && <div style={{ height: 17, marginTop: -3, background: `url('${SCALLOP}') 0 0 repeat-x` }} />}
+          {SCALLOP && <div style={{ height: 17, marginTop: -3, background: `url('${SCALLOP}') ${Math.round(((w / scale - 1440) / 2) * 100) / 100}px 0 repeat-x` }} />}
         </div>
         {foot && (
           <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zoom: scale }}>
