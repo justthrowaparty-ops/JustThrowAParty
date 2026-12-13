@@ -28,7 +28,7 @@ function tweak(name, t, s) {
   const w = WLD.find((x) => x.page === name);
   if (w) {
     t = t.split(file(ORIG_BUNT)).join('/blob/bunt-h-' + w.id + '.png');
-    const link = `<a href="#/World${w.id[0].toUpperCase()}${w.id.slice(1)}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:${w.acc};text-decoration-thickness:3px;transform:rotate(-2deg)">see the inspiration</a>`;
+    const link = `<a href="#/World${w.id[0].toUpperCase()}${w.id.slice(1)}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;transform:rotate(-2deg)">see the inspiration</a>`;
     t = t.replace(/(Pick this vibe<svg[\s\S]*?<\/svg><\/a>)/, '$1' + link);
   }
   if (name === 'Piece-2qpu') t = t.split(file(ORIG_BUNT)).join(file(ITALIAN_BUNT_HOME));
@@ -44,10 +44,10 @@ function tweak(name, t, s) {
     s = s.replace('renderVals() { return {}; }', "renderVals() { return { pick: () => { try { localStorage.setItem('jtap2', JSON.stringify({ world: " + WIDX[name] + ", t: Date.now() })); } catch (e) {} } }; }");
   }
   if (name === 'WorldItalian2') {
-    const sec = (title, slug) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${slug === 'decorations' ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${title}</span></div><div class="pinslot" data-href="https://www.pinterest.com/justthrowaparty/italian-summer/${slug}/" data-w="1300" style="min-height:420px"></div>`;
+    const IB = 'https://www.pinterest.com/justthrowaparty/italian-summer/';
     const a1 = t.indexOf('<div style="padding:50px 56px 0">'), b1 = t.indexOf('<div style="position:sticky;bottom:64px');
-    if (a1 > 0 && b1 > a1) t = t.slice(0, a1) + '<div style="padding:50px 56px 0">' + [['the feeling', 'decorations'], ['the table', 'table-setup'], ['the food', 'food'], ['the invitation', 'invitation']].map((x) => sec(x[0], x[1])).join('') + t.slice(b1);
-    t = t.replace(/height:2080px/, 'height:3300px');
+    if (a1 > 0 && b1 > a1) t = t.slice(0, a1) + '<div style="padding:50px 56px 0">' + ['mood', 'table-setup', 'food'].map((sl, k) => secHtml('#B3202A', sl, IB, k === 0)).join('') + t.slice(b1);
+    t = t.replace(/height:2080px/, 'height:3050px');
   }
   if (name === 'Login' || name === 'Signup') {
     t = t.replace(/width:1440px;height:\d+px/, 'width:1440px;height:840px').replace('min-height:760px', 'height:744px;overflow:hidden')
@@ -61,14 +61,16 @@ function tweak(name, t, s) {
     t = t.replace(/(<div style="margin-top:(?:16|22)px;text-align:center;font-size:16px">(?:New here|Already have))/, g + '$1');
     s = s.replace('renderVals() { return {}; }', "renderVals() { return { google: () => { if (window.__jtapGoogle) window.__jtapGoogle(); } }; }");
   }
+  if (name === 'HomeHow') t = t.replace('left:200px;top:56px;width:1358px', 'left:78px;top:56px;width:1358px');
   if (name === 'HomeHow') t = t.replace('id="how" style="width:1440px;height:716px', 'id="how" style="width:1440px;height:840px');
   if (name === 'HomeLoading') t = t.replace('width:1440px;height:760px', 'width:1440px;height:840px').replace('height:664px', 'height:744px');
+  if (/^World/.test(name)) t = t.replace(/(id="top" style="width:1440px;height:\d+px;)background:#FBF3E4;/, '$1background:#FBF3E4 radial-gradient(rgba(42,31,26,.14) 1.6px,transparent 1.7px) 0 0 / 26px 26px;');
   // logged-in state: "Hi, name" replaces Log in, and a My parties tab appears
   t = t.replace(/<a href="#\/Login" style="([^"]*)">Log in<\/a>/, (m, st) => '<sc-if value="{{ !uIn }}">' + m + '</sc-if><sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:6px 20px 6px 8px;border:2px solid #2A1F1A;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;background:#FBF3E4;box-shadow:3px 3px 0 #2A1F1A"><span style="width:30px;height:30px;border-radius:50%;background:#F3D057;border:2px solid #2A1F1A;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:15px">{{ uInit }}</span>Hi, {{ uName }}</a></sc-if>');
   t = t.replace(/(<div style="position:absolute;left:50%;top:22px[^>]*>)(<a href="#\/HomeHow")/, '$1<sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:8px 18px;border-radius:999px;display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box">My parties</a></sc-if>$2');
   if (name === 'MyParties') {
     t = t.replace('>N</span>Noa<', '>{{ uInit }}</span>Hi, {{ uName }}<').replace('Hi Noa, here are your parties', 'Hi {{ uName }}, here are your parties');
-    t = t.replace(/<sc-if value="\{\{ banner \}\}"[\s\S]*?<\/sc-if>/, '').split('pointer-events: none; z-index: 3').join('pointer-events: none; z-index: 1').replace('left:170px;top:28px;width:1100px;bottom:60px;', 'left:170px;top:28px;width:1100px;bottom:60px;z-index:2;').replace('position:absolute;left:214px;top:84px;width:1012px', 'position:absolute;z-index:3;left:214px;top:84px;width:1012px');
+    t = t.replace(/<sc-if value="\{\{ banner \}\}"[\s\S]*?<\/sc-if>/, '');
     const a = t.indexOf('<div style="background:#FBF3E4;border:2px solid #2A1F1A;border-radius:16px;box-shadow:4px 4px 0 #2A1F1A;box-sizing:border-box;padding:26px 28px 24px;margin:6px 0 24px">');
     const b = t.indexOf('<div style="display:flex;gap:24px;margin-top:26px;font-size:16px">');
     const btn = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:0 20px;background:#FBF3E4;color:#2A1F1A;font-weight:600;font-size:16px;border:2px solid #2A1F1A;border-radius:999px;box-shadow:2px 2px 0 #2A1F1A;cursor:pointer;text-decoration:none';
@@ -76,6 +78,7 @@ function tweak(name, t, s) {
     const empty = `<sc-if value="{{ noParties }}"><div style="background:#FBF3E4;border:2px solid #2A1F1A;border-radius:16px;box-shadow:4px 4px 0 #2A1F1A;padding:26px 28px;margin:6px 4px 20px"><div style="font-family:'Gloock',serif;font-size:34px;line-height:1.05">No parties yet</div><div style="font-size:17px;margin-top:6px">Plan one and it will wait for you here.</div></div></sc-if>`;
     const fresh = `<a href="#/Piece-2qpu" style="display:block;border:2px dashed #2A1F1A;border-radius:16px;padding:20px 24px;margin:6px 4px 0;color:#2A1F1A;text-decoration:none"><div style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#B3202A;margin:0 0 6px">something new</div><div style="font-family:'Gloock',serif;font-size:28px;line-height:1.1">Plan a new party</div><div style="font-size:16px;margin-top:4px">Pick a vibe, we do the rest.</div></a>`;
     if (a > 0 && b > a) t = t.slice(0, a) + '<div style="max-height:560px;overflow:auto;padding:2px">' + card + empty + fresh + '</div>' + t.slice(b);
+    s = s.replace('this.state = { P: loadP(), banner: true }', 'this.state = { P: Object.assign(loadP(), { world: 0 }), banner: false }');
     t = t.replace(/<a href="#" style="[^"]*">Account<\/a>/, '').replace(/<a href="#\/Login" style="([^"]*)">Log out<\/a>/, '<a href="#/" onClick="{{ logout }}" style="$1">Log out</a>');
   }
   if (name === 'HomeStep6' || name === 'HomeStep6M') {
@@ -83,6 +86,7 @@ function tweak(name, t, s) {
     s = s.replace(/\n  renderVals\(\) \{/, '\n  _rv() {');
     s = s.replace('class Component extends DCLogic {', "class Component extends DCLogic {\n  renderVals() { if (!this._pers) { this._pers = true; if (!this.state.P.pid) { const pid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); saveP({ pid }); this.state.P = Object.assign({}, this.state.P, { pid }); } setTimeout(() => this.persist(), 0); } return this._rv(); }");
   }
+  t = t.replace(/<a href="#\/MyParties" (style="[^"]*padding:6px 20px 6px 8px)/g, '<a href="#/MyParties" data-userpill="1" $1');
   // date + place come from the plan
   t = t.replace(/Saturday 14 June/g, '{{ dateLong }}').replace(/14 June 2026/g, '{{ dateFull }}').replace(/14 june 2026/g, '{{ dateLow }}').replace(/my house, tlv/g, '{{ placeLow }}');
   t = t.replace(/14\njune\n2026/g, '{{ dateStack }}');
@@ -102,7 +106,7 @@ const WLD = [
     desc: 'Lights down, volume up. Small bites you can eat with one hand, drinks that keep up, and a dance floor in the living room.', mood: ['mirror ball', 'one hand, one bite', 'silver and wine red', 'last song at midnight'] },
   { id: 'cafe', page: 'HomeCafe', name: 'Birthday Café', acc: '#522B1A', img: 'eadef097d819afd71d781a357350d88c', chips: ['Cherry-red invite', 'Brunch menu', 'Pastry shopping list', 'Coffee-bar setup'],
     desc: 'Pastries first, candles later. A birthday that feels like the best corner table at your favourite café.', mood: ['warm croissants', 'iced coffee, red straw', 'candles later', 'the corner table'] },
-  { id: 'garden', board: 'https://www.pinterest.com/justthrowaparty/garden-party/', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
+  { id: 'garden', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
     desc: 'Golden hour, lemonade in jugs and string lights coming on as the sun goes down. Shoes optional.', mood: ['golden hour', 'a jug of lemonade', 'wildflowers in a vase', 'bare feet'] },
   { id: 'wine', page: 'HomeWine', name: 'Wine Tasting', acc: '#C99A12', img: '911a1fefa771dd356280094c8144c3c6', chips: ['Cork-stamped invite', 'Tasting menu', 'Cheese-board list', 'Glass &amp; pairing setup'],
     desc: 'A few good bottles, a plate built around every glass, and a table full of people pretending to taste cherry.', mood: ['a few good bottles', 'swirl and sip', 'cheese, always', 'pretend to taste cherry'] },
@@ -114,6 +118,9 @@ const OLD_STEP_BUNT = { greek: 'c691e976c2a1072a7d898c9439ae850a', disco: '3f6da
 const ORIG_BUNT = 'bc184ff2e33f0665a4f770661f0f33a9';
 const file = (id) => '/blob/' + blobs[id];
 
+const SEC_TITLE = { mood: 'the feeling', 'table-setup': 'the table', food: 'the food' };
+const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${acc}">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug}/" data-w="1300" style="min-height:420px"></div>`;
+const SECS = { greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'] };
 function inspirationPage(raw, w, i) {
   const nxt = WLD[(i + 1) % WLD.length];
   let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
@@ -126,7 +133,7 @@ function inspirationPage(raw, w, i) {
   // the photo grids (Italian board only) become four mood cards
   const a = t.indexOf('<div style="padding:50px 56px 0">'), b = t.indexOf('<div style="position:sticky;bottom:64px');
   const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:5px 5px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && w.id !== 'garden' && w.id !== 'wine' && w.id !== 'coquette' ? '#FBF3E4' : '#2A1F1A'};display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:240px;box-sizing:border-box;font-family:'Gloock',serif;font-size:34px;line-height:1.1">${txt}</div>`;
-  const boardBlock = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${w.acc}">the board</span></div><div class="pinslot" data-href="${w.board}" data-w="1300" style="min-height:420px"></div></div>`;
+  const boardBlock = `<div style="padding:50px 56px 0">${(SECS[w.id] || []).map((sl, k) => secHtml(w.acc, sl, w.board, k === 0)).join('')}</div>`;
   const mood0 = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 26px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${w.acc}">the feeling</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">${w.mood.map(card).join('')}</div>`;
   const mood = w.board ? boardBlock : mood0;
   t = t.slice(0, a) + mood + t.slice(b);
@@ -134,7 +141,7 @@ function inspirationPage(raw, w, i) {
   if (w.board) t = t.replace('https://pin.it/7IaClXUuB', w.board).replace('Open the full board on Pinterest', 'Open the board on Pinterest'); else t = t.replace(/<div style="max-width:560px">.*?<\/a><\/div>(<div style="text-align:right)/s, '<div></div>$1');
   t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join(nxt.page + '.dc.html');
   t = t.replace(/(<a href=")HomeO3\.dc\.html(" style="position:absolute;left:56px;top:22px)/, '$1' + w.page + '.dc.html$2');
-  t = t.replace(/height:2080px/, 'height:1620px');
+  t = t.replace(/height:2080px/, 'height:' + (w.board ? 1250 + 600 * (SECS[w.id] || []).length : 1620) + 'px');
   return t;
 }
 

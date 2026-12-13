@@ -125,6 +125,21 @@ export default function App() {
   const [, bump] = useState(0);
   const loc = useLocation();
   const nav = useNavigate();
+  const [menu, setMenu] = useState(null);
+  // clicking the signed-in name opens a small menu with Log out
+  useEffect(() => {
+    const f = (e) => {
+      const a = e.target.closest && e.target.closest('[data-userpill]');
+      if (!a) { if (!(e.target.closest && e.target.closest('[data-usermenu]'))) setMenu(null); return; }
+      e.preventDefault(); e.stopPropagation();
+      const r = a.getBoundingClientRect();
+      setMenu((m) => (m ? null : { right: Math.max(8, window.innerWidth - r.right), top: r.bottom + 10 }));
+    };
+    const k = (e) => { if (e.key === 'Escape') setMenu(null); };
+    document.addEventListener('click', f, true); document.addEventListener('keydown', k);
+    return () => { document.removeEventListener('click', f, true); document.removeEventListener('keydown', k); };
+  }, []);
+  useEffect(() => { setMenu(null); }, [loc.pathname]);
   // smooth cross-fade between pages (and between vibes) where the browser supports it
   useEffect(() => {
     const f = (e) => {
@@ -173,12 +188,21 @@ export default function App() {
     try { const P = JSON.parse(localStorage.getItem('jtap2') || '{}'); setTrackWorld(WORLDS[P.world || 0]?.id); } catch (e) {}
     track('page_view');
   }, [loc.pathname]);
+  const itm = { display: 'block', width: '100%', textAlign: 'left', padding: '10px 14px', border: 0, background: 'transparent', font: "600 16px 'DM Sans',sans-serif", color: '#2A1F1A', cursor: 'pointer', textDecoration: 'none', borderRadius: 10, boxSizing: 'border-box' };
   return (
-    <Routes>
-      <Route path="/" element={<DCRoute />} />
-      <Route path="/admin" element={<Admin />} />
-      <Route path="/:name" element={<DCRoute />} />
-      <Route path="*" element={<Navigate to="/" />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/" element={<DCRoute />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/:name" element={<DCRoute />} />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+      {menu && AUTH.user && (
+        <div data-usermenu="1" style={{ position: 'fixed', right: menu.right, top: menu.top, zIndex: 1000, background: '#FBF3E4', border: '2px solid #2A1F1A', borderRadius: 16, boxShadow: '4px 4px 0 #2A1F1A', padding: 6, minWidth: 190 }}>
+          <a href="#/MyParties" style={itm}>My parties</a>
+          <button style={itm} onClick={() => { setMenu(null); if (sb) sb.auth.signOut(); }}>Log out</button>
+        </div>
+      )}
+    </>
   );
 }
