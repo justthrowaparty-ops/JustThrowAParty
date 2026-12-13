@@ -102,6 +102,27 @@ function tweak(name, t, s) {
   t = t.replace(/14\njune\n2026/g, '{{ dateStack }}');
   t = t.replace(/<div style="([^"]*)"><span>Sat, 14 June<\/span>(<span[^>]*>pick<\/span>)<\/div>/, (m, st, pick) => '<div style="' + st + ';position:relative;cursor:pointer"><span>{{ dateShort }}</span>' + pick + '<input type="date" value="{{ dateIso }}" min="{{ dateMin }}" onInput="{{ onDate }}" onClick="{{ openDate }}" aria-label="Pick the date" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0"></div>');
   t = t.replace(/<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">My place, Tel Aviv<\/span>/, '<input value="{{ place }}" onInput="{{ onPlace }}" placeholder="Where is it?" aria-label="Where" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:inherit;padding:0">');
+  // snacks cost less than a full meal
+  s = s.replace(/const base = d\.cpg \* P\.guests;/g, 'const base = d.cpg * P.guests * (P.food === 0 ? 0.6 : 1);').replace(/r\[1\] \* P\.guests/g, 'r[1] * P.guests * (P.food === 0 ? 0.6 : 1)');
+  // invitation step: no "Optional", no date/place line, a language switch
+  if (/^HomeStep3M?$/.test(name)) {
+    t = t.replace('Optional. Guests see', 'Guests see');
+    t = t.replace(/<div style="margin-top:6px">Date and place come from step 1\. <a [^>]*>Change<\/a><\/div>/, '');
+    const pill = (l, tx) => `<span data-invlang="${l}" role="button" style="cursor:pointer;display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:2px solid #2A1F1A;border-radius:999px;font-size:14px;line-height:1">${tx}</span>`;
+    t = t.replace('Tap one to change it.</div>', 'Tap one to change it.</div><div style="margin-top:10px;display:flex;align-items:center;gap:8px">' + pill('en', 'English') + pill('he', 'עברית') + '</div>');
+  }
+  // special food needs: closed by default
+  if (/^HomeFoodM?$/.test(name)) {
+    const h = '<div style="font-weight:600;font-size:16px;margin-bottom:2px">Special food needs</div>';
+    const i = t.indexOf(h);
+    if (i > 0) {
+      const st = i + h.length; let d = 0, e = st;
+      for (let k = st; k < t.length; k++) { if (t.startsWith('<div', k)) d++; else if (t.startsWith('</div>', k)) { d--; if (d === 0) { e = k + 6; break; } } }
+      const head = '<div onClick="{{ toggleDiet }}" role="button" style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer"><div><div style="font-weight:600;font-size:16px">Special food needs &amp; allergies</div><div style="font-size:14.5px;opacity:.75;margin-top:2px">{{ dietSum }}</div></div><span style="font-size:22px;line-height:1;transform:{{ dietRot }};display:inline-block">›</span></div>';
+      t = t.slice(0, i) + head + '<sc-if value="{{ dietShow }}"><div style="margin-top:12px">' + t.slice(st, e) + '</div></sc-if>' + t.slice(e);
+      s = s.replace('foodChips:', "dietShow: this.state.dietShow, dietRot: this.state.dietShow ? 'rotate(90deg)' : 'none', toggleDiet: () => this.setState({ dietShow: !this.state.dietShow }), dietSum: (() => { const n = ['Kosher', 'Vegetarian', 'Vegan', 'Gluten-free'].map((x, i) => P.diet[i] > 0 ? x + ' ' + P.diet[i] : '').filter(Boolean); if (P.allergy) n.push('Allergy: ' + P.allergy); return n.length ? n.join(' · ') : 'None added. Tap to add'; })(), foodChips:");
+    }
+  }
   s = HELPERS + s;
   s = s.replace('const DEFAULTS = { world: 0,', "const DEFAULTS = { date: nextSat(), place: 'My place, Tel Aviv', world: 0,");
   s = s.replace('return { party: WORLDS[P.world]', 'return { ...dateVals(P), party: WORLDS[P.world]');

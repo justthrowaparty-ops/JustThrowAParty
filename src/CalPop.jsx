@@ -18,7 +18,7 @@ export default function CalPop() {
         if (st && st.input === inp) { setSt(null); return; }
         const box = (inp.parentElement || inp).getBoundingClientRect();
         const v = inp.value ? new Date(inp.value + 'T12:00:00') : new Date();
-        const W = 320, H = 360;
+        const W = 280, H = 320;
         let left = Math.min(Math.max(8, box.left), window.innerWidth - W - 8);
         let top = box.bottom + 8; if (top + H > window.innerHeight - 8) top = Math.max(8, box.top - H - 8);
         setSt({ input: inp, top, left, y: v.getFullYear(), m: v.getMonth() });
@@ -45,21 +45,21 @@ export default function CalPop() {
     set.call(input, iso(y, m, d)); input.dispatchEvent(new Event('input', { bubbles: true }));
     setSt(null);
   };
-  const nb = { width: 40, height: 40, borderRadius: '50%', border: '2px solid ' + INK, background: CREAM, boxShadow: '2px 2px 0 ' + INK, cursor: 'pointer', font: "600 18px 'DM Sans',sans-serif", color: INK, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: 0 };
+  const nb = { width: 32, height: 32, borderRadius: '50%', border: '2px solid ' + INK, background: CREAM, boxShadow: '2px 2px 0 ' + INK, cursor: 'pointer', font: "600 16px 'DM Sans',sans-serif", color: INK, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: 0 };
   return (
-    <div ref={ref} style={{ position: 'fixed', top: st.top, left: st.left, width: 320, zIndex: 2000, background: CREAM, border: '2px solid ' + INK, borderRadius: 24, boxShadow: '5px 5px 0 ' + INK, padding: 16, boxSizing: 'border-box', fontFamily: "'DM Sans',sans-serif", color: INK }}>
+    <div ref={ref} style={{ position: 'fixed', top: st.top, left: st.left, width: 280, zIndex: 2000, background: CREAM, border: '2px solid ' + INK, borderRadius: 24, boxShadow: '5px 5px 0 ' + INK, padding: 14, boxSizing: 'border-box', fontFamily: "'DM Sans',sans-serif", color: INK }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
         <button style={nb} onClick={() => go(-1)} aria-label="Previous month">‹</button>
-        <div style={{ fontFamily: "'Gloock',serif", fontSize: 24 }}>{MN[m]} {y}</div>
+        <div style={{ fontFamily: "'Gloock',serif", fontSize: 19 }}>{MN[m]} {y}</div>
         <button style={nb} onClick={() => go(1)} aria-label="Next month">›</button>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 4, textAlign: 'center' }}>
-        {DN.map((d, i) => <div key={'h' + i} style={{ fontSize: 13, fontWeight: 600, opacity: 0.55, padding: '4px 0' }}>{d}</div>)}
+        {DN.map((d, i) => <div key={'h' + i} style={{ fontSize: 11.5, fontWeight: 600, opacity: 0.55, padding: '2px 0' }}>{d}</div>)}
         {cells.map((d, i) => {
           if (!d) return <div key={i} />;
           const id = iso(y, m, d), off = min && id < min, sel = id === cur, isT = id === tIso;
           return (
-            <button key={i} disabled={off} onClick={() => pick(d)} style={{ height: 38, borderRadius: '50%', border: sel ? '2px solid ' + INK : isT ? '2px solid ' + RED : '2px solid transparent', background: sel ? YEL : 'transparent', font: "600 16px 'DM Sans',sans-serif", color: INK, opacity: off ? 0.25 : 1, cursor: off ? 'default' : 'pointer', padding: 0, boxShadow: sel ? '2px 2px 0 ' + INK : 'none' }}>{d}</button>
+            <button key={i} disabled={off} onClick={() => pick(d)} style={{ height: 32, borderRadius: '50%', border: sel ? '2px solid ' + INK : isT ? '2px solid ' + RED : '2px solid transparent', background: sel ? YEL : 'transparent', font: "500 13.5px 'DM Sans',sans-serif", color: INK, opacity: off ? 0.25 : 1, cursor: off ? 'default' : 'pointer', padding: 0, boxShadow: sel ? '2px 2px 0 ' + INK : 'none' }}>{d}</button>
           );
         })}
       </div>

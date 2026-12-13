@@ -9,6 +9,7 @@ import { DCPage } from './dc/runtime';
 import PAGES from './dc/pages';
 import Admin from './pages/Admin';
 import CalPop from './CalPop';
+import { startInvites } from './invites';
 
 // ---- sign-in state shared with the canvas pages (they read it through window.__jtapGlobals) ----
 const AUTH = { user: null, rows: null, ready: false };
@@ -139,12 +140,10 @@ function DCRoute() {
         {bunts.length > 0 && (
           <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 600, zoom: scale, zIndex: 1, display: 'flex', pointerEvents: 'none', overflow: 'hidden' }}>
             <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
-              {bunts.filter((b) => b.mirror).flatMap((b) => [0, 1, 2, 3, 4, 5, 6].map((k) => <img key={b.src + b.left + k} src={b.src} alt="" style={{ position: 'absolute', left: `calc(100% + ${b.left - 568 * k}px)`, top: b.top, width: 1358, height: 440, transform: 'scaleX(-1)' }} />))}
+              {bunts.filter((b) => b.mirror).flatMap((b) => [0, 1, 2, 3, 4, 5].map((k) => <img key={b.src + b.left + k} src={b.src} alt="" style={{ position: 'absolute', left: `calc(100% + ${b.left - 568 * k}px)`, top: b.top + 52 * k, width: 1358, height: 440, transform: 'scaleX(-1)' }} />))}
             </div>
             <div style={{ width: 1440, flex: 'none' }} />
-            <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
-              {bunts.filter((b) => !b.mirror).flatMap((b) => [0, 1, 2, 3, 4, 5, 6].map((k) => <img key={b.src + b.left + k} src={b.src} alt="" style={{ position: 'absolute', left: b.left - 1440 + 568 * k, top: b.top, width: 1358, height: 440 }} />))}
-            </div>
+            <div style={{ flex: 1 }} />
           </div>
         )}
         {board}
@@ -173,23 +172,7 @@ export default function App() {
     return () => { document.removeEventListener('click', f, true); document.removeEventListener('keydown', k); };
   }, []);
   useEffect(() => { setMenu(null); }, [loc.pathname]);
-  // invitation text: wraps onto a new line and shrinks if it would run into the next line or leave the card
-  useEffect(() => {
-    const fit = (el) => {
-      const p = el.parentElement; if (!p) return;
-      if (!el.dataset.fs0) el.dataset.fs0 = parseFloat(getComputedStyle(el).fontSize);
-      let fs = parseFloat(el.dataset.fs0); el.style.fontSize = fs + 'px';
-      const sibs = Array.from(p.children).filter((c) => c !== el && c.offsetHeight > 0 && c.offsetTop > el.offsetTop + 6 && getComputedStyle(c).position === 'absolute').map((c) => c.offsetTop);
-      const limit = Math.min(sibs.length ? Math.min(...sibs) : 1e9, p.clientHeight) - 4;
-      let n = 0;
-      while (el.offsetTop + el.offsetHeight > limit && fs > parseFloat(el.dataset.fs0) * 0.4 && n++ < 40) { fs *= 0.94; el.style.fontSize = fs + 'px'; }
-    };
-    const all = () => document.querySelectorAll('[contenteditable="true"]').forEach(fit);
-    const onIn = (e) => { const el = e.target && e.target.closest && e.target.closest('[contenteditable="true"]'); if (el) fit(el); };
-    document.addEventListener('input', onIn);
-    const t = setTimeout(all, 400);
-    return () => { document.removeEventListener('input', onIn); clearTimeout(t); };
-  }, [loc.pathname]);
+  useEffect(() => { startInvites(); }, []);
   // smooth cross-fade between pages (and between vibes) where the browser supports it
   useEffect(() => {
     const f = (e) => {

@@ -4,7 +4,7 @@
 
 ## Product decisions (do not reopen without asking)
 - 7 worlds (Italian, Greek, Disco, Café, Garden, Wine, Coquette). The world shows through colour only, never through doodles or polaroids.
-- The budget chosen in step 2 drives the menu. Allergies and special food needs are always visible.
+- The budget chosen in step 2 drives the menu. Allergies and special food needs are always on the page as a row; the details are collapsed by default.
 - One cost number. One WhatsApp button. No RSVP. No task tracking (no checkboxes on to-dos or shopping).
 - Guest page: chip-in only if the host switched it on.
 - Past parties lead to a "the day after" page (not built yet).

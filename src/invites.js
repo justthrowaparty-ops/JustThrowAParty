@@ -1,0 +1,115 @@
+// Invitation text: your edits stay on every design and when you come back; English / Hebrew switch; host name from the account.
+const HE_WORLD = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'טעימת יין', 'יום קוקט'];
+const HE_RE = /[֐-׿]/;
+const getP = () => { try { return JSON.parse(localStorage.getItem('jtap2') || '{}'); } catch (e) { return {}; } };
+const setP = (patch) => { try { const s = getP(); Object.assign(s, patch); s.t = Date.now(); localStorage.setItem('jtap2', JSON.stringify(s)); } catch (e) {} };
+const userName = () => { try { return (window.__jtapGlobals && window.__jtapGlobals().uName) || ''; } catch (e) { return ''; } };
+
+const roleEls = () => Array.from(document.querySelectorAll('[contenteditable="true"]')).filter((e) => e.querySelector(':scope > .gen'));
+const lang = () => (getP().invLang === 'he' ? 'he' : 'en');
+
+function defaultText(role, el, P, lg) {
+  const name = userName();
+  const orig = el.dataset.orig || '';
+  const nl = /\n/.test(orig);
+  if (lg === 'he') {
+    if (role === 0) return 'מוזמנים ל';
+    if (role === 1) return HE_WORLD[P.world || 0] || HE_WORLD[0];
+    return 'מארח/ת:' + (nl ? '\n' : ' ') + (name || 'השם שלך');
+  }
+  if (role === 2) return 'Hosted by' + (nl ? '\n' : ' ') + (name || 'your name');
+  return orig;
+}
+
+function style(el, text) {
+  const he = HE_RE.test(text);
+  el.style.direction = he ? 'rtl' : '';
+  el.style.fontFamily = he ? "'Frank Ruhl Libre','Heebo',serif" : '';
+  el.style.letterSpacing = he ? 'normal' : '';
+  el.style.textTransform = he ? 'none' : '';
+  el.style.fontWeight = he ? '500' : '';
+}
+
+function fit(el) {
+  const p = el.parentElement; if (!p) return;
+  const fs0 = parseFloat(el.dataset.fs0 || getComputedStyle(el).fontSize);
+  let fs = fs0; el.style.fontSize = fs + 'px';
+  const h0 = parseFloat(el.dataset.h0 || el.offsetHeight);
+  const hmax = Math.max(h0 * 1.6, fs0 * 1.3);
+  const below = Array.from(p.children).filter((c) => c !== el && c.offsetHeight > 0 && (c.textContent || '').trim() && c.offsetTop > el.offsetTop + 20).map((c) => c.offsetTop);
+  const limit = Math.min(below.length ? Math.min(...below) : 1e9, p.clientHeight) - 4;
+  let n = 0;
+  while ((el.offsetHeight > hmax || el.offsetTop + el.offsetHeight > limit) && fs > fs0 * 0.4 && n++ < 40) { fs *= 0.94; el.style.fontSize = fs + 'px'; }
+}
+
+// plain lines on the card (date, place) that are wider than the card: shrink them, then let them wrap
+function fitLines(card) {
+  Array.from(card.children).forEach((c) => {
+    if (c.getAttribute('contenteditable') || !c.textContent.trim() || c.querySelector('img') || c.tagName === 'IMG') return;
+    if (!c.dataset.fs0) c.dataset.fs0 = parseFloat(getComputedStyle(c).fontSize);
+    const fs0 = parseFloat(c.dataset.fs0); let fs = fs0; c.style.fontSize = fs + 'px';
+    const wide = () => { const r = document.createRange(); r.selectNodeContents(c); return r.getBoundingClientRect().width > c.getBoundingClientRect().width - 8; };
+    let n = 0; while (wide() && fs > fs0 * 0.72 && n++ < 20) { fs *= 0.95; c.style.fontSize = fs + 'px'; }
+    if (wide()) c.style.whiteSpace = 'normal';
+  });
+}
+
+function applyEl(el, role, force) {
+  const P = getP(); const lg = lang();
+  const custom = (P.inv && P.inv[lg] && P.inv[lg][role]);
+  const text = custom != null ? custom : defaultText(role, el, P, lg);
+  const gen = el.querySelector(':scope > .gen');
+  if (gen && (force || gen.textContent !== text)) gen.textContent = text;
+  style(el, text);
+  fit(el);
+}
+
+function paintToggle() {
+  const lg = lang();
+  document.querySelectorAll('[data-invlang]').forEach((b) => {
+    const on = b.getAttribute('data-invlang') === lg;
+    b.style.background = on ? '#F3D057' : 'transparent';
+    b.style.fontWeight = on ? '700' : '500';
+  });
+}
+
+function init() {
+  const els = roleEls();
+  els.forEach((el, i) => {
+    if (el.dataset.inv) return;
+    el.dataset.inv = '1';
+    const gen = el.querySelector(':scope > .gen');
+    el.dataset.orig = gen ? gen.textContent : '';
+    el.dataset.role = String(i % 3);
+    el.dataset.fs0 = parseFloat(getComputedStyle(el).fontSize);
+    el.dataset.h0 = el.offsetHeight;
+    applyEl(el, i % 3, false);
+    if (el.parentElement && !el.parentElement.dataset.lines) { el.parentElement.dataset.lines = '1'; fitLines(el.parentElement); }
+  });
+  paintToggle();
+}
+
+export function startInvites() {
+  let raf = 0;
+  const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(init); });
+  mo.observe(document.body, { childList: true, subtree: true });
+  const onInput = (e) => {
+    const el = e.target && e.target.closest && e.target.closest('[contenteditable="true"][data-role]');
+    if (!el) return;
+    const role = parseInt(el.dataset.role, 10); const lg = lang();
+    const P = getP(); const inv = P.inv || {}; inv[lg] = Object.assign({}, inv[lg], { [role]: el.innerText.replace(/\n+$/, '') });
+    setP({ inv });
+    style(el, el.innerText); fit(el);
+  };
+  const onClick = (e) => {
+    const b = e.target && e.target.closest && e.target.closest('[data-invlang]');
+    if (!b) return;
+    setP({ invLang: b.getAttribute('data-invlang') });
+    roleEls().forEach((el) => { if (el.dataset.role != null) applyEl(el, parseInt(el.dataset.role, 10), true); });
+    paintToggle();
+  };
+  document.addEventListener('input', onInput); document.addEventListener('click', onClick);
+  // the account name can arrive a moment after the page
+  [1200, 3000].forEach((ms) => setTimeout(() => roleEls().forEach((el) => { if (el.dataset.role != null && el.dataset.role === '2') applyEl(el, 2, false); }), ms));
+  init();
+}
