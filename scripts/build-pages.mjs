@@ -51,7 +51,7 @@ function tweak(name, t, s) {
   }
   if (name === 'Login' || name === 'Signup') {
     t = t.replace(/width:1440px;height:\d+px/, 'width:1440px;height:840px').replace('min-height:760px', 'height:744px;overflow:hidden')
-      .replace('padding:96px 0 0', 'padding:14px 0 0').replace(/margin-bottom:16px/g, 'margin-bottom:8px').replace('padding:34px 36px 30px', 'padding:16px 36px 14px')
+      .replace('padding:96px 0 0', 'padding:' + (name === 'Login' ? 70 : 14) + 'px 0 0').replace(/margin-bottom:16px/g, 'margin-bottom:8px').replace('padding:34px 36px 30px', 'padding:16px 36px 14px')
       .replace('min-height:50px;padding:10px 16px', 'min-height:38px;padding:4px 16px').replace('font-size:24px;line-height:1.05;color:#B3202A;margin-top:8px', 'font-size:18px;line-height:1.05;color:#B3202A;margin-top:3px').replace('margin:0 0 22px 2px', 'margin:0 0 12px 2px').replace('font-size:64px;line-height:1', 'font-size:44px;line-height:1').replace('margin-bottom:6px">', 'margin-bottom:2px">')
       .replace('padding:64px 0 0', 'padding:22px 0 0').replace(/font-size:(?:44|48)px;line-height:1;color:#B3202A/, 'font-size:36px;line-height:1;color:#B3202A').replace(/min-height:56px/g, 'min-height:46px')
       .replace(/margin-top:16px;background:#FBF3E4/, 'margin-top:10px;background:#FBF3E4').replace(/margin-top:22px;text-align:center/g, 'margin-top:16px;text-align:center');
