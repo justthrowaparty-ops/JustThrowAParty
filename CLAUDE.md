@@ -7,6 +7,7 @@
 - The budget chosen in step 2 drives the menu. Allergies and special food needs are always on the page as a row; the details are collapsed by default.
 - One cost number. One WhatsApp button. No RSVP. No task tracking (no checkboxes on to-dos or shopping).
 - Guest page: chip-in only if the host switched it on.
+- Snacks mode = Snacks + Drinks only (own dishes and menu card follow). A change started from the finished plan returns straight to it ("Back to my plan"). The plan page is finished before guests arrive: nothing is cooked at the party.
 - Past parties lead to a "the day after" page (not built yet).
 
 ## Code

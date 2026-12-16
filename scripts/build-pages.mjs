@@ -1,6 +1,8 @@
 // Converts design/canvas-sources/*.dc.html into JS modules the DC runtime can render.
 import fs from 'node:fs';
 import path from 'node:path';
+import { tweak2 } from './tweaks2.mjs';
+const EXTRA = fs.readFileSync('scripts/helpers-extra.js', 'utf8');
 const SRC = 'design/canvas-sources', OUT = 'src/dc/pages';
 const blobs = {};
 for (const f of fs.readdirSync('public/blob')) blobs[f.split('.')[0]] = f;
@@ -102,14 +104,15 @@ function tweak(name, t, s) {
   t = t.replace(/14\njune\n2026/g, '{{ dateStack }}');
   t = t.replace(/<div style="([^"]*)"><span>Sat, 14 June<\/span>(<span[^>]*>pick<\/span>)<\/div>/, (m, st, pick) => '<div style="' + st + ';position:relative;cursor:pointer"><span>{{ dateShort }}</span>' + pick + '<input type="date" value="{{ dateIso }}" min="{{ dateMin }}" onInput="{{ onDate }}" onClick="{{ openDate }}" aria-label="Pick the date" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0"></div>');
   t = t.replace(/<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">My place, Tel Aviv<\/span>/, '<input value="{{ place }}" onInput="{{ onPlace }}" placeholder="Where is it?" aria-label="Where" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:inherit;padding:0">');
-  // loading screen: only what is really happening now, then straight on
+  // loading screen: five steps that tick in time with the bar, then straight on
   if (/^HomeLoadingM?$/.test(name)) {
+    t = t.replace(/<div style="margin-top:26px;opacity:0;animation:fadeup \.6s ease forwards;animation-delay:4\.8s"><a href="#\/HomeStep6M?"[\s\S]*?<\/a><\/div>/, '');
     const rs = '<div style="display:flex;align-items:center;gap:14px;padding:11px 0;';
     const parts = t.split(rs);
-    t = parts.filter((x, i) => i === 0 || !/Writing your invitation|Choosing \{\{ count \}\} dishes/.test(x.split('Open my party')[0].slice(0, 900))).join(rs);
-    [['2.1s', '0.3s'], ['2.8s', '1.0s'], ['3.0s', '1.2s'], ['3.7s', '1.9s'], ['3.9s', '2.1s'], ['4.6s', '2.8s']].forEach(([a, c]) => { t = t.split('animation-delay:' + a).join('animation-delay:' + c); });
-    t = t.replace(/animation:fill 5s/, 'animation:fill 3.4s').replace(/<div style="margin-top:26px;opacity:0;animation:fadeup \.6s ease forwards;animation-delay:4\.8s"><a href="#\/HomeStep6"[\s\S]*?<\/a><\/div>/, '');
-    s = s.replace('this.state = { P: loadP() };', "this.state = { P: loadP() }; setTimeout(() => { if (/HomeLoading/.test(location.hash)) location.hash = '#/HomeStep6'; }, 3700);");
+    if (parts.length !== 6) console.warn(name + ': loading rows', parts.length - 1);
+    t = parts.map((x, i) => { if (!i) return x; let n = 0; return x.replace(/animation-delay:[\d.]+s/g, () => 'animation-delay:' + (n++ === 0 ? (i - 1 + 0.1).toFixed(1) : String(i)) + 's'); }).join(rs);
+    t = t.replace(/animation:fill 5s ease-out/, 'animation:fill 5s linear');
+    s = s.replace('this.state = { P: loadP() };', "this.state = { P: loadP() }; setTimeout(() => { if (/HomeLoading/.test(location.hash)) location.hash = '#/HomeStep6'; }, 5600);");
   }
   // menu step
   if (/^HomeStep4M?$/.test(name)) {
@@ -182,7 +185,8 @@ class Component extends DCLogic`);
       s = s.replace('foodChips:', "dietShow: this.state.dietShow, dietRot: this.state.dietShow ? 'rotate(90deg)' : 'none', toggleDiet: () => this.setState({ dietShow: !this.state.dietShow }), dietSum: (() => { const n = ['Kosher', 'Vegetarian', 'Vegan', 'Gluten-free'].map((x, i) => P.diet[i] > 0 ? x + ' ' + P.diet[i] : '').filter(Boolean); if (P.allergy) n.push('Allergy: ' + P.allergy); return n.length ? n.join(' · ') : 'None added. Tap to add'; })(), foodChips:");
     }
   }
-  s = HELPERS + s;
+  ({ t, s } = tweak2(name, t, s));
+  s = HELPERS + EXTRA + s;
   s = s.replace('const DEFAULTS = { world: 0,', "const DEFAULTS = { date: nextSat(), place: 'My place, Tel Aviv', world: 0,");
   s = s.replace('return { party: WORLDS[P.world]', 'return { ...dateVals(P), party: WORLDS[P.world]');
   s = s.replace('timeTxt: fmtClock(P.start),', "place: P.place, onPlace: (e) => this.upd({ place: e.target.value }), onDate: (e) => { if (e.target.value) this.upd({ date: e.target.value }); }, openDate: (e) => { try { e.target.showPicker(); } catch (x) {} }, timeTxt: fmtClock(P.start),");

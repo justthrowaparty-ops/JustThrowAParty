@@ -172,6 +172,14 @@ export default function App() {
     return () => { document.removeEventListener('click', f, true); document.removeEventListener('keydown', k); };
   }, []);
   useEffect(() => { setMenu(null); }, [loc.pathname]);
+  // a change started from the finished plan brings you straight back to it
+  const prevPath = React.useRef('');
+  useEffect(() => {
+    const p = loc.pathname.replace(/M$/, ''), q = prevPath.current.replace(/M$/, '');
+    const EDIT = ['/HomeStart', '/HomeFood', '/HomeStep3', '/HomeStep4'];
+    try { if (q === '/HomeStep6' && EDIT.includes(p)) sessionStorage.setItem('jtap_edit', '1'); else if (!EDIT.includes(p)) sessionStorage.removeItem('jtap_edit'); } catch (e) {}
+    prevPath.current = loc.pathname;
+  }, [loc.pathname]);
   useEffect(() => { startInvites(); }, []);
   // smooth cross-fade between pages (and between vibes) where the browser supports it
   useEffect(() => {
