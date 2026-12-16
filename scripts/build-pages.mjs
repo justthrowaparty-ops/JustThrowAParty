@@ -102,6 +102,52 @@ function tweak(name, t, s) {
   t = t.replace(/14\njune\n2026/g, '{{ dateStack }}');
   t = t.replace(/<div style="([^"]*)"><span>Sat, 14 June<\/span>(<span[^>]*>pick<\/span>)<\/div>/, (m, st, pick) => '<div style="' + st + ';position:relative;cursor:pointer"><span>{{ dateShort }}</span>' + pick + '<input type="date" value="{{ dateIso }}" min="{{ dateMin }}" onInput="{{ onDate }}" onClick="{{ openDate }}" aria-label="Pick the date" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0"></div>');
   t = t.replace(/<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">My place, Tel Aviv<\/span>/, '<input value="{{ place }}" onInput="{{ onPlace }}" placeholder="Where is it?" aria-label="Where" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:inherit;padding:0">');
+  // menu step
+  if (/^HomeStep4M?$/.test(name)) {
+    const rep = (a, c) => { if (!t.includes(a)) console.warn('step4: missing', a.slice(0, 50)); t = t.split(a).join(c); };
+    t = t.replace(/>\{\{ wTable \}\}</, '>Your menu<');
+    t = t.replace('{{ perGuest }}</span>', '~{{ total }}</span>').replace(/a guest &middot; \{\{ total \}\} for \{\{ guests \}\}<\/span>/, 'estimate for {{ guests }} guests &middot; {{ perGuest }} each</span>');
+    t = t.replace(/<div style="font-size:14px;margin-top:4px;font-weight:600">\{\{ budgetNote \}\}<\/div>/, '<sc-if value="{{ overNote }}"><div style="font-size:14px;margin-top:4px;font-weight:600;color:#B3202A">{{ overNote }}</div></sc-if>');
+    t = t.replace(/<div style="font-size:13\.5px;opacity:\.8;margin-top:2px">\{\{ budgetNote \}\}<\/div>/, '<sc-if value="{{ overNote }}"><div style="font-size:13.5px;margin-top:2px;font-weight:600;color:#B3202A">{{ overNote }}</div></sc-if>');
+    t = t.replace(/<div style="font-size:13px;opacity:\.75;margin-top:2px">Everything included: food, drinks, water and ice\. Table and decor are extra\.<\/div>/, '');
+    // the three dots open a small menu on hover, not another row
+    const tg = t.match(/<div onClick="\{\{ r\.toggleMore \}\}"[^>]*>\{\{ r\.moreLabel \}\}<\/div>/);
+    const ac = t.match(/<sc-if value="\{\{ r\.moreOpen \}\}"[^>]*><div style="display:flex;gap:22px;margin:2px 0 4px">([\s\S]*?Remove<\/div>)<\/div><\/sc-if>/);
+    if (tg && ac) {
+      t = t.replace(ac[0], '');
+      t = t.replace(tg[0], '<div class="mw" style="position:relative;flex:none">' + tg[0] + '<div class="mm" style="position:absolute;right:0;top:24px;z-index:20;flex-direction:column;gap:8px;padding:10px 16px;background:#FBF3E4;border:2px solid #2A1F1A;border-radius:12px;box-shadow:3px 3px 0 #2A1F1A;{{ r.mmCss }}">' + ac[1] + '</div></div>');
+    } else console.warn('step4: more menu not found');
+    t = t.replace('</helmet>', '<style>.mw .mm{display:none}.mw:hover .mm{display:flex}@keyframes swapin{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}</style></helmet>');
+    rep('padding:6px 0;border-bottom:2px dotted rgba(42,31,26,.25)">', 'padding:6px 0;border-bottom:2px dotted rgba(42,31,26,.25);{{ r.anim }}">');
+    t = t.replace('<textarea rows="3" value="{{ ing }}"', '<div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap"><span style="font-size:14.5px">It is a</span><sc-for list="{{ catChips }}" as="c" hint-placeholder-count="4"><div onClick="{{ c.click }}" role="button" style="{{ c.css }}">{{ c.t }}</div></sc-for></div><sc-if value="{{ scaleNote }}"><div style="font-size:13.5px;opacity:.8;margin-top:6px">{{ scaleNote }}</div></sc-if><textarea rows="3" value="{{ ing }}"');
+    const sr = (a, c) => { if (!s.includes(a)) console.warn('step4 script: missing', a.slice(0, 60)); s = s.replace(a, c); };
+    sr('this.setState({ swapFor: null });', 'this.setState({ swapFor: null, flash: nid, lastOut: id }); setTimeout(() => this.setState({ flash: null }), 800);');
+    sr('swapFor: null, moreFor: null,', 'swapFor: null, moreFor: null, catSel: null, flash: null, lastOut: null,');
+    sr("showSwap: true, swapLabel: open ? 'Close' : 'Swap'", "showSwap: altsFor(P, id, 8).length > 0, swapLabel: 'Swap'");
+    sr("moreOpen: mo, moreLabel: mo ? '✕' : '⋯', toggleMore: () => this.setState({ moreFor: mo ? null : 'd' + id }),", "moreOpen: mo, mmCss: mo ? 'display:flex' : '', anim: this.state.flash === id ? 'animation:swapin .45s ease;' : '', moreLabel: mo ? '✕' : '⋯', toggleMore: () => this.setState({ moreFor: mo ? null : 'd' + id }),");
+    sr("return { moreOpen: mo, moreLabel:", "return { moreOpen: mo, mmCss: mo ? 'display:flex' : '', anim: '', moreLabel:");
+    sr('swap: () => this.setState({ swapFor: open ? null : id }),', 'swap: () => { const a = altsFor(P, id, 8).filter((x) => x.id !== this.state.lastOut); const c = a.length ? a : altsFor(P, id, 8); if (c.length) this.pick(id, c[Math.floor(Math.random() * c.length)].id); },');
+    sr('function altsFor(P, id) {', 'function altsFor(P, id, n) {');
+    sr('.slice(0, 3);\n}\nfunction metaOf', '.slice(0, n || 3);\n}\nfunction metaOf');
+    sr("+ ', serves ' + e.n + '.',", "+ (e.from && e.from !== e.n ? ', written for ' + e.from + ', multiplied for ' + e.n + '.' : ', serves ' + e.n + '.'),");
+    sr("it.id = 'x' + Date.now(); it.n = n; it.ing = lines; it.ready = false;", "if (this.state.catSel != null) it.cat = this.state.catSel; const k = P.guests / n; it.id = 'x' + Date.now(); it.from = n; it.n = P.guests; it.ing = k === 1 ? lines : lines.map((x) => scaleLine(x, k)); it.ready = false;");
+    sr("this.setState({ draft: '', ing: '', adding: false, serves: P.guests });", "this.setState({ draft: '', ing: '', adding: false, serves: P.guests, catSel: null });");
+    sr('const { P, swapFor, moreFor, adding, draft, serves, ing, recView } = this.state;', 'const { P, swapFor, moreFor, adding, draft, serves, ing, recView, catSel } = this.state;');
+    sr('addDish: () => this.addDish(),', "addDish: () => this.addDish(), overNote: /^Over/.test(budgetNote(P)) ? budgetNote(P) : '', catChips: ['Starter', 'Main', 'Dessert', 'Drink'].map((t, i) => ({ t, click: () => this.setState({ catSel: i }), css: 'cursor:pointer;padding:4px 14px;border-radius:999px;font-size:14.5px;' + (i === (catSel != null ? catSel : guessCat(draft.trim())) ? 'background:#F3D057;border:2px solid #2A1F1A' : 'background:transparent;border:2px dashed #2A1F1A') })), scaleNote: (() => { const n = parseInt(serves, 10); if (!n || n === P.guests) return ''; const k = Math.round(P.guests / n * 100) / 100; return 'Written for ' + n + '. We multiply every amount by ' + k + ' for your ' + P.guests + ' guests.'; })(),");
+    s = s.replace('class Component extends DCLogic', `function guessCat(v) {
+  if (/^(https?:\\/\\/)?[^\\s]+\\.[^\\s]+$/.test(v)) return 1;
+  const l = v.toLowerCase();
+  return /spritz|wine|cocktail|juice|lemonade|beer|punch|tea|coffee|mojito/.test(l) ? 3 : /cake|cookie|ice cream|tart|pie|mousse|brownie|sorbet|pudding|fruit|tiramisu|cannoli|gelato/.test(l) ? 2 : /salad|dip|soup|bread|skewer|hummus|bruschetta|olive|cheese|antipast/.test(l) ? 0 : 1;
+}
+function scaleLine(l, k) {
+  const m = l.match(/^(~?\\s*)(\\d+\\s+\\d\\/\\d|\\d+\\/\\d+|\\d+(?:[.,]\\d+)?|[\\u00bd\\u00bc\\u00be\\u2153\\u2154])(\\s*[-\\u2013]\\s*(\\d+(?:[.,]\\d+)?))?(.*)$/);
+  if (!m) return l;
+  const val = (x) => { const U = { '\\u00bd': 0.5, '\\u00bc': 0.25, '\\u00be': 0.75, '\\u2153': 1 / 3, '\\u2154': 2 / 3 }; if (U[x]) return U[x]; if (/\\s\\d\\/\\d/.test(x)) { const [w, f] = x.split(/\\s+/); const [a, b] = f.split('/'); return +w + a / b; } if (x.includes('/')) { const [a, b] = x.split('/'); return a / b; } return parseFloat(x.replace(',', '.')); };
+  const fmt = (n) => String(Math.round(n * 100) / 100);
+  return m[1] + fmt(val(m[2]) * k) + (m[4] ? '-' + fmt(parseFloat(m[4].replace(',', '.')) * k) : '') + m[5];
+}
+class Component extends DCLogic`);
+  }
   // snacks cost less than a full meal
   s = s.replace("budCap: shek(R[0]) + '\\u2013' + R[1] + ' a guest, about ' + shek(R[0] * P.guests) + '\\u2013' + shek(R[1] * P.guests)", "budCap: (() => { const f = P.food === 0 ? 0.6 : 1, a = Math.round(R[0] * f / 5) * 5, z = Math.round(R[1] * f / 5) * 5; return shek(a) + '\\u2013' + z + ' a guest, about ' + shek(a * P.guests) + '\\u2013' + shek(z * P.guests); })()");
   if (/^HomeStep4M?$/.test(name)) t = t.replace('{{ wLead }} We picked', 'We picked');
