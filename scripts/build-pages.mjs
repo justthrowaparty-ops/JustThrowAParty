@@ -103,6 +103,8 @@ function tweak(name, t, s) {
   t = t.replace(/<div style="([^"]*)"><span>Sat, 14 June<\/span>(<span[^>]*>pick<\/span>)<\/div>/, (m, st, pick) => '<div style="' + st + ';position:relative;cursor:pointer"><span>{{ dateShort }}</span>' + pick + '<input type="date" value="{{ dateIso }}" min="{{ dateMin }}" onInput="{{ onDate }}" onClick="{{ openDate }}" aria-label="Pick the date" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0"></div>');
   t = t.replace(/<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">My place, Tel Aviv<\/span>/, '<input value="{{ place }}" onInput="{{ onPlace }}" placeholder="Where is it?" aria-label="Where" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:inherit;padding:0">');
   // snacks cost less than a full meal
+  s = s.replace("budCap: shek(R[0]) + '\\u2013' + R[1] + ' a guest, about ' + shek(R[0] * P.guests) + '\\u2013' + shek(R[1] * P.guests)", "budCap: (() => { const f = P.food === 0 ? 0.6 : 1, a = Math.round(R[0] * f / 5) * 5, z = Math.round(R[1] * f / 5) * 5; return shek(a) + '\\u2013' + z + ' a guest, about ' + shek(a * P.guests) + '\\u2013' + shek(z * P.guests); })()");
+  if (/^HomeStep4M?$/.test(name)) t = t.replace('{{ wLead }} We picked', 'We picked');
   s = s.replace(/const base = d\.cpg \* P\.guests;/g, 'const base = d.cpg * P.guests * (P.food === 0 ? 0.6 : 1);').replace(/r\[1\] \* P\.guests/g, 'r[1] * P.guests * (P.food === 0 ? 0.6 : 1)');
   // invitation step: no "Optional", no date/place line, a language switch
   if (/^HomeStep3M?$/.test(name)) {

@@ -45,13 +45,17 @@ function fit(el) {
 // plain lines on the card (date, place) that are wider than the card: shrink them, then let them wrap
 function fitLines(card) {
   Array.from(card.children).forEach((c) => {
-    if (c.getAttribute('contenteditable') || !c.textContent.trim() || c.querySelector('img') || c.tagName === 'IMG') return;
-    if (!c.dataset.fs0) c.dataset.fs0 = parseFloat(getComputedStyle(c).fontSize);
-    const fs0 = parseFloat(c.dataset.fs0); let fs = fs0; c.style.fontSize = fs + 'px';
+    if (c.getAttribute('contenteditable') || !c.textContent.trim() || c.querySelector('img,svg,div,br') || c.tagName === 'IMG' || /\n/.test(c.textContent)) return;
     const wide = () => { const r = document.createRange(); r.selectNodeContents(c); return r.getBoundingClientRect().width > c.getBoundingClientRect().width - 8; };
+    if (!wide()) return;
+    if (c.dataset.fitO == null) c.dataset.fitO = JSON.stringify([c.style.fontSize, c.style.whiteSpace]);
+    const fs0 = parseFloat(getComputedStyle(c).fontSize); let fs = fs0;
     let n = 0; while (wide() && fs > fs0 * 0.72 && n++ < 20) { fs *= 0.95; c.style.fontSize = fs + 'px'; }
     if (wide()) c.style.whiteSpace = 'normal';
   });
+}
+function unfitLines(card) {
+  Array.from(card.children).forEach((c) => { if (c.dataset.fitO != null) { const [f, w] = JSON.parse(c.dataset.fitO); c.style.fontSize = f; c.style.whiteSpace = w; delete c.dataset.fitO; } });
 }
 
 function applyEl(el, role, force) {
@@ -62,6 +66,28 @@ function applyEl(el, role, force) {
   if (gen && (force || gen.textContent !== text)) gen.textContent = text;
   style(el, text);
   fit(el);
+}
+
+const MON = { january: 'ינואר', february: 'פברואר', march: 'מרץ', april: 'אפריל', may: 'מאי', june: 'יוני', july: 'יולי', august: 'אוגוסט', september: 'ספטמבר', october: 'אוקטובר', november: 'נובמבר', december: 'דצמבר', jan: 'ינו׳', feb: 'פבר׳', mar: 'מרץ', apr: 'אפר׳', jun: 'יוני', jul: 'יולי', aug: 'אוג׳', sep: 'ספט׳', oct: 'אוק׳', nov: 'נוב׳', dec: 'דצמ׳' };
+const DAY = { monday: 'יום שני', tuesday: 'יום שלישי', wednesday: 'יום רביעי', thursday: 'יום חמישי', friday: 'יום שישי', saturday: 'שבת', sunday: 'יום ראשון', mon: 'שני', tue: 'שלישי', wed: 'רביעי', thu: 'חמישי', fri: 'שישי', sat: 'שבת', sun: 'ראשון' };
+const heText = (t) => t
+  .replace(/(\d{1,2}):(\d{2})\s*(am|pm)/gi, (m, h, mi, ap) => { let H = parseInt(h, 10) % 12; if (/pm/i.test(ap)) H += 12; return String(H).padStart(2, '0') + ':' + mi; })
+  .replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\b/gi, (m) => MON[m.toLowerCase()])
+  .replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun)\b/gi, (m) => DAY[m.toLowerCase()]);
+const ORIGT = new WeakMap();
+// the date / time / place lines on the card follow the language too
+function localize(card, lg) {
+  const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach((n) => {
+    if (n.parentElement && n.parentElement.closest('[contenteditable="true"]')) return;
+    if (!ORIGT.has(n)) { if (!/\d/.test(n.nodeValue) && !/(january|february|march|april|may|june|july|august|september|october|november|december)/i.test(n.nodeValue)) return; ORIGT.set(n, n.nodeValue); }
+    const o = ORIGT.get(n); const t = lg === 'he' ? heText(o) : o;
+    if (n.nodeValue !== t) n.nodeValue = t;
+    const el = n.parentElement; if (!el) return;
+    const he = HE_RE.test(t);
+    el.style.fontFamily = he ? "'Frank Ruhl Libre','Heebo',serif" : ''; el.style.letterSpacing = he ? 'normal' : ''; el.style.textTransform = he ? 'none' : '';
+  });
 }
 
 function paintToggle() {
@@ -84,7 +110,7 @@ function init() {
     el.dataset.fs0 = parseFloat(getComputedStyle(el).fontSize);
     el.dataset.h0 = el.offsetHeight;
     applyEl(el, i % 3, false);
-    if (el.parentElement && !el.parentElement.dataset.lines) { el.parentElement.dataset.lines = '1'; fitLines(el.parentElement); }
+    if (el.parentElement && !el.parentElement.dataset.lines) { el.parentElement.dataset.lines = '1'; localize(el.parentElement, lang()); fitLines(el.parentElement); }
   });
   paintToggle();
 }
@@ -106,6 +132,7 @@ export function startInvites() {
     if (!b) return;
     setP({ invLang: b.getAttribute('data-invlang') });
     roleEls().forEach((el) => { if (el.dataset.role != null) applyEl(el, parseInt(el.dataset.role, 10), true); });
+    new Set(roleEls().map((e) => e.parentElement)).forEach((c) => { if (c) { localize(c, lang()); unfitLines(c); fitLines(c); } });
     paintToggle();
   };
   document.addEventListener('input', onInput); document.addEventListener('click', onClick);
