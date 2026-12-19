@@ -161,11 +161,12 @@ const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href
 window.__jtapImg = {
   download: async (id, name) => { try { saveBlob(await cardBlob(id), name); return 'saved'; } catch (e) { return 'failed'; } },
   share: async (id, name) => {
-    let blob; try { blob = await cardBlob(id); } catch (e) { return 'failed'; }
+    let blob; try { blob = await cardBlob(id); } catch (e) { return { r: 'failed' }; }
     const file = new File([blob], name, { type: 'image/png' });
-    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return 'shared'; } } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
-    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); window.open('https://web.whatsapp.com/', '_blank', 'noopener'); return 'copied'; } catch (e) {}
-    saveBlob(blob, name); return 'saved';
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return { r: 'shared' }; } } catch (e) { if (e && e.name === 'AbortError') return { r: 'cancel' }; }
+    let copied = false;
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); copied = true; } catch (e) {}
+    return { r: 'desktop', copied, url: URL.createObjectURL(blob) };
   },
 };
 
@@ -188,12 +189,17 @@ export default function App() {
     return () => { document.removeEventListener('click', f, true); document.removeEventListener('keydown', k); };
   }, []);
   useEffect(() => { setMenu(null); }, [loc.pathname]);
+  useEffect(() => { const on = () => { try { if (/HomeStep6/.test(location.hash)) sessionStorage.setItem('jtap_y6', String(window.scrollY)); } catch (e) {} }; window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on); }, []);
   // a change started from the finished plan brings you straight back to it
   const prevPath = React.useRef('');
   useEffect(() => {
     const p = loc.pathname.replace(/M$/, ''), q = prevPath.current.replace(/M$/, '');
     const EDIT = ['/HomeStart', '/HomeFood', '/HomeStep3', '/HomeStep4'];
     try { if (q === '/HomeStep6' && EDIT.includes(p)) sessionStorage.setItem('jtap_edit', '1'); else if (!EDIT.includes(p)) sessionStorage.removeItem('jtap_edit'); } catch (e) {}
+    try {
+      if (p === '/HomeStep6' && EDIT.includes(q)) { const y = +(sessionStorage.getItem('jtap_y6') || 0); [200, 600, 1200].forEach((ms) => setTimeout(() => { if (/HomeStep6/.test(location.hash)) window.scrollTo(0, y); }, ms)); }
+      else if (p !== '/HomeStep6' && !EDIT.includes(p)) { sessionStorage.removeItem('jtap_y6'); sessionStorage.removeItem('jtap_tab6'); }
+    } catch (e) {}
     prevPath.current = loc.pathname;
   }, [loc.pathname]);
   useEffect(() => { startInvites(); }, []);
