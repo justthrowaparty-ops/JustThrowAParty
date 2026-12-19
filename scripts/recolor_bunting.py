@@ -10,7 +10,7 @@ PAL = {  # three colours per world; flags cycle A B C B A B C (like the original
   'cafe':     ['#F1E3CC', '#B5733B', '#6E3A22'],
   'garden':   ['#F5E3A0', '#8BB080', '#E58FB0'],
   'wine':     ['#E3B73C', '#7A1F2B', '#4C7A34'],
-  'coquette': ['#F6C9D8', '#E07FA9', '#C0272D'],
+  'coquette': ['#F1E3C0', '#B8893A', '#2A1F1A'],
 }
 ORDER = [0, 1, 2, 1, 0, 1, 2]
 hexrgb = lambda h: np.array([int(h[i:i+2], 16) for i in (1, 3, 5)], float)

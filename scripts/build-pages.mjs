@@ -194,18 +194,18 @@ class Component extends DCLogic`);
 }
 
 const WLD = [
-  { id: 'greek', board: 'https://www.pinterest.com/justthrowaparty/greek-summer/', page: 'HomeGreek', name: 'Greek Summer', acc: '#2F5DA8', img: 'f8f19836c6920e04d905afeece6c8479', chips: ['Whitewash invite', 'Meze menu', 'Ouzo &amp; wine list', 'Blue-and-white table'],
+  { id: 'greek', board: 'https://www.pinterest.com/justthrowaparty/greek-summer/', sections: true, page: 'HomeGreek', name: 'Greek Summer', acc: '#2F5DA8', img: 'f8f19836c6920e04d905afeece6c8479', chips: ['Whitewash invite', 'Meze menu', 'Ouzo &amp; wine list', 'Blue-and-white table'],
     desc: 'Sun on whitewashed walls, plates in the middle of the table and a lunch that quietly turns into dinner. Everyone reaches, everyone shares.', mood: ['whitewashed walls', 'one very long lunch', 'blue shutters', 'plates to share'] },
-  { id: 'disco', board: 'https://www.pinterest.com/justthrowaparty/disco-night/', page: 'HomeDisco', name: 'Disco Night', acc: '#161319', img: '2534d7fed16a6544f3fc51401c81c4ac', chips: ['Glitter invite', 'Playlist starter', 'Mocktail &amp; cocktail menu', 'Mirror-ball decor list'],
+  { id: 'disco', board: 'https://www.pinterest.com/justthrowaparty/disco-night/', sections: true, page: 'HomeDisco', name: 'Disco Night', acc: '#161319', img: '2534d7fed16a6544f3fc51401c81c4ac', chips: ['Glitter invite', 'Playlist starter', 'Mocktail &amp; cocktail menu', 'Mirror-ball decor list'],
     desc: 'Lights down, volume up. Small bites you can eat with one hand, drinks that keep up, and a dance floor in the living room.', mood: ['mirror ball', 'one hand, one bite', 'silver and wine red', 'last song at midnight'] },
-  { id: 'cafe', page: 'HomeCafe', name: 'Birthday Café', acc: '#522B1A', img: 'eadef097d819afd71d781a357350d88c', chips: ['Cherry-red invite', 'Brunch menu', 'Pastry shopping list', 'Coffee-bar setup'],
+  { id: 'cafe', board: 'https://www.pinterest.com/justthrowaparty/birthday-caf%C3%A9/', page: 'HomeCafe', name: 'Birthday Café', acc: '#522B1A', img: 'eadef097d819afd71d781a357350d88c', chips: ['Cherry-red invite', 'Brunch menu', 'Pastry shopping list', 'Coffee-bar setup'],
     desc: 'Pastries first, candles later. A birthday that feels like the best corner table at your favourite café.', mood: ['warm croissants', 'iced coffee, red straw', 'candles later', 'the corner table'] },
-  { id: 'garden', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
+  { id: 'garden', board: 'https://www.pinterest.com/justthrowaparty/garden-party/', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
     desc: 'Golden hour, lemonade in jugs and string lights coming on as the sun goes down. Shoes optional.', mood: ['golden hour', 'a jug of lemonade', 'wildflowers in a vase', 'bare feet'] },
-  { id: 'wine', page: 'HomeWine', name: 'Wine Tasting', acc: '#C99A12', img: '911a1fefa771dd356280094c8144c3c6', chips: ['Cork-stamped invite', 'Tasting menu', 'Cheese-board list', 'Glass &amp; pairing setup'],
+  { id: 'wine', board: 'https://www.pinterest.com/justthrowaparty/wine-tasting/', page: 'HomeWine', name: 'Wine Tasting', acc: '#C99A12', img: '911a1fefa771dd356280094c8144c3c6', chips: ['Cork-stamped invite', 'Tasting menu', 'Cheese-board list', 'Glass &amp; pairing setup'],
     desc: 'A few good bottles, a plate built around every glass, and a table full of people pretending to taste cherry.', mood: ['a few good bottles', 'swirl and sip', 'cheese, always', 'pretend to taste cherry'] },
-  { id: 'coquette', page: 'HomeCoquette', name: 'Coquette', acc: '#E07FA9', img: '2346eb6139110a2813053e86457c1107', chips: ['Satin-bow invite', 'Pink drinks menu', 'Bows &amp; ribbons list', 'Pearl table setup'],
-    desc: 'Pink drinks, bows on everything, pearls and satin. Pretty plates and a table that looks like a gift.', mood: ['bows on everything', 'pink drinks', 'pearls and satin', 'a table like a gift'] },
+  { id: 'coquette', board: 'https://www.pinterest.com/justthrowaparty/old-hollywood-night/', sections: true, page: 'HomeCoquette', name: 'Old Hollywood Night', acc: '#B8893A', img: '2346eb6139110a2813053e86457c1107', chips: ['Gold-foil invite', 'Champagne &amp; martini menu', 'Pearls &amp; candles list', 'Black-tie table setup'],
+    desc: 'Champagne, pearls and candlelight. Small plates passed on silver trays and a table set like opening night.', mood: ['pearls and gold', 'candlelight', 'champagne coupes', 'opening night'] },
 ];
 const ITALIAN_BUNT_HOME = '0b8269e81700043dd8c529fedd680ed4';
 const OLD_STEP_BUNT = { greek: 'c691e976c2a1072a7d898c9439ae850a', disco: '3f6da4865290b1f35c95c94c43cae516', cafe: '212e9f4db9262492727f9d0212f7b5a1', garden: 'fc66d75bbc4b70eeaf8ceb387aa66af0', wine: '2efc7bc6d8709268d986cf6e06f89d16', coquette: '0404b6bfccb092cc55fcad95e6227476' };
@@ -214,7 +214,7 @@ const file = (id) => '/blob/' + blobs[id];
 
 const SEC_TITLE = { mood: 'the feeling', 'table-setup': 'the table', food: 'the food' };
 const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug}/" data-w="1300" style="min-height:420px"></div>`;
-const SECS = { greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'] };
+const SECS = { greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'], coquette: ['mood', 'table-setup', 'food'] };
 function inspirationPage(raw, w, i) {
   const nxt = WLD[(i + 1) % WLD.length];
   let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
@@ -228,16 +228,19 @@ function inspirationPage(raw, w, i) {
   const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:5px 5px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && w.id !== 'garden' && w.id !== 'wine' && w.id !== 'coquette' ? '#FBF3E4' : '#2A1F1A'};display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:240px;box-sizing:border-box;font-family:'Gloock',serif;font-size:34px;line-height:1.1">${txt}</div>`;
   const boardBlock = `<div style="padding:50px 56px 0">${(SECS[w.id] || []).map((sl, k) => secHtml(w.acc, sl, w.board, k === 0)).join('')}</div>`;
   const mood0 = `<div style="padding:50px 56px 0"><div style="display:flex;align-items:baseline;gap:18px;margin:0 0 26px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">the feeling</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">${w.mood.map(card).join('')}</div>`;
-  const mood = w.board ? boardBlock : mood0;
+  const mood = w.sections ? boardBlock : mood0;
   t = t.slice(0, a) + mood + t.slice(b);
   // pinterest block, next vibe
   if (w.board) t = t.replace('https://pin.it/7IaClXUuB', w.board).replace('Open the full board on Pinterest', 'Open the board on Pinterest'); else t = t.replace(/<div style="max-width:560px">.*?<\/a><\/div>(<div style="text-align:right)/s, '<div></div>$1');
   t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join('World' + nxt.id[0].toUpperCase() + nxt.id.slice(1) + '.dc.html');
   t = t.replace(/(<a href=")HomeO3\.dc\.html(" style="position:absolute;left:56px;top:22px)/, '$1' + w.page + '.dc.html$2');
-  t = t.replace(/height:2080px/, 'height:' + (w.board ? 1250 + 600 * (SECS[w.id] || []).length : 1620) + 'px');
+  t = t.replace(/height:2080px/, 'height:' + (w.sections ? 1250 + 600 * (SECS[w.id] || []).length : 1620) + 'px');
   return t;
 }
 
+const ren = (x) => x.replace(/Coquette\.dc\.html/g, '@@CQ@@').replace(/Coquette day/g, 'Old Hollywood night').replace(/Coquette/g, 'Old Hollywood').replace(/@@CQ@@/g, 'Coquette.dc.html')
+  .split('Pink drinks, bows on everything.').join('Pearls, gold and a little glamour.').split("cheer: 'bows on'").join("cheer: 'cheers, darling'").split('What goes on the pink table?').join('What goes on the golden table?').split('Pretty plates, pink drinks.').join('Champagne first, then the good stuff.')
+  .split('Pink drinks menu').join('Champagne &amp; martini menu').split('Bows &amp; ribbons list').join('Pearls &amp; candles list').split('Pearl table setup').join('Black-tie table setup').split('Satin-bow invite').join('Gold-foil invite').split('#E07FA9').join('#B8893A').split('224,127,169').join('184,137,58');
 const names = [];
 for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
   const name = f.replace('.dc.html', '');
@@ -249,7 +252,7 @@ for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
   const fix = (t) => t
     .replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => { if (!blobs[id]) throw new Error('missing blob ' + id); return '/blob/' + blobs[id]; })
     .replace(/([A-Za-z0-9_-]+)\.dc\.html/g, (m, n) => '#/' + n);
-  template = fix(template); script = fix(script);
+  template = ren(fix(template)); script = ren(fix(script));
   ({ template, script } = tweak(name, template, script));
   fs.writeFileSync(path.join(OUT, name + '.js'), 'export default ' + JSON.stringify({ name, template, script }) + ';\n');
   names.push(name);

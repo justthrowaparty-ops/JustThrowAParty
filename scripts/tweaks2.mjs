@@ -2,8 +2,8 @@
 import fs from 'node:fs';
 const LINKS = (() => { const j = JSON.parse(fs.readFileSync('data/links.json', 'utf8')); return { spotify: j.spotify, shein: j.shein }; })();
 const TABLE_IMGS = fs.existsSync('public/table') ? fs.readdirSync('public/table') : [];
-const TITLES = ['Italian classics, made to be shared', 'Greek flavours, made to be shared', 'Party bites and drinks that keep the night going', 'Pastries, coffee and sweet things', 'Fresh seasonal food for a long garden table', 'Small plates that love a good glass', 'Pretty little bites and pink drinks'];
-const SPOTIFY = ['italian dinner party', 'greek dinner party', 'disco party', 'cafe jazz brunch', 'garden party acoustic', 'wine tasting jazz', 'coquette pop'];
+const TITLES = ['Italian classics, made to be shared', 'Greek flavours, made to be shared', 'Party bites and drinks that keep the night going', 'Pastries, coffee and sweet things', 'Fresh seasonal food for a long garden table', 'Small plates that love a good glass', 'Small plates and champagne, passed on trays'];
+const SPOTIFY = ['italian dinner party', 'greek dinner party', 'disco party', 'cafe jazz brunch', 'garden party acoustic', 'wine tasting jazz', 'old hollywood jazz'];
 
 const tableScript = `
 const SPOT = ${JSON.stringify(SPOTIFY)};
@@ -11,7 +11,7 @@ const TBLIMG = ${JSON.stringify(TABLE_IMGS)};
 const WKEYS = ['italian', 'greek', 'disco', 'cafe', 'garden', 'wine', 'coquette'];
 const LINKS = ${JSON.stringify(LINKS)};
 const ACTLBL = { invite: 'Send', remind: 'Send reminder', photos: 'Ask for photos' };
-const HE_WORLD_NAMES = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'טעימת יין', 'יום קוקט'];
+const HE_WORLD_NAMES = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'טעימת יין', 'ערב הוליווד הישנה'];
 function gcalFor(P, td) {
   const pad = (n) => String(n).padStart(2, '0');
   const base = new Date((P.date || nextSat()) + 'T00:00:00');
@@ -25,7 +25,7 @@ const TBL = [
   { cloth: 'Brown kraft paper roll', plate: 'Small dessert plates', gl: 'Latte glasses and cups', nap: 'Paper napkins with a cherry-red print', can: 'Number or letter candles for the cake', mid: 'A cake stand for the cake', card: 'Mini menu cards', q: ['kraft paper table roll', 'red paper napkins', 'birthday number candles', 'cake stand', 'mini menu cards'] },
   { cloth: 'Linen cloth in green or white', plate: 'Mixed plates, any pattern', gl: 'Jam jars or stemless glasses', nap: 'Cloth napkins in sage', can: 'Candles in jars', mid: 'Wildflowers in small jars', card: 'Leaf place cards', q: ['linen tablecloth sage green', 'sage green napkins', 'jar candles', 'mason jar vase', 'leaf place cards'] },
   { cloth: 'Dark cloth or bare wood', plate: 'Small plates for cheese and bites', gl: 'One wine glass each, plus water glasses', nap: 'Dark linen napkins', can: 'Low candles', mid: 'A cheese board in the middle', card: 'Tasting note cards', q: ['dark linen tablecloth', 'dark linen napkins', 'tea light candles', 'cheese board', 'tasting note cards'] },
-  { cloth: 'Pink gingham cloth', plate: 'White plates with a scalloped edge', gl: 'Coupe or champagne glasses', nap: 'Pink napkins tied with a satin bow', can: 'Pink taper candles', mid: 'Pearl garland and bows down the middle', card: 'Bow place cards', q: ['pink gingham tablecloth', 'pink napkins', 'pink taper candles', 'pearl garland', 'bow place cards'] },
+  { cloth: 'Black or ivory cloth', plate: 'White plates with a gold rim', gl: 'Coupe or champagne glasses', nap: 'Ivory napkins with a gold ring', can: 'Tall ivory taper candles', mid: 'Pearl garland and gold candlesticks down the middle', card: 'Gold-edged place cards', q: ['black tablecloth', 'ivory napkins', 'ivory taper candles', 'pearl garland', 'gold candlesticks'] },
 ];
 function tableFor(P) {
   const w = TBL[P.world] || TBL[0]; const g = P.guests;

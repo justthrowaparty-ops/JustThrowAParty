@@ -11,4 +11,4 @@ Common ending for every prompt: "Soft natural light, overhead three-quarter angl
 - cafe: A sunny cafe-style table with brown kraft paper as the cloth, small dessert plates, cherry-red paper napkins, a cake on a cake stand, latte glasses, tiny menu cards.
 - garden: A long garden table under trees, linen cloth in sage green, mixed vintage plates, jam jars with wildflowers, candles in jars, string lights overhead.
 - wine: A wine tasting table with a dark linen cloth, small plates, a cheese board in the middle, one wine glass each plus water glasses, low candles, tasting note cards.
-- coquette: A pretty table with a pink gingham cloth, white scalloped plates, pink napkins tied with satin bows, pink taper candles, pearl garland and ribbon bows along the middle, coupe glasses.
+- coquette (Old Hollywood Night): A glamorous long table with a black cloth, white plates with a gold rim, ivory napkins with gold rings, tall ivory taper candles, pearl garland and gold candlesticks along the middle, coupe glasses, 1930s Hollywood mood.
