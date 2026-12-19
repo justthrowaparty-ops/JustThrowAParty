@@ -161,11 +161,17 @@ const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href
 window.__jtapImg = {
   download: async (id, name) => { try { saveBlob(await cardBlob(id), name); return 'saved'; } catch (e) { return 'failed'; } },
   share: async (id, name) => {
-    let blob; try { blob = await cardBlob(id); } catch (e) { return { r: 'failed' }; }
-    const file = new File([blob], name, { type: 'image/png' });
-    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return { r: 'shared' }; } } catch (e) { if (e && e.name === 'AbortError') return { r: 'cancel' }; }
-    let copied = false;
-    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); copied = true; } catch (e) {}
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const pr = cardBlob(id);
+    let copied = false, copyP = null;
+    // on a computer: start the clipboard write right away (inside the click) with a promise, so Chrome keeps the permission
+    if (!mobile) { try { copyP = navigator.clipboard.write([new ClipboardItem({ 'image/png': pr })]).then(() => { copied = true; }, () => {}); } catch (e) {} }
+    let blob; try { blob = await pr; } catch (e) { return { r: 'failed' }; }
+    if (mobile) {
+      const file = new File([blob], name, { type: 'image/png' });
+      try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return { r: 'shared' }; } } catch (e) { if (e && e.name === 'AbortError') return { r: 'cancel' }; }
+    }
+    if (copyP) await copyP;
     return { r: 'desktop', copied, url: URL.createObjectURL(blob) };
   },
 };
