@@ -34,6 +34,8 @@ function tweak(name, t, s) {
     const link = `<a href="#/World${w.id[0].toUpperCase()}${w.id.slice(1)}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;transform:rotate(-2deg)">see the inspiration</a>`;
     t = t.replace(/(Pick this vibe<svg[\s\S]*?<\/svg><\/a>)/, '$1' + link);
   }
+  t = t.replace(/title="([^"]*)"( style="display:block;text-decoration:none;color:#2A1F1A;flex:none" class="vt")/g, 'data-n="$1"$2');
+  if (t.includes('class="vt"')) t = '<style>.vt{position:relative}.vt:hover::after{content:attr(data-n);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:6px;background:#2A1F1A;color:#FBF3E4;font:600 13px DM Sans,sans-serif;padding:5px 11px;border-radius:999px;white-space:nowrap;z-index:50;pointer-events:none}</style>' + t;
   if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
   if (w || name === 'Piece-2qpu') { t = t.replace('width:1440px;height:900px', 'width:1440px;height:840px').replace('<span>© 2026</span>', ''); }
   for (const [k, id] of Object.entries(OLD_STEP_BUNT)) { t = t.split(file(id)).join('/blob/bunt-s-' + k + '.png'); s = s.split(file(id)).join('/blob/bunt-s-' + k + '.png'); }
@@ -69,12 +71,11 @@ function tweak(name, t, s) {
   if (/^World/.test(name)) t = t.replace(/(id="top" style="width:1440px;height:\d+px;)background:#FBF3E4;/, '$1background:#FBF3E4 radial-gradient(rgba(42,31,26,.14) 1.6px,transparent 1.7px) 0 0 / 26px 26px;');
   // logged-in state: "Hi, name" replaces Log in, and a My parties tab appears
   t = t.replace(/<a href="#\/Login" style="([^"]*)">Log in<\/a>/, (m, st) => '<sc-if value="{{ !uIn }}">' + m + '</sc-if><sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:6px 20px 6px 8px;border:2px solid #2A1F1A;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;background:#FBF3E4;box-shadow:3px 3px 0 #2A1F1A"><span style="width:30px;height:30px;border-radius:50%;background:#F3D057;border:2px solid #2A1F1A;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:15px">{{ uInit }}</span>Hi, {{ uName }}</a></sc-if>');
-  t = t.replace(/(<div style="position:absolute;left:50%;top:22px[^>]*>)(<a href="#\/HomeHow")/, '$1<sc-if value="{{ uIn }}"><a href="#/MyParties" style="font-weight:600;color:#2A1F1A;text-decoration:none;padding:8px 18px;border-radius:999px;display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box">My parties</a></sc-if>$2');
   t = t.replace(/<a href="#\/HomeHow"[^>]*>How it works<\/a>/g, '');
+  t = t.replace(/<div style="position:absolute;left:50%;top:22px[^>]*><\/div>/g, '');
   t = t.replace(/<div style="margin-top:14px;padding-top:10px;border-top:2px dotted rgba\(42,31,26,\.3\);font-size:12\.5px;opacity:\.75">prototype view:.*?logged in<\/span><\/div>/g, '');
   t = t.replace(/ that opens right here, step \d\./g, ' that opens right here.');
   t = t.replace('Just the link, no newsletter. Have an account?', 'Just the link, no newsletter.<div style="height:10px"></div>Have an account?');
-  t = t.replace(/(<div style="position:absolute;left:50%;top:22px[^>]*>(?:(?!<div)[\s\S])*?<\/div>)/, (m) => /My parties/.test(m) ? '<sc-if value="{{ uIn }}">' + m + '</sc-if>' : m);
   t = t.replace(/<div style="position:absolute;left:0;right:0;bottom:0;height:44px;background:#6F9B2B"><div [^>]*><\/div><\/div>/g, '');
   if (/^World/.test(name)) t = t.split('left:91px;top:-80px').join('left:91px;top:-40px');
   if (name === 'WorldItalian2') t = t.split(file(ITALIAN_BUNT_HOME)).join(file(ORIG_BUNT)).split('https://pin.it/7IaClXUuB').join('https://www.pinterest.com/justthrowaparty/italian-summer/');
@@ -202,8 +203,8 @@ const WLD = [
     desc: 'Pastries first, candles later. A birthday that feels like the best corner table at your favourite café.', mood: ['warm croissants', 'iced coffee, red straw', 'candles later', 'the corner table'] },
   { id: 'garden', board: 'https://www.pinterest.com/justthrowaparty/garden-party/', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
     desc: 'Golden hour, lemonade in jugs and string lights coming on as the sun goes down. Shoes optional.', mood: ['golden hour', 'a jug of lemonade', 'wildflowers in a vase', 'bare feet'] },
-  { id: 'wine', board: 'https://www.pinterest.com/justthrowaparty/wine-tasting/', page: 'HomeWine', name: 'Wine Tasting', acc: '#C99A12', img: '911a1fefa771dd356280094c8144c3c6', chips: ['Cork-stamped invite', 'Tasting menu', 'Cheese-board list', 'Glass &amp; pairing setup'],
-    desc: 'A few good bottles, a plate built around every glass, and a table full of people pretending to taste cherry.', mood: ['a few good bottles', 'swirl and sip', 'cheese, always', 'pretend to taste cherry'] },
+  { id: 'wine', board: 'https://www.pinterest.com/justthrowaparty/pink-champagne/', sections: true, page: 'HomeWine', name: 'Pink Champagne', acc: '#E07FA9', img: '911a1fefa771dd356280094c8144c3c6', chips: ['Pink-ribbon invite', 'Champagne menu', 'Canap&eacute; list', 'Coupes &amp; bubbles setup'],
+    desc: 'Pink bubbles, small bites and a toast to everything. A table of friends in their best, glasses never empty.', mood: ['pink bubbles', 'a toast to everything', 'small bites', 'glasses never empty'] },
   { id: 'coquette', board: 'https://www.pinterest.com/justthrowaparty/old-hollywood-night/', sections: true, page: 'HomeCoquette', name: 'Old Hollywood Night', acc: '#B8893A', img: '2346eb6139110a2813053e86457c1107', chips: ['Gold-foil invite', 'Champagne &amp; martini menu', 'Pearls &amp; candles list', 'Black-tie table setup'],
     desc: 'Champagne, pearls and candlelight. Small plates passed on silver trays and a table set like opening night.', mood: ['pearls and gold', 'candlelight', 'champagne coupes', 'opening night'] },
 ];
@@ -214,7 +215,7 @@ const file = (id) => '/blob/' + blobs[id];
 
 const SEC_TITLE = { mood: 'the feeling', 'table-setup': 'the table', food: 'the food' };
 const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug}/" data-w="1300" style="min-height:420px"></div>`;
-const SECS = { greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'], coquette: ['mood', 'table-setup', 'food'] };
+const SECS = { wine: ['mood', 'table-setup', 'food'], greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'], coquette: ['mood', 'table-setup', 'food'] };
 function inspirationPage(raw, w, i) {
   const nxt = WLD[(i + 1) % WLD.length];
   let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
@@ -240,7 +241,7 @@ function inspirationPage(raw, w, i) {
 
 const ren = (x) => x.replace(/Coquette\.dc\.html/g, '@@CQ@@').replace(/Coquette day/g, 'Old Hollywood night').replace(/Coquette/g, 'Old Hollywood').replace(/@@CQ@@/g, 'Coquette.dc.html')
   .split('Pink drinks, bows on everything.').join('Pearls, gold and a little glamour.').split("cheer: 'bows on'").join("cheer: 'cheers, darling'").split('What goes on the pink table?').join('What goes on the golden table?').split('Pretty plates, pink drinks.').join('Champagne first, then the good stuff.')
-  .split('Pink drinks menu').join('Champagne &amp; martini menu').split('Bows &amp; ribbons list').join('Pearls &amp; candles list').split('Pearl table setup').join('Black-tie table setup').split('Satin-bow invite').join('Gold-foil invite').split('#E07FA9').join('#B8893A').split('224,127,169').join('184,137,58');
+  .split('Wine tasting').join('Pink champagne night').split('Wine Tasting').join('Pink Champagne').split('Cork-stamped invite').join('Pink-ribbon invite').split('Tasting menu').join('Champagne menu').split('Cheese-board list').join('Canap&eacute; list').split('Glass &amp; pairing setup').join('Coupes &amp; bubbles setup').split('Swirl, sip, pretend you taste cherry.').join('Bubbles, pink and a toast to everything.').split('What goes with the wine?').join('What goes with the bubbles?').split('Plates built around the glass.').join('Small bites built around the bubbles.').split('#C99A12').join('#E07FA9').split('201,154,18').join('224,127,169').split('Pink drinks menu').join('Champagne &amp; martini menu').split('Bows &amp; ribbons list').join('Pearls &amp; candles list').split('Pearl table setup').join('Black-tie table setup').split('Satin-bow invite').join('Gold-foil invite').split('#E07FA9').join('#B8893A').split('224,127,169').join('184,137,58');
 const names = [];
 for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
   const name = f.replace('.dc.html', '');

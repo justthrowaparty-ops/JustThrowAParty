@@ -3,7 +3,7 @@
 "Pick a vibe. We did the rest." A party-planning site that sells ideas only: a generated invitation, a menu, a shopping list and a to-do.
 
 ## Product decisions (do not reopen without asking)
-- 7 worlds (Italian, Greek, Disco, Café, Garden, Wine, Old Hollywood Night; the id and page names still say coquette). The world shows through colour only, never through doodles or polaroids.
+- 7 worlds (Italian, Greek, Disco, Café, Garden, Pink Champagne (replaced Wine Tasting), Old Hollywood Night; ids and page names still say wine and coquette). The world shows through colour only, never through doodles or polaroids.
 - The budget chosen in step 2 drives the menu. Allergies and special food needs are always on the page as a row; the details are collapsed by default.
 - One cost number. One WhatsApp button. No RSVP. No task tracking (no checkboxes on to-dos or shopping).
 - Guest page: chip-in only if the host switched it on.

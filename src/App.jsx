@@ -14,7 +14,7 @@ import { startInvites } from './invites';
 
 // ---- sign-in state shared with the canvas pages (they read it through window.__jtapGlobals) ----
 const AUTH = { user: null, rows: null, ready: false, admin: false };
-const WNAMES = ['Italian night', 'Greek night', 'Disco night', 'Birthday café', 'Garden party', 'Wine tasting', 'Old Hollywood night'];
+const WNAMES = ['Italian night', 'Greek night', 'Disco night', 'Birthday café', 'Garden party', 'Pink champagne night', 'Old Hollywood night'];
 const fmtDay = (iso) => { try { return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return ''; } };
 const userName = (u) => { const n = (u && (u.user_metadata?.full_name || u.user_metadata?.name)) || (u && u.email ? u.email.split('@')[0] : ''); return (n || '').split(' ')[0]; };
 let afterAuth = () => {};
