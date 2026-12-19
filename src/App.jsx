@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { toBlob } from 'html-to-image';
 import { flushSync } from 'react-dom';
 import { Routes, Route, Navigate, useLocation, useParams, useNavigate } from 'react-router-dom';
 import { sb } from './lib/supabase';
@@ -153,6 +154,21 @@ function DCRoute() {
 }
 
 let started = false;
+
+// card -> image: share sheet on phones, clipboard + WhatsApp on desktop, else a download
+const cardBlob = (id) => { const el = document.getElementById(id); if (!el) return Promise.reject(new Error('no card')); return toBlob(el, { pixelRatio: 3, cacheBust: true }); };
+const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
+window.__jtapImg = {
+  download: async (id, name) => { try { saveBlob(await cardBlob(id), name); return 'saved'; } catch (e) { return 'failed'; } },
+  share: async (id, name) => {
+    let blob; try { blob = await cardBlob(id); } catch (e) { return 'failed'; }
+    const file = new File([blob], name, { type: 'image/png' });
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return 'shared'; } } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); window.open('https://web.whatsapp.com/', '_blank', 'noopener'); return 'copied'; } catch (e) {}
+    saveBlob(blob, name); return 'saved';
+  },
+};
+
 export default function App() {
   const [, bump] = useState(0);
   const loc = useLocation();

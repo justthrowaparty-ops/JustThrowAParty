@@ -1,0 +1,5 @@
+{
+  "_note": "One Spotify playlist and one Shein board per world, in this order: Italian, Greek, Disco, Cafe, Garden, Wine, Coquette. Empty = the plan page falls back to a search link. Shein: use the link from the board's own Share button (it has group_id_token). A link copied from the address bar does not open for other people.",
+  "spotify": ["", "", "", "", "", "", ""],
+  "shein": ["", "", "", "", "", "", ""]
+}
