@@ -27,19 +27,35 @@ const TBL = [
   { cloth: 'Blush pink or white cloth', plate: 'Small plates for canap\u00e9s', gl: 'Champagne coupes or flutes, plus water glasses', nap: 'Pink or white napkins', can: 'Pink taper candles', mid: 'An ice bucket and fresh flowers in the middle', card: 'Menu cards with the bubbles on offer', q: ['pink tablecloth', 'pink napkins', 'pink taper candles', 'champagne coupes', 'ice bucket'] },
   { cloth: 'Black or ivory cloth', plate: 'White plates with a gold rim', gl: 'Coupe or champagne glasses', nap: 'Ivory napkins with a gold ring', can: 'Tall ivory taper candles', mid: 'Pearl garland and gold candlesticks down the middle', card: 'Gold-edged place cards', q: ['black tablecloth', 'ivory napkins', 'ivory taper candles', 'pearl garland', 'gold candlesticks'] },
 ];
+const TBLV = {
+  0: {
+    meal: { cloth: 'Red and white gingham', plate: 'Sage-green dinner plates, plus white plates with a blue rim for the pasta', gl: 'Stemmed spritz glasses and short water tumblers', nap: 'Striped or plain linen napkins in grey and white', can: 'White taper candles in simple holders', mid: 'Vine tomatoes on a stand and wildflowers in a tin can', card: 'Handwritten place cards', q: ['red gingham tablecloth', 'striped linen napkins', 'white taper candles', 'wildflowers tin can vase', 'place cards'], extra: [{ n: 'Bread basket', d: 'A wicker basket with a cloth', fix: 2 }, { n: 'Small bowls', d: 'For parmesan and olives', fix: 3 }] },
+    snacks: { cloth: 'Red and white gingham, one long table', plate: 'Stacks of small white and sage plates', gl: 'Spritz glasses and water tumblers', nap: 'Striped linen napkins, in a basket', can: 'Tall white tapers', mid: 'Potted basil and tomato plants in terracotta', card: 'Small labels for the dishes', cardN: 8, q: ['red gingham tablecloth', 'striped linen napkins', 'white taper candles', 'terracotta pots', 'food labels'], extra: [{ n: 'Wooden boards and platters', d: 'For the antipasti', fix: 4 }, { n: 'Bread baskets', d: 'Wicker, lined with a cloth', fix: 2 }, { n: 'Small bowls', d: 'For olives and dips', fix: 4 }, { n: 'Water jug', d: 'Glass or metal', fix: 2 }, { n: 'Cutlery basket', d: 'Forks and napkins in one basket', fix: 1 }] }
+  },
+  1: {
+    meal: { cloth: 'Natural linen cloth with kraft paper over it', plate: 'White dinner plates and small plates', gl: 'Wine glasses and clear or green tumblers', nap: 'White cloth napkins', can: 'Tall tapers, with tea lights in small glasses', mid: 'A runner of bougainvillea or pink flowers down the middle', card: 'Small cards', q: ['natural linen tablecloth', 'white cloth napkins', 'taper candles', 'faux bougainvillea garland', 'place cards'], extra: [{ n: 'Small bowls', d: 'Terracotta, for dips and olives', fix: 4 }, { n: 'Water carafes', d: 'Glass', fix: 2 }] },
+    snacks: { cloth: 'Brown kraft paper over a white linen cloth', plate: 'White plates, stacked at one end', gl: 'Water tumblers, plus carafes with lemon', nap: 'White cloth napkins', can: 'Pillar candles and tea lights in small glasses', mid: 'Bougainvillea and olive branches in terracotta vases', card: 'Small labels for the dishes', cardN: 8, q: ['kraft paper table roll', 'white cloth napkins', 'pillar candles glass', 'faux olive branch', 'food labels'], extra: [{ n: 'Terracotta bowls', d: 'For dips and olives', fix: 4 }, { n: 'Wicker bread baskets', d: 'Lined with a cloth', fix: 2 }, { n: 'Glass carafes', d: 'For lemon water', fix: 2 }, { n: 'Serving platters', d: 'White, large', fix: 4 }] }
+  },
+  6: {
+    meal: { cloth: 'White lace tablecloth', plate: 'White plates with a silver rim', gl: 'Crystal wine glasses and water glasses', nap: 'Ivory linen napkins, each with a sprig of greenery', can: 'White taper candles in silver holders', mid: 'A silver candelabra with pearls and white roses', card: 'Place cards', q: ['white lace tablecloth', 'ivory linen napkins', 'white taper candles', 'silver candelabra', 'place cards'], extra: [{ n: 'Silver bowl or compote dish', d: 'For the centre of the table', fix: 1 }, { n: 'Pearl strands', d: 'Draped around the candlesticks', fix: 2 }, { n: 'White roses', d: 'Short stems, loose on the table', per: 0.5 }] },
+    snacks: { cloth: 'White satin and lace cloths, layered', plate: 'Small plates with a silver rim', gl: 'Crystal coupe glasses', nap: 'Ivory napkins', can: 'Silver candelabras with white tapers', mid: 'Tiered silver stands, pearls and roses', card: 'Small labels for the dishes', cardN: 8, q: ['white satin tablecloth', 'ivory napkins', 'white taper candles', 'silver tiered stand', 'food labels'], extra: [{ n: 'Tiered stands', d: 'Silver, for the small bites and sweets', fix: 3 }, { n: 'Silver platters', d: 'For oysters and canapes', fix: 3 }, { n: 'Pearl strands', d: 'Draped over the table', fix: 3 }, { n: 'Cake stand', d: 'For the centrepiece cake', fix: 1 }] }
+  }
+};
 function tableFor(P) {
-  const w = TBL[P.world] || TBL[0]; const g = P.guests;
+  const v = TBLV[P.world || 0]; const sn = P.food === 0; const w = (v && (sn ? v.snacks : v.meal)) || TBL[P.world] || TBL[0]; const g = P.guests;
   const size = g <= 8 ? '140 x 180 cm' : g <= 14 ? '140 x 260 cm' : '140 x 260 cm each';
   const lk = (q) => 'https://www.shein.com/pdsearch/' + encodeURIComponent(q) + '/';
   const rows = [
     { n: 'Tablecloth', d: w.cloth + ', ' + size, q: g > 14 ? '2' : '1', href: lk(w.q[0]) },
-    { n: 'Plates', d: P.food === 0 ? 'Small plates for snacks' : w.plate, q: String(g), href: '' },
+    { n: 'Plates', d: (P.food === 0 && !w.cardN) ? 'Small plates for snacks' : w.plate, q: String(g), href: '' },
     { n: 'Glasses', d: w.gl, q: String(g), href: '' },
     { n: 'Napkins', d: w.nap, q: String(g * 2), href: lk(w.q[1]) },
     { n: 'Candles', d: w.can, q: String(Math.max(6, Math.ceil(g / 2))), href: lk(w.q[2]) },
     { n: 'Centerpiece', d: w.mid, q: '1', href: lk(w.q[3]) },
   ];
-  if (g <= 16) rows.push({ n: 'Place cards', d: w.card, q: String(g), href: lk(w.q[4]) });
+  (w.extra || []).forEach((x) => rows.push({ n: x.n, d: x.d, q: String(x.fix || Math.ceil(g * (x.per || 1))), href: '' }));
+  if (w.cardN) rows.push({ n: 'Dish labels', d: w.card, q: String(w.cardN), href: lk(w.q[4]) });
+  else if (g <= 16) rows.push({ n: 'Place cards', d: w.card, q: String(g), href: lk(w.q[4]) });
   return rows;
 }
 function icsFor(P, td) {
