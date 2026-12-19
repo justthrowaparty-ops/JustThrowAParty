@@ -36,6 +36,12 @@ function tweak(name, t, s) {
   }
   t = t.replace(/title="([^"]*)"( style="display:block;text-decoration:none;color:#2A1F1A;flex:none" class="vt")/g, 'data-n="$1"$2');
   if (t.includes('class="vt"')) t = '<style>.vt{position:relative}.vt:hover::after{content:attr(data-n);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:6px;background:#2A1F1A;color:#FBF3E4;font:600 13px DM Sans,sans-serif;padding:5px 11px;border-radius:999px;white-space:nowrap;z-index:50;pointer-events:none}</style>' + t;
+  if (t.includes('a07f1c67e829') || t.includes('1d3bddb1f277')) {
+    const ACC = ['#B3202A', '#2F5DA8', '#161319', '#522B1A', '#8BB080', '#E07FA9', '#B8893A'], INK = ['#B3202A', '#2F5DA8', '#161319', '#522B1A', '#4F7A45', '#B5467A', '#8A6420'], FS = [76, 76, 72, 60, 64, 44, 46];
+    let css = '';
+    for (let i = 1; i < 7; i++) css += `html[data-w="${i}"] [style*="a07f1c67e829"]{background:linear-gradient(${ACC[i]},${ACC[i]}) top/100% 22px no-repeat,linear-gradient(${ACC[i]},${ACC[i]}) bottom/100% 22px no-repeat,#F2EAD8!important}html[data-w="${i}"] [style*="a07f1c67e829"]>div:nth-child(2){font-size:${FS[i]}px!important;top:${44 + Math.round((76 - FS[i]) * 0.55)}px!important}html[data-w="${i}"] [style*="1d3bddb1f277"]{background:linear-gradient(${ACC[i]},${ACC[i]}) top/100% 22px no-repeat,linear-gradient(${ACC[i]},${ACC[i]}) bottom/100% 22px no-repeat,#FBF3E4!important}html[data-w="${i}"] [style*="1d3bddb1f277"] div{color:${INK[i]}!important}`;
+    t = '<style>' + css + '</style>' + t;
+  }
   if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
   if (w || name === 'Piece-2qpu') { t = t.replace('width:1440px;height:900px', 'width:1440px;height:840px').replace('<span>© 2026</span>', ''); }
   for (const [k, id] of Object.entries(OLD_STEP_BUNT)) { t = t.split(file(id)).join('/blob/bunt-s-' + k + '.png'); s = s.split(file(id)).join('/blob/bunt-s-' + k + '.png'); }
@@ -239,7 +245,7 @@ function inspirationPage(raw, w, i) {
   return t;
 }
 
-const ren = (x) => x.replace(/Coquette\.dc\.html/g, '@@CQ@@').replace(/Coquette day/g, 'Old Hollywood night').replace(/Coquette/g, 'Old Hollywood').replace(/@@CQ@@/g, 'Coquette.dc.html')
+const ren = (x) => x.replace(/(Home|World)Coquette/g, '$1@@CQ@@').replace(/Coquette day/g, 'Old Hollywood night').replace(/Coquette/g, 'Old Hollywood').replace(/@@CQ@@/g, 'Coquette')
   .split('Pink drinks, bows on everything.').join('Pearls, gold and a little glamour.').split("cheer: 'bows on'").join("cheer: 'cheers, darling'").split('What goes on the pink table?').join('What goes on the golden table?').split('Pretty plates, pink drinks.').join('Champagne first, then the good stuff.')
   .split('Wine tasting').join('Pink champagne night').split('Wine Tasting').join('Pink Champagne').split('Cork-stamped invite').join('Pink-ribbon invite').split('Tasting menu').join('Champagne menu').split('Cheese-board list').join('Canap&eacute; list').split('Glass &amp; pairing setup').join('Coupes &amp; bubbles setup').split('Swirl, sip, pretend you taste cherry.').join('Bubbles, pink and a toast to everything.').split('What goes with the wine?').join('What goes with the bubbles?').split('Plates built around the glass.').join('Small bites built around the bubbles.').split('#C99A12').join('#E07FA9').split('201,154,18').join('224,127,169').split('Pink drinks menu').join('Champagne &amp; martini menu').split('Bows &amp; ribbons list').join('Pearls &amp; candles list').split('Pearl table setup').join('Black-tie table setup').split('Satin-bow invite').join('Gold-foil invite').split('#E07FA9').join('#B8893A').split('224,127,169').join('184,137,58');
 const names = [];
