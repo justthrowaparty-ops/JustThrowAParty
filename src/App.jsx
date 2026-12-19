@@ -13,7 +13,7 @@ import CalPop from './CalPop';
 import { startInvites } from './invites';
 
 // ---- sign-in state shared with the canvas pages (they read it through window.__jtapGlobals) ----
-const AUTH = { user: null, rows: null, ready: false };
+const AUTH = { user: null, rows: null, ready: false, admin: false };
 const WNAMES = ['Italian night', 'Greek night', 'Disco night', 'Birthday café', 'Garden party', 'Wine tasting', 'Coquette day'];
 const fmtDay = (iso) => { try { return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return ''; } };
 const userName = (u) => { const n = (u && (u.user_metadata?.full_name || u.user_metadata?.name)) || (u && u.email ? u.email.split('@')[0] : ''); return (n || '').split(' ')[0]; };
@@ -235,7 +235,8 @@ export default function App() {
         const today = new Date().toISOString().slice(0, 10);
         const rows = data || [];
         AUTH.rows = [...rows.filter((r) => !r.party_date || r.party_date >= today), ...rows.filter((r) => r.party_date && r.party_date < today).reverse()];
-      } else AUTH.rows = null;
+        try { const a = await sb.rpc('is_admin'); AUTH.admin = !!a.data; } catch (e) { AUTH.admin = false; }
+      } else { AUTH.rows = null; AUTH.admin = false; }
       try { if (AUTH.user) localStorage.setItem('jtap_u', JSON.stringify({ n: userName(AUTH.user) })); else localStorage.removeItem('jtap_u'); } catch (e) {}
       AUTH.ready = true;
       bump((x) => x + 1);
@@ -271,6 +272,7 @@ export default function App() {
       {menu && AUTH.user && (
         <div data-usermenu="1" style={{ position: 'fixed', right: menu.right, top: menu.top, zIndex: 1000, background: '#FBF3E4', border: '2px solid #2A1F1A', borderRadius: 16, boxShadow: '4px 4px 0 #2A1F1A', padding: 6, minWidth: 190 }}>
           <a href="#/MyParties" style={itm}>My parties</a>
+          {AUTH.admin && <a href="#/admin" style={itm}>Admin &amp; statistics</a>}
           <button style={itm} onClick={() => { setMenu(null); if (sb) sb.auth.signOut(); }}>Log out</button>
         </div>
       )}
