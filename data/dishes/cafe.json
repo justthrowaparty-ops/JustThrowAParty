@@ -1,0 +1,827 @@
+{
+  "world": "cafe",
+  "version": 1,
+  "dishes": [
+    {
+      "id": "cafe-001",
+      "world": "cafe",
+      "category": "starter",
+      "name": "Mini croissant sandwiches",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "workMin": 15,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 9,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Mini croissants",
+          "qty": 2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Cream cheese",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Cucumbers",
+          "qty": 0.1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Tomatoes",
+          "qty": 30,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Split the croissants.",
+        "Fill with cream cheese, cucumber and tomato."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-002",
+      "world": "cafe",
+      "category": "starter",
+      "name": "Small mixed salad",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 4,
+      "finishAtServing": true,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Lettuce",
+          "qty": 0.15,
+          "unit": "head"
+        },
+        {
+          "name": "Cherry tomatoes",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Cucumbers",
+          "qty": 0.2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 8,
+          "unit": "ml"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Chop and toss everything.",
+        "Dress just before serving."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-003",
+      "world": "cafe",
+      "category": "starter",
+      "name": "Muesli and yogurt cups",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten",
+        "nuts"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "Greek yogurt",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Granola",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Berries",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Honey",
+          "qty": 8,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Layer yogurt, granola and berries in small cups.",
+        "Finish with honey."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-004",
+      "world": "cafe",
+      "category": "starter",
+      "name": "Chia pudding",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 5,
+      "waitMin": 240,
+      "makeAhead": true,
+      "costPerGuestILS": 5,
+      "finishAtServing": false,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "Chia seeds",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Oat milk",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Maple syrup",
+          "qty": 8,
+          "unit": "ml"
+        },
+        {
+          "name": "Berries",
+          "qty": 25,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Stir chia into milk and syrup.",
+        "Chill at least 4 hours or overnight.",
+        "Top with berries."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-005",
+      "world": "cafe",
+      "category": "main",
+      "name": "Small sandwiches platter",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 20,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 10,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Sandwich bread",
+          "qty": 3,
+          "unit": "slices"
+        },
+        {
+          "name": "Eggs",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Cream cheese",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Cucumbers",
+          "qty": 0.15,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Make egg salad and cream cheese with cucumber fillings.",
+        "Fill, cut off crusts and cut into triangles."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-006",
+      "world": "cafe",
+      "category": "main",
+      "name": "Cinnamon buns",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 30,
+      "waitMin": 90,
+      "makeAhead": true,
+      "costPerGuestILS": 5,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Puff pastry",
+          "qty": 0.5,
+          "unit": "sheets"
+        },
+        {
+          "name": "Butter",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Cinnamon",
+          "qty": 1,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Spread pastry with butter, sugar and cinnamon.",
+        "Roll, slice and bake at 190°C for 20 minutes."
+      ],
+      "blurb": "Or buy them from the bakery."
+    },
+    {
+      "id": "cafe-007",
+      "world": "cafe",
+      "category": "dessert",
+      "name": "Chocolate chip cookies",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 15,
+      "waitMin": 15,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Flour",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.15,
+          "unit": "pcs"
+        },
+        {
+          "name": "Chocolate chips",
+          "qty": 15,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Cream butter and sugar, add egg, then flour and chips.",
+        "Bake small balls at 180°C for 10 to 12 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-008",
+      "world": "cafe",
+      "category": "dessert",
+      "name": "Brownies and blondies",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 20,
+      "waitMin": 30,
+      "makeAhead": true,
+      "costPerGuestILS": 5,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Dark chocolate",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Flour",
+          "qty": 10,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Melt chocolate and butter, whisk in sugar and eggs, fold in flour.",
+        "Bake at 180°C for 25 minutes and cut into squares."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-009",
+      "world": "cafe",
+      "category": "dessert",
+      "name": "Carrot cake",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs",
+        "nuts"
+      ],
+      "workMin": 25,
+      "waitMin": 60,
+      "makeAhead": true,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Carrots",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Flour",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Cream cheese",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Walnuts",
+          "qty": 8,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Mix grated carrot with the batter and bake at 180°C for 45 minutes.",
+        "Cool, then cover with cream cheese frosting."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-010",
+      "world": "cafe",
+      "category": "dessert",
+      "name": "Banana bread",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "dairy"
+      ],
+      "workMin": 15,
+      "waitMin": 60,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Bananas",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Flour",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 12,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Butter",
+          "qty": 10,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Mash ripe bananas and mix with the rest.",
+        "Bake in a loaf tin at 175°C for 55 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-011",
+      "world": "cafe",
+      "category": "dessert",
+      "name": "Basque cheesecake",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 15,
+      "waitMin": 240,
+      "makeAhead": true,
+      "costPerGuestILS": 9,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Cream cheese",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Cream",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Sugar",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.5,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Whisk everything smooth.",
+        "Bake in a lined tin at 230°C for 35 minutes until dark on top.",
+        "Cool, then chill for 4 hours."
+      ],
+      "blurb": "The birthday cake, candles go here."
+    },
+    {
+      "id": "cafe-012",
+      "world": "cafe",
+      "category": "drink",
+      "name": "Cappuccino",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 4,
+      "finishAtServing": true,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "Ground coffee",
+          "qty": 9,
+          "unit": "g"
+        },
+        {
+          "name": "Milk",
+          "qty": 150,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Brew espresso and top with frothed milk."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-013",
+      "world": "cafe",
+      "category": "drink",
+      "name": "Americano, hot or iced",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 2,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 3,
+      "finishAtServing": true,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "Ground coffee",
+          "qty": 9,
+          "unit": "g"
+        },
+        {
+          "name": "Ice",
+          "qty": 60,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Brew espresso and top with hot water, or pour over ice."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-014",
+      "world": "cafe",
+      "category": "drink",
+      "name": "Iced coffee",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 4,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Ground coffee",
+          "qty": 9,
+          "unit": "g"
+        },
+        {
+          "name": "Milk",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Pour cold espresso and milk over ice."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-015",
+      "world": "cafe",
+      "category": "drink",
+      "name": "Chai, hot or iced",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 4,
+      "finishAtServing": true,
+      "servingStyle": "cup",
+      "ingredientsPerGuest": [
+        {
+          "name": "Chai tea bags",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Milk",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "Honey",
+          "qty": 8,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Steep chai in hot milk, sweeten, serve hot or over ice."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-016",
+      "world": "cafe",
+      "category": "drink",
+      "name": "Iced matcha latte",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 6,
+      "finishAtServing": true,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Matcha powder",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Milk",
+          "qty": 180,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Whisk matcha with a little hot water.",
+        "Pour over iced milk."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-017",
+      "world": "cafe",
+      "category": "drink",
+      "name": "Fresh orange juice",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 5,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Oranges",
+          "qty": 2,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Squeeze and serve cold."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "cafe-018",
+      "world": "cafe",
+      "category": "drink",
+      "name": "Lemonade",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Lemons",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Sugar",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Still water",
+          "qty": 250,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Stir lemon juice and sugar into cold water, add ice."
+      ],
+      "blurb": ""
+    }
+  ]
+}

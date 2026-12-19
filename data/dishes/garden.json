@@ -1,0 +1,776 @@
+{
+  "world": "garden",
+  "version": 1,
+  "dishes": [
+    {
+      "id": "garden-001",
+      "world": "garden",
+      "category": "starter",
+      "name": "Caprese salad",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 7,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Tomatoes",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Mozzarella balls",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Basil",
+          "qty": 0.1,
+          "unit": "bunch"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 8,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Slice tomatoes and mozzarella.",
+        "Layer with basil, oil and salt."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-002",
+      "world": "garden",
+      "category": "starter",
+      "name": "Leaf salad with edible flowers",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 6,
+      "finishAtServing": true,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Mixed leaves",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Edible flowers",
+          "qty": 0.1,
+          "unit": "pk"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 8,
+          "unit": "ml"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Toss leaves with lemon and oil.",
+        "Scatter the flowers on top at the last minute."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-003",
+      "world": "garden",
+      "category": "starter",
+      "name": "Cheese board with bread",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 12,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Cheeses",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Baguette",
+          "qty": 0.15,
+          "unit": "loaf"
+        },
+        {
+          "name": "Grapes",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Crackers",
+          "qty": 15,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Take the cheese out 30 minutes ahead.",
+        "Arrange with bread, crackers and grapes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-004",
+      "world": "garden",
+      "category": "starter",
+      "name": "Focaccia with cherry tomatoes",
+      "kind": "pareve",
+      "diet": [
+        "vegan"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "workMin": 20,
+      "waitMin": 120,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Flour",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Dry yeast",
+          "qty": 1,
+          "unit": "g"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Cherry tomatoes",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Rosemary",
+          "qty": 0.05,
+          "unit": "bunch"
+        }
+      ],
+      "steps": [
+        "Make a wet dough and let it rise 2 hours.",
+        "Press into an oiled tray, top with tomatoes and rosemary.",
+        "Bake at 220°C for 20 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-005",
+      "world": "garden",
+      "category": "starter",
+      "name": "Veggie sticks with dips",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "workMin": 15,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 5,
+      "finishAtServing": false,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Carrots",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Cucumbers",
+          "qty": 0.3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Bell peppers",
+          "qty": 0.3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Hummus",
+          "qty": 40,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Cut vegetables into sticks.",
+        "Serve standing in glasses with dips."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-006",
+      "world": "garden",
+      "category": "main",
+      "name": "Spinach and feta quiche",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 25,
+      "waitMin": 45,
+      "makeAhead": true,
+      "costPerGuestILS": 8,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Puff pastry",
+          "qty": 0.3,
+          "unit": "sheets"
+        },
+        {
+          "name": "Eggs",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Cream",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Spinach",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Feta",
+          "qty": 25,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Line a tin with pastry.",
+        "Fill with spinach, feta, eggs and cream.",
+        "Bake at 180°C for 40 minutes. Good warm or cold."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-007",
+      "world": "garden",
+      "category": "main",
+      "name": "Mini frittatas",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "eggs",
+        "dairy"
+      ],
+      "workMin": 15,
+      "waitMin": 20,
+      "makeAhead": true,
+      "costPerGuestILS": 4,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Eggs",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Zucchini",
+          "qty": 0.2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Parmesan",
+          "qty": 8,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Whisk eggs with grated zucchini and parmesan.",
+        "Bake in a muffin tin at 180°C for 18 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-008",
+      "world": "garden",
+      "category": "main",
+      "name": "Cold pasta with summer vegetables",
+      "kind": "pareve",
+      "diet": [
+        "vegan"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "workMin": 20,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 5,
+      "finishAtServing": false,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Spaghetti",
+          "qty": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Cherry tomatoes",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Zucchini",
+          "qty": 0.3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Basil",
+          "qty": 0.1,
+          "unit": "bunch"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 10,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Cook pasta and cool under water.",
+        "Toss with roasted zucchini, tomatoes, basil and oil."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-009",
+      "world": "garden",
+      "category": "main",
+      "name": "Baked salmon with lemon and dill",
+      "kind": "fish",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "workMin": 10,
+      "waitMin": 20,
+      "makeAhead": false,
+      "costPerGuestILS": 22,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Salmon fillet",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.25,
+          "unit": "pcs"
+        },
+        {
+          "name": "Dill",
+          "qty": 0.1,
+          "unit": "bunch"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 5,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Top salmon with lemon slices, dill and oil.",
+        "Bake at 200°C for 15 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-010",
+      "world": "garden",
+      "category": "dessert",
+      "name": "Lemon cake",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 20,
+      "waitMin": 50,
+      "makeAhead": true,
+      "costPerGuestILS": 4,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Flour",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.4,
+          "unit": "pcs"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.2,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Mix a simple lemon batter.",
+        "Bake at 175°C for 45 minutes and glaze with lemon and sugar."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-011",
+      "world": "garden",
+      "category": "dessert",
+      "name": "Strawberries and whipped cream",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 7,
+      "finishAtServing": true,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Strawberries",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Cream",
+          "qty": 50,
+          "unit": "ml"
+        },
+        {
+          "name": "Sugar",
+          "qty": 8,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Whip the cream with sugar.",
+        "Serve with the strawberries."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-012",
+      "world": "garden",
+      "category": "dessert",
+      "name": "Butter cookies shaped like flowers",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "workMin": 25,
+      "waitMin": 30,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Flour",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 18,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 12,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Make a shortbread dough and chill.",
+        "Cut flower shapes and bake at 175°C for 12 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-013",
+      "world": "garden",
+      "category": "drink",
+      "name": "Pitcher of lemonade",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Lemons",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Sugar",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Still water",
+          "qty": 250,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Mint",
+          "qty": 0.05,
+          "unit": "bunch"
+        }
+      ],
+      "steps": [
+        "Stir lemon juice and sugar into cold water.",
+        "Add ice, mint and lemon slices."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-014",
+      "world": "garden",
+      "category": "drink",
+      "name": "Iced tea",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 5,
+      "waitMin": 60,
+      "makeAhead": true,
+      "costPerGuestILS": 2,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Black tea bags",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Sugar",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Brew strong tea, sweeten and chill.",
+        "Serve over ice with lemon."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-015",
+      "world": "garden",
+      "category": "drink",
+      "name": "Rosé",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 1,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 14,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Rosé wine",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Serve very cold."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-016",
+      "world": "garden",
+      "category": "drink",
+      "name": "Water with mint or cucumber",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 1,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Still water",
+          "qty": 300,
+          "unit": "ml"
+        },
+        {
+          "name": "Mint",
+          "qty": 0.05,
+          "unit": "bunch"
+        },
+        {
+          "name": "Cucumbers",
+          "qty": 0.1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Add mint or cucumber slices to a jug of cold water."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "garden-017",
+      "world": "garden",
+      "category": "drink",
+      "name": "Mimosa",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 10,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Prosecco",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Oranges",
+          "qty": 0.5,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Half orange juice, half prosecco."
+      ],
+      "blurb": ""
+    }
+  ]
+}

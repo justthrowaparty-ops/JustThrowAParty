@@ -1,0 +1,729 @@
+{
+  "world": "coquette",
+  "version": 1,
+  "dishes": [
+    {
+      "id": "coquette-001",
+      "world": "coquette",
+      "category": "starter",
+      "name": "Shrimp cocktail in coupes",
+      "kind": "fish",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 15,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 16,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Cooked shrimp",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Lettuce",
+          "qty": 0.05,
+          "unit": "head"
+        },
+        {
+          "name": "Ketchup",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Mayonnaise",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Mix ketchup, mayo and lemon for the sauce.",
+        "Shred lettuce into coupes, hang shrimp on the rim, spoon over sauce."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-002",
+      "world": "coquette",
+      "category": "starter",
+      "name": "Deviled eggs",
+      "kind": "pareve",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "eggs"
+      ],
+      "workMin": 20,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Eggs",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Mayonnaise",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Mustard",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Paprika",
+          "qty": 0.3,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Hard-boil and halve the eggs.",
+        "Mash yolks with mayo and mustard, pipe back in, dust with paprika."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-003",
+      "world": "coquette",
+      "category": "starter",
+      "name": "Oysters on ice",
+      "kind": "fish",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 25,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Oysters",
+          "qty": 2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Ice",
+          "qty": 150,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Open just before serving and lay on crushed ice with lemon."
+      ],
+      "blurb": "Optional, the most glamorous thing on the table."
+    },
+    {
+      "id": "coquette-004",
+      "world": "coquette",
+      "category": "starter",
+      "name": "Strawberry tower",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Strawberries",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Stack strawberries high on a tiered silver stand."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-005",
+      "world": "coquette",
+      "category": "starter",
+      "name": "Brie with berries",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 7,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Brie",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Berries",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Crackers",
+          "qty": 15,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Serve the brie whole, topped with berries."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-006",
+      "world": "coquette",
+      "category": "main",
+      "name": "Steak au poivre with fries in cones",
+      "kind": "meat",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 25,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 40,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Beef sirloin",
+          "qty": 180,
+          "unit": "g"
+        },
+        {
+          "name": "Black peppercorns",
+          "qty": 3,
+          "unit": "g"
+        },
+        {
+          "name": "Cream",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Frozen fries",
+          "qty": 120,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Crust the steak with crushed pepper and sear.",
+        "Make a quick cream sauce in the pan.",
+        "Serve with fries in paper cones or coupes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-007",
+      "world": "coquette",
+      "category": "main",
+      "name": "Chicken in cream and mushrooms",
+      "kind": "meat",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 25,
+      "waitMin": 20,
+      "makeAhead": false,
+      "costPerGuestILS": 16,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Chicken breast",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Mushrooms",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Non-dairy cream",
+          "qty": 50,
+          "unit": "ml"
+        },
+        {
+          "name": "Thyme",
+          "qty": 0.05,
+          "unit": "bunch"
+        }
+      ],
+      "steps": [
+        "Brown the chicken and set aside.",
+        "Cook mushrooms, add cream and thyme, return chicken to finish."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-008",
+      "world": "coquette",
+      "category": "main",
+      "name": "Salmon with lemon butter sauce",
+      "kind": "fish",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [
+        "fish",
+        "dairy"
+      ],
+      "workMin": 15,
+      "waitMin": 15,
+      "makeAhead": false,
+      "costPerGuestILS": 22,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Salmon fillet",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.25,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Pan-sear the salmon.",
+        "Finish with butter and lemon from the pan."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-009",
+      "world": "coquette",
+      "category": "dessert",
+      "name": "Vintage piped cake",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 60,
+      "waitMin": 120,
+      "makeAhead": true,
+      "costPerGuestILS": 10,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Flour",
+          "qty": 35,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Cream",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Cherries",
+          "qty": 2,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Bake a simple sponge.",
+        "Cover in buttercream and pipe frills and borders.",
+        "Top with cherries."
+      ],
+      "blurb": "Or order one and add the cherries."
+    },
+    {
+      "id": "coquette-010",
+      "world": "coquette",
+      "category": "dessert",
+      "name": "Tiramisu",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 25,
+      "waitMin": 480,
+      "makeAhead": true,
+      "costPerGuestILS": 8,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Mascarpone",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Savoiardi",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Sugar",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Ground coffee",
+          "qty": 6,
+          "unit": "g"
+        },
+        {
+          "name": "Cocoa",
+          "qty": 2,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Whip mascarpone with yolks and sugar.",
+        "Layer with coffee-dipped savoiardi in coupes.",
+        "Chill overnight and dust with cocoa."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-011",
+      "world": "coquette",
+      "category": "dessert",
+      "name": "Cream puffs",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Cream puffs",
+          "qty": 3,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Buy ready and pile into silver coupes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-012",
+      "world": "coquette",
+      "category": "drink",
+      "name": "Champagne tower",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 22,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Sparkling wine",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Stack coupes into a pyramid and pour from the top."
+      ],
+      "blurb": "The moment of the night."
+    },
+    {
+      "id": "coquette-013",
+      "world": "coquette",
+      "category": "drink",
+      "name": "Classic martini",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 14,
+      "finishAtServing": true,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Gin",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Dry vermouth",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "Olives",
+          "qty": 2,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Stir gin and vermouth with ice, strain, add an olive."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-014",
+      "world": "coquette",
+      "category": "drink",
+      "name": "French 75",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 14,
+      "finishAtServing": true,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Gin",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.25,
+          "unit": "pcs"
+        },
+        {
+          "name": "Sugar",
+          "qty": 8,
+          "unit": "g"
+        },
+        {
+          "name": "Sparkling wine",
+          "qty": 80,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Shake gin, lemon and sugar, top with bubbles."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-015",
+      "world": "coquette",
+      "category": "drink",
+      "name": "Manhattan",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 16,
+      "finishAtServing": true,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Whiskey",
+          "qty": 50,
+          "unit": "ml"
+        },
+        {
+          "name": "Sweet vermouth",
+          "qty": 20,
+          "unit": "ml"
+        },
+        {
+          "name": "Cherries",
+          "qty": 1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Stir with ice, strain, finish with a cherry."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-016",
+      "world": "coquette",
+      "category": "drink",
+      "name": "Cosmopolitan",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 12,
+      "finishAtServing": true,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Vodka",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Cranberry juice",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Triple sec",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Limes",
+          "qty": 0.25,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Shake with ice and strain into a coupe."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "coquette-017",
+      "world": "coquette",
+      "category": "drink",
+      "name": "Mocktail: sparkling cherry",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 4,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Soda",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "name": "Cherry syrup",
+          "qty": 20,
+          "unit": "ml"
+        },
+        {
+          "name": "Cherries",
+          "qty": 1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Pour syrup into a coupe, top with soda, add a cherry."
+      ],
+      "blurb": ""
+    }
+  ]
+}

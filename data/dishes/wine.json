@@ -1,0 +1,782 @@
+{
+  "world": "wine",
+  "version": 1,
+  "dishes": [
+    {
+      "id": "wine-001",
+      "world": "wine",
+      "category": "starter",
+      "name": "Cheese board with grapes and strawberries",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 12,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Cheeses",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Grapes",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Strawberries",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Crackers",
+          "qty": 15,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Arrange cheeses with fruit and crackers."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-002",
+      "world": "wine",
+      "category": "starter",
+      "name": "Salmon blini with sour cream",
+      "kind": "fish",
+      "diet": [],
+      "allergens": [
+        "gluten",
+        "fish",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 15,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 10,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Blini",
+          "qty": 3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Smoked salmon",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Sour cream",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Dill",
+          "qty": 0.05,
+          "unit": "bunch"
+        }
+      ],
+      "steps": [
+        "Top each blini with sour cream, salmon and dill."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-003",
+      "world": "wine",
+      "category": "starter",
+      "name": "Grape and feta salad",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 6,
+      "finishAtServing": true,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Mixed leaves",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Grapes",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Feta",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 8,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Toss leaves with halved grapes, crumble feta, dress at the end."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-004",
+      "world": "wine",
+      "category": "starter",
+      "name": "Brie with raspberry jam",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 5,
+      "waitMin": 10,
+      "makeAhead": false,
+      "costPerGuestILS": 7,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Brie",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Raspberry jam",
+          "qty": 15,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Warm the brie for 10 minutes at 180°C and top with jam."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-005",
+      "world": "wine",
+      "category": "main",
+      "name": "Pasta rosé",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "workMin": 20,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 8,
+      "finishAtServing": true,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Spaghetti",
+          "qty": 90,
+          "unit": "g"
+        },
+        {
+          "name": "Tomato passata",
+          "qty": 80,
+          "unit": "ml"
+        },
+        {
+          "name": "Cream",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Parmesan",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Garlic",
+          "qty": 0.05,
+          "unit": "head"
+        }
+      ],
+      "steps": [
+        "Simmer passata with garlic, stir in cream until pink.",
+        "Toss with pasta and parmesan."
+      ],
+      "blurb": "Pink, of course."
+    },
+    {
+      "id": "wine-006",
+      "world": "wine",
+      "category": "main",
+      "name": "Pink beet risotto",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 35,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 8,
+      "finishAtServing": true,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Arborio rice",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Cooked beets",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Parmesan",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Onions",
+          "qty": 0.15,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Cook risotto the usual way.",
+        "Blend the beets and stir in at the end with butter and parmesan."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-007",
+      "world": "wine",
+      "category": "main",
+      "name": "Baked salmon",
+      "kind": "fish",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "workMin": 10,
+      "waitMin": 20,
+      "makeAhead": false,
+      "costPerGuestILS": 22,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Salmon fillet",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.25,
+          "unit": "pcs"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 5,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Season and bake at 200°C for 15 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-008",
+      "world": "wine",
+      "category": "dessert",
+      "name": "Heart cake with cherries",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 45,
+      "waitMin": 90,
+      "makeAhead": true,
+      "costPerGuestILS": 9,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Flour",
+          "qty": 35,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Cream",
+          "qty": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Cherries",
+          "qty": 2,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Bake in a heart tin.",
+        "Cover in pink buttercream, pipe frills, top with cherries."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-009",
+      "world": "wine",
+      "category": "dessert",
+      "name": "Pavlova with berries",
+      "kind": "pareve",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "eggs"
+      ],
+      "workMin": 20,
+      "waitMin": 120,
+      "makeAhead": true,
+      "costPerGuestILS": 7,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Egg whites",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Sugar",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Berries",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Cream",
+          "qty": 40,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Whip whites and sugar to stiff peaks.",
+        "Bake at 110°C for 90 minutes and cool in the oven.",
+        "Top with cream and berries just before serving."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-010",
+      "world": "wine",
+      "category": "dessert",
+      "name": "Pink macarons",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "nuts",
+        "eggs"
+      ],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 8,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Macarons",
+          "qty": 2,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Buy ready and arrange on a stand."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-011",
+      "world": "wine",
+      "category": "dessert",
+      "name": "Bow sugar cookies",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "workMin": 40,
+      "waitMin": 30,
+      "makeAhead": true,
+      "costPerGuestILS": 4,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Flour",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Butter",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Eggs",
+          "qty": 0.1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Cut bow shapes, bake, and pipe pink icing."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-012",
+      "world": "wine",
+      "category": "dessert",
+      "name": "Strawberries in white chocolate",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 15,
+      "waitMin": 30,
+      "makeAhead": true,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "finger",
+      "ingredientsPerGuest": [
+        {
+          "name": "Strawberries",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "White chocolate",
+          "qty": 20,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Dip strawberries in melted white chocolate and chill."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-013",
+      "world": "wine",
+      "category": "drink",
+      "name": "Pink champagne",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 1,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 20,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Rosé sparkling wine",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Serve very cold in coupes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-014",
+      "world": "wine",
+      "category": "drink",
+      "name": "Rosé spritz",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 12,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Rosé wine",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Soda",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Strawberries",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Ice",
+          "qty": 60,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Pour rosé over ice, top with soda, add a strawberry."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-015",
+      "world": "wine",
+      "category": "drink",
+      "name": "Kir royal",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 2,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 14,
+      "finishAtServing": true,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Sparkling wine",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Cassis liqueur",
+          "qty": 15,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Pour cassis into a flute and top with bubbles."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-016",
+      "world": "wine",
+      "category": "drink",
+      "name": "Cosmopolitan",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 12,
+      "finishAtServing": true,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Vodka",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Cranberry juice",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Triple sec",
+          "qty": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Limes",
+          "qty": 0.25,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Shake with ice and strain into a coupe."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-017",
+      "world": "wine",
+      "category": "drink",
+      "name": "Pink mimosa",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 3,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 10,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Prosecco",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Pink grapefruit juice",
+          "qty": 80,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Half grapefruit juice, half prosecco."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "wine-018",
+      "world": "wine",
+      "category": "drink",
+      "name": "Mocktail: pink lemonade",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Lemons",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Raspberry syrup",
+          "qty": 25,
+          "unit": "ml"
+        },
+        {
+          "name": "Soda",
+          "qty": 200,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Mix lemon and syrup, top with soda and ice."
+      ],
+      "blurb": ""
+    }
+  ]
+}

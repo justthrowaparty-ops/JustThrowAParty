@@ -1,0 +1,827 @@
+{
+  "world": "greek",
+  "version": 1,
+  "dishes": [
+    {
+      "id": "greek-001",
+      "world": "greek",
+      "category": "starter",
+      "name": "Tzatziki",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 10,
+      "waitMin": 30,
+      "makeAhead": true,
+      "costPerGuestILS": 4,
+      "finishAtServing": false,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Greek yogurt",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "name": "Cucumbers",
+          "qty": 0.15,
+          "unit": "pcs"
+        },
+        {
+          "name": "Garlic",
+          "qty": 0.02,
+          "unit": "head"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "Mint",
+          "qty": 0.05,
+          "unit": "bunch"
+        }
+      ],
+      "steps": [
+        "Grate the cucumber and squeeze out the water.",
+        "Mix with yogurt, crushed garlic, oil, mint and salt.",
+        "Chill for at least 30 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-002",
+      "world": "greek",
+      "category": "starter",
+      "name": "Fava with capers",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 40,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Yellow split peas",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Onions",
+          "qty": 0.1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "Capers",
+          "qty": 3,
+          "unit": "g"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Simmer the split peas with onion until soft, about 40 minutes.",
+        "Blend with oil and lemon until smooth.",
+        "Top with capers and more oil."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-003",
+      "world": "greek",
+      "category": "starter",
+      "name": "Dolmades",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 6,
+      "finishAtServing": false,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Ready-made dolmades",
+          "qty": 3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 5,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Arrange on a platter.",
+        "Squeeze over lemon and drizzle oil."
+      ],
+      "blurb": "Buy them ready, nobody rolls these at home."
+    },
+    {
+      "id": "greek-004",
+      "world": "greek",
+      "category": "starter",
+      "name": "Greek salad",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 15,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 7,
+      "finishAtServing": true,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Tomatoes",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Cucumbers",
+          "qty": 0.3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Red onion",
+          "qty": 0.1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Feta",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Kalamata olives",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "Dried oregano",
+          "qty": 0.5,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Cut tomatoes, cucumber and onion into big chunks.",
+        "Add olives and a slab of feta on top.",
+        "Finish with oil and oregano just before serving."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-005",
+      "world": "greek",
+      "category": "starter",
+      "name": "Baked feta with honey",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 5,
+      "waitMin": 15,
+      "makeAhead": false,
+      "costPerGuestILS": 6,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Feta",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Honey",
+          "qty": 8,
+          "unit": "g"
+        },
+        {
+          "name": "Sesame seeds",
+          "qty": 2,
+          "unit": "g"
+        },
+        {
+          "name": "Thyme",
+          "qty": 0.05,
+          "unit": "bunch"
+        }
+      ],
+      "steps": [
+        "Bake the feta at 200°C for 15 minutes.",
+        "Drizzle with honey, sesame and thyme.",
+        "Serve hot with pita."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-006",
+      "world": "greek",
+      "category": "starter",
+      "name": "Warm pita",
+      "kind": "pareve",
+      "diet": [
+        "vegan"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 2,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Pita",
+          "qty": 1,
+          "unit": "pcs"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 3,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Brush with oil and warm in a pan or oven.",
+        "Cut into wedges."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-007",
+      "world": "greek",
+      "category": "main",
+      "name": "Chicken souvlaki with fries",
+      "kind": "meat",
+      "diet": [],
+      "allergens": [],
+      "workMin": 25,
+      "waitMin": 60,
+      "makeAhead": false,
+      "costPerGuestILS": 18,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Chicken thighs",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.25,
+          "unit": "pcs"
+        },
+        {
+          "name": "Dried oregano",
+          "qty": 1,
+          "unit": "g"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "Frozen fries",
+          "qty": 120,
+          "unit": "g"
+        },
+        {
+          "name": "Pita",
+          "qty": 1,
+          "unit": "pcs"
+        }
+      ],
+      "steps": [
+        "Cube the chicken and marinate with lemon, oil and oregano for an hour.",
+        "Thread onto skewers and grill or bake at 220°C for 15 minutes.",
+        "Bake the fries and serve with pita."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-008",
+      "world": "greek",
+      "category": "main",
+      "name": "Whole baked fish with lemon and tomatoes",
+      "kind": "fish",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "workMin": 15,
+      "waitMin": 30,
+      "makeAhead": false,
+      "costPerGuestILS": 24,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Whole sea bream",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.3,
+          "unit": "pcs"
+        },
+        {
+          "name": "Cherry tomatoes",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "Garlic",
+          "qty": 0.05,
+          "unit": "head"
+        }
+      ],
+      "steps": [
+        "Score the fish and stuff with lemon and garlic.",
+        "Surround with tomatoes and oil.",
+        "Bake at 200°C for 25 to 30 minutes."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-009",
+      "world": "greek",
+      "category": "main",
+      "name": "Grilled octopus",
+      "kind": "fish",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 20,
+      "waitMin": 60,
+      "makeAhead": true,
+      "costPerGuestILS": 30,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Octopus",
+          "qty": 120,
+          "unit": "g"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 10,
+          "unit": "ml"
+        },
+        {
+          "name": "Dried oregano",
+          "qty": 0.5,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Simmer the octopus until tender, about an hour (can be done the day before).",
+        "Grill hot for a few minutes until charred.",
+        "Dress with lemon, oil and oregano."
+      ],
+      "blurb": "The splurge dish."
+    },
+    {
+      "id": "greek-010",
+      "world": "greek",
+      "category": "main",
+      "name": "Grilled sardines",
+      "kind": "fish",
+      "diet": [
+        "gluten_free"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "workMin": 15,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 10,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Sardines",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Olive oil",
+          "qty": 5,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Pat dry and season with salt.",
+        "Grill or pan-fry 3 minutes a side.",
+        "Serve with lemon."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-011",
+      "world": "greek",
+      "category": "dessert",
+      "name": "Loukoumades",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "workMin": 30,
+      "waitMin": 60,
+      "makeAhead": false,
+      "costPerGuestILS": 5,
+      "finishAtServing": true,
+      "servingStyle": "plate",
+      "ingredientsPerGuest": [
+        {
+          "name": "Flour",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Dry yeast",
+          "qty": 1,
+          "unit": "g"
+        },
+        {
+          "name": "Honey",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Cinnamon",
+          "qty": 0.5,
+          "unit": "g"
+        },
+        {
+          "name": "Oil for frying",
+          "qty": 30,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Make a loose yeast batter and let it rise for an hour.",
+        "Fry spoonfuls in hot oil until golden.",
+        "Pour over warm honey and cinnamon."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-012",
+      "world": "greek",
+      "category": "dessert",
+      "name": "Greek yogurt with honey and walnuts",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy",
+        "nuts"
+      ],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 5,
+      "finishAtServing": false,
+      "servingStyle": "bowl",
+      "ingredientsPerGuest": [
+        {
+          "name": "Greek yogurt",
+          "qty": 120,
+          "unit": "g"
+        },
+        {
+          "name": "Honey",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "name": "Walnuts",
+          "qty": 15,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Spoon yogurt into bowls.",
+        "Top with honey and chopped walnuts."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-013",
+      "world": "greek",
+      "category": "drink",
+      "name": "Ouzo on ice",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 2,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 8,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Ouzo",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Still water",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 60,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Pour ouzo over ice.",
+        "Add a splash of cold water and watch it turn milky."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-014",
+      "world": "greek",
+      "category": "drink",
+      "name": "Cold Greek white wine",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [
+        "sulfites"
+      ],
+      "workMin": 1,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 14,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "White wine",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        "Chill well and pour."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-015",
+      "world": "greek",
+      "category": "drink",
+      "name": "Mythos beer",
+      "kind": "pareve",
+      "diet": [
+        "vegan"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "workMin": 1,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 8,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Beer",
+          "qty": 1,
+          "unit": "bottle"
+        }
+      ],
+      "steps": [
+        "Serve very cold."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-016",
+      "world": "greek",
+      "category": "drink",
+      "name": "Mastiha lemon spritz",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 12,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Mastiha liqueur",
+          "qty": 40,
+          "unit": "ml"
+        },
+        {
+          "name": "Lemons",
+          "qty": 0.2,
+          "unit": "pcs"
+        },
+        {
+          "name": "Soda",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Fill glasses with ice.",
+        "Add mastiha and lemon juice, top with soda."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-017",
+      "world": "greek",
+      "category": "drink",
+      "name": "Mocktail: lemonade with mint",
+      "kind": "pareve",
+      "diet": [
+        "vegan",
+        "gluten_free"
+      ],
+      "allergens": [],
+      "workMin": 10,
+      "waitMin": 0,
+      "makeAhead": true,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Lemons",
+          "qty": 0.5,
+          "unit": "pcs"
+        },
+        {
+          "name": "Sugar",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Mint",
+          "qty": 0.1,
+          "unit": "bunch"
+        },
+        {
+          "name": "Still water",
+          "qty": 250,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Stir lemon juice and sugar into cold water.",
+        "Add mint and ice."
+      ],
+      "blurb": ""
+    },
+    {
+      "id": "greek-018",
+      "world": "greek",
+      "category": "drink",
+      "name": "Freddo frappé",
+      "kind": "dairy",
+      "diet": [
+        "vegetarian",
+        "gluten_free"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "workMin": 5,
+      "waitMin": 0,
+      "makeAhead": false,
+      "costPerGuestILS": 3,
+      "finishAtServing": false,
+      "servingStyle": "glass",
+      "ingredientsPerGuest": [
+        {
+          "name": "Instant coffee",
+          "qty": 4,
+          "unit": "g"
+        },
+        {
+          "name": "Sugar",
+          "qty": 8,
+          "unit": "g"
+        },
+        {
+          "name": "Milk",
+          "qty": 50,
+          "unit": "ml"
+        },
+        {
+          "name": "Ice",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Shake instant coffee, sugar and a little water until foamy.",
+        "Pour over ice and top with milk."
+      ],
+      "blurb": ""
+    }
+  ]
+}
