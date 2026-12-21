@@ -160,19 +160,33 @@ const cardBlob = (id) => { const el = document.getElementById(id); if (!el) retu
 const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
 window.__jtapImg = {
   download: async (id, name) => { try { saveBlob(await cardBlob(id), name); return 'saved'; } catch (e) { return 'failed'; } },
-  share: async (id, name) => {
+  // phones only allow the share sheet right after a tap, so the picture is made ahead of time
+  prepare: (id, name) => {
+    const el = document.getElementById(id); if (!el) return;
+    const html = el.outerHTML; const c = window.__jtapImg._c;
+    if (c && c.id === id && c.html === html) return;
+    cardBlob(id).then((blob) => { const now = document.getElementById(id); if (now && now.outerHTML === html) window.__jtapImg._c = { id, html, blob, file: new File([blob], name, { type: 'image/png' }) }; }).catch(() => {});
+  },
+  share: (id, name) => {
     const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const pr = cardBlob(id);
-    let copied = false, copyP = null;
-    // on a computer: start the clipboard write right away (inside the click) with a promise, so Chrome keeps the permission
-    if (!mobile) { try { copyP = navigator.clipboard.write([new ClipboardItem({ 'image/png': pr })]).then(() => { copied = true; }, () => {}); } catch (e) {} }
-    let blob; try { blob = await pr; } catch (e) { return { r: 'failed' }; }
-    if (mobile) {
-      const file = new File([blob], name, { type: 'image/png' });
-      try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return { r: 'shared' }; } } catch (e) { if (e && e.name === 'AbortError') return { r: 'cancel' }; }
+    const el = document.getElementById(id); const c = window.__jtapImg._c;
+    const fresh = el && c && c.id === id && c.html === el.outerHTML;
+    if (mobile && fresh && navigator.canShare && navigator.canShare({ files: [c.file] })) {
+      // called straight from the tap, no waiting
+      return navigator.share({ files: [c.file] }).then(() => ({ r: 'shared' }), (e) => (e && e.name === 'AbortError' ? { r: 'cancel' } : { r: 'desktop', copied: false, url: URL.createObjectURL(c.blob), mobile: true }));
     }
-    if (copyP) await copyP;
-    return { r: 'desktop', copied, url: URL.createObjectURL(blob) };
+    return (async () => {
+      const pr = fresh ? Promise.resolve(c.blob) : cardBlob(id);
+      let copied = false, copyP = null;
+      if (!mobile) { try { copyP = navigator.clipboard.write([new ClipboardItem({ 'image/png': pr })]).then(() => { copied = true; }, () => {}); } catch (e) {} }
+      let blob; try { blob = await pr; } catch (e) { return { r: 'failed' }; }
+      if (mobile) {
+        const file = new File([blob], name, { type: 'image/png' });
+        try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return { r: 'shared' }; } } catch (e) { if (e && e.name === 'AbortError') return { r: 'cancel' }; }
+      }
+      if (copyP) await copyP;
+      return { r: 'desktop', copied, url: URL.createObjectURL(blob), mobile };
+    })();
   },
 };
 
@@ -195,6 +209,7 @@ export default function App() {
     return () => { document.removeEventListener('click', f, true); document.removeEventListener('keydown', k); };
   }, []);
   useEffect(() => { setMenu(null); }, [loc.pathname]);
+  useEffect(() => { if (!/HomeStep6/.test(loc.pathname + location.hash)) return undefined; const run = () => { try { window.__jtapImg.prepare('invCard', 'invitation.png'); } catch (e) {} }; const t0 = setTimeout(run, 2000); const iv = setInterval(run, 4000); return () => { clearTimeout(t0); clearInterval(iv); }; }, [loc.pathname, loc.key]);
   useEffect(() => { const on = () => { try { if (/HomeStep6/.test(location.hash)) sessionStorage.setItem('jtap_y6', String(window.scrollY)); } catch (e) {} }; window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on); }, []);
   // a change started from the finished plan brings you straight back to it
   const prevPath = React.useRef('');

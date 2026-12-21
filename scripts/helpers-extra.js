@@ -1,3 +1,16 @@
+try {
+  const ACCW = ['#6F9B2B', '#2F5DA8', '#161319', '#522B1A', '#8BB080', '#E07FA9', '#B8893A'];
+  const w = (JSON.parse(localStorage.getItem('jtap2') || '{}')).world || 0;
+  const step = /#\/Home(Start|Food|Step|Loading)/.test(location.hash);
+  if (window.__jtapWO) { window.__jtapWO.disconnect(); window.__jtapWO = null; }
+  if (step && w > 0) {
+    const c = ACCW[w]; const ce = encodeURIComponent(c);
+    const run = () => { document.querySelectorAll('div,span,a').forEach((el) => { const st = el.style; if (!st) return; if (st.backgroundColor === 'rgb(111, 155, 43)') st.backgroundColor = c; const bi = st.backgroundImage; if (bi && bi.indexOf('%236F9B2B') >= 0) st.backgroundImage = bi.split('%236F9B2B').join(ce); if (st.boxShadow && st.boxShadow.indexOf('rgb(111, 155, 43)') >= 0) st.boxShadow = st.boxShadow.split('rgb(111, 155, 43)').join(c); }); };
+    run(); let busy = false;
+    window.__jtapWO = new MutationObserver(() => { if (busy) return; busy = true; setTimeout(() => { busy = false; run(); }, 30); });
+    window.__jtapWO.observe(document.body, { childList: true, subtree: true });
+  }
+} catch (e) {}
 try { document.documentElement.setAttribute('data-w', String((JSON.parse(localStorage.getItem('jtap2') || '{}')).world || 0)); } catch (e) {}
 const editBack = () => { try { return sessionStorage.getItem('jtap_edit') === '1'; } catch (e) { return false; } };
 const secsFor = (P) => (P.food === 0 ? ['Snacks', 'Mains', 'Desserts', 'Drinks'] : ['Starters', 'Mains', 'Desserts', 'Drinks']);

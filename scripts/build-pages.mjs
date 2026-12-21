@@ -25,6 +25,7 @@ function tweak(name, t, s) {
   t = t.replace(/<a [^>]*>All vibes<\/a>/g, '');
   t = t.replace(/<a [^>]*>FAQ<\/a>/g, '');
   if (name === 'WorldItalian2') t = t.split('#/HomeGreek').join('#/WorldGreek');
+  t = t.replace(/<a href="#\/(?:HomeHowM|FaqM|HomeM)" style="display:flex;align-items:center;justify-content:space-between;min-height:60px[^>]*>(?:How it works|All vibes|FAQ)<svg[\s\S]*?<\/svg><\/a>/g, '');
   t = t.replace(/#\/HomeO3/g, '#/Piece-2qpu');
   t = t.replace(/(<a href="[^"]*" style="position:absolute;left:56px;top:22px[^>]*>(?:<svg[\s\S]*?<\/svg>))All vibes/, '$1Back');
   t = t.replace(/Next: [^<.]*\./g, '');
@@ -43,6 +44,10 @@ function tweak(name, t, s) {
     t = '<style>' + css + '</style>' + t;
   }
   { const HK = { 'Piece-2qpu': 'italian', HomeGreek: 'greek', HomeDisco: 'disco', HomeCafe: 'cafe', HomeGarden: 'garden', HomeWine: 'wine', HomeCoquette: 'coquette' }[name]; if (HK) t = t.split(file(ORIG_BUNT)).join('/blob/bunt-h-' + HK + '.png'); }
+  if (name === 'HomeM') {
+    ['Italian Summer', 'Greek Summer', 'Disco Night', 'Birthday Caf\u00e9', 'Garden Party', 'Pink Champagne', 'Old Hollywood'].forEach((n, i) => { t = t.replace('<a href="#/HomeStart" aria-label="Pick the ' + n + ' vibe"', '<a href="#/HomeStart" onClick="{{ pick' + i + ' }}" aria-label="Pick the ' + n + ' vibe"'); });
+    s = s.replace('renderVals() { return {}; }', 'renderVals() { const pk = (w) => () => { try { localStorage.setItem("jtap2", JSON.stringify({ world: w, t: Date.now() })); } catch (e) {} }; return { pick0: pk(0), pick1: pk(1), pick2: pk(2), pick3: pk(3), pick4: pk(4), pick5: pk(5), pick6: pk(6) }; }');
+  }
   if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
   if (w || name === 'Piece-2qpu') { t = t.replace('width:1440px;height:900px', 'width:1440px;height:840px').replace('<span>© 2026</span>', ''); }
   for (const [k, id] of Object.entries(OLD_STEP_BUNT)) { t = t.split(file(id)).join('/blob/bunt-s-' + k + '.png'); s = s.split(file(id)).join('/blob/bunt-s-' + k + '.png'); }
