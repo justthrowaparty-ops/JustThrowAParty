@@ -5,6 +5,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 PAL = {  # three colours per world; flags cycle A B C B A B C (like the original bunting)
+  'italian':  ['#F4ECD8', '#2E8B57', '#D0242E'],
   'greek':    ['#F6F1E4', '#2F5DA8', '#86B0E3'],
   'disco':    ['#C9CCD8', '#8E1F33', '#3A3640'],
   'cafe':     ['#F1E3CC', '#B5733B', '#6E3A22'],
@@ -57,4 +58,10 @@ S = {'greek': 'c691e976c2a1072a7d898c9439ae850a', 'disco': '3f6da4865290b1f35c95
      'garden': 'fc66d75bbc4b70eeaf8ceb387aa66af0', 'wine': '2efc7bc6d8709268d986cf6e06f89d16', 'coquette': '0404b6bfccb092cc55fcad95e6227476'}
 for w, p in PAL.items():
     recolor(f'public/blob/{H}.png', f'public/blob/bunt-h-{w}.png', p, True)
+    if w not in S: continue
     recolor(f'public/blob/{S[w]}.png', f'public/blob/bunt-s-{w}.png', p, False)
+
+# the first flag of the step bunting is cut off by the image edge: erase it so no sliver peeks out below the header
+import glob
+for f in glob.glob('public/blob/bunt-s-*.png'):
+    a = np.array(Image.open(f).convert('RGBA')); a[:, :902, 3] = 0; Image.fromarray(a).save(f)

@@ -42,6 +42,7 @@ function tweak(name, t, s) {
     for (let i = 1; i < 7; i++) css += `html[data-w="${i}"] [style*="a07f1c67e829"]{background:linear-gradient(${ACC[i]},${ACC[i]}) top/100% 22px no-repeat,linear-gradient(${ACC[i]},${ACC[i]}) bottom/100% 22px no-repeat,#F2EAD8!important}html[data-w="${i}"] [style*="a07f1c67e829"]>div:nth-child(2){font-size:${FS[i]}px!important;top:${44 + Math.round((76 - FS[i]) * 0.55)}px!important}html[data-w="${i}"] [style*="1d3bddb1f277"]{background:linear-gradient(${ACC[i]},${ACC[i]}) top/100% 22px no-repeat,linear-gradient(${ACC[i]},${ACC[i]}) bottom/100% 22px no-repeat,#FBF3E4!important}html[data-w="${i}"] [style*="1d3bddb1f277"] div{color:${INK[i]}!important}`;
     t = '<style>' + css + '</style>' + t;
   }
+  { const HK = { 'Piece-2qpu': 'italian', HomeGreek: 'greek', HomeDisco: 'disco', HomeCafe: 'cafe', HomeGarden: 'garden', HomeWine: 'wine', HomeCoquette: 'coquette' }[name]; if (HK) t = t.split(file(ORIG_BUNT)).join('/blob/bunt-h-' + HK + '.png'); }
   if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
   if (w || name === 'Piece-2qpu') { t = t.replace('width:1440px;height:900px', 'width:1440px;height:840px').replace('<span>© 2026</span>', ''); }
   for (const [k, id] of Object.entries(OLD_STEP_BUNT)) { t = t.split(file(id)).join('/blob/bunt-s-' + k + '.png'); s = s.split(file(id)).join('/blob/bunt-s-' + k + '.png'); }
@@ -196,7 +197,7 @@ class Component extends DCLogic`);
   s = HELPERS + EXTRA + s;
   s = s.replace('const DEFAULTS = { world: 0,', "const DEFAULTS = { date: nextSat(), place: 'My place, Tel Aviv', world: 0,");
   s = s.replace('return { party: WORLDS[P.world]', 'return { ...dateVals(P), party: WORLDS[P.world]');
-  s = s.replace('timeTxt: fmtClock(P.start),', "place: P.place, onPlace: (e) => this.upd({ place: e.target.value }), onDate: (e) => { if (e.target.value) this.upd({ date: e.target.value }); }, openDate: (e) => { try { e.target.showPicker(); } catch (x) {} }, timeTxt: fmtClock(P.start),");
+  s = s.replace('timeTxt: fmtClock(P.start),', "place: P.place, onPlace: (e) => this.upd({ place: e.target.value }), onDate: (e) => { if (e.target.value) this.upd({ date: e.target.value }); }, openDate: (e) => { if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) return; try { e.target.showPicker(); } catch (x) {} }, timeTxt: fmtClock(P.start),");
   return { template: t, script: s };
 }
 
