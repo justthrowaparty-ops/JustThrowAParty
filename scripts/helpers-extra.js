@@ -128,6 +128,7 @@ const INVD = [
   ],
   [
     { im: 'cafe-0', g: [530, 21, F_.brush, '#FBF3E4', 'transform:rotate(-2deg);'], t: [50, 126, 80, 0.46, F_.brush, '#FBF3E4', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#E0A055', ''], w: [496, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#FBF3E4', UP], h: [604, 20, F_.serif, '#E0A055', ''] },
+    { im: 'cafe-2', i: [222, 13, F_.sans, '#B3202A', 'font-weight:600;' + UP], t: [248, 138, 56, 0.5, F_.serif, '#5A3A2A', '', 1.02, 290], g: [398, 27, "'Dancing Script','Frank Ruhl Libre',cursive", '#B3202A', ''], w: [458, 14, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [482, 13, F_.sans, '#5A3A2A', UP], h: [520, 17, F_.serif, '#5A3A2A', 'left:84px;right:84px;'] },
     poster('#6E3A22', '#FBF3E4', '#E9B97C'),
   ],
   [
