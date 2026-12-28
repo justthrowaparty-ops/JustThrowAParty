@@ -119,10 +119,12 @@ const INVD = [
     { im: 'greek-0', g: [532, 18, F_.brush, '#FFFFFF', ''], t: [408, 62, 48, 0.46, F_.brush, '#FFFFFF', '', 1.1], i: [380, 24, F_.brush, '#F6B3D6', ''], w: [482, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [510, 14, F_.sans, '#FFFFFF', UP], h: [562, 21, F_.brush, '#F6B3D6', ''] },
     { im: 'greek-1', g: [486, 18, F_.hand, '#FFD3E8', 'transform:rotate(-1deg);'], t: [358, 84, 66, 0.52, F_.serif, '#FBF3E4', '', 1.05], i: [328, 19, F_.hand, '#FFFFFF', 'transform:rotate(-2deg);'], w: [452, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [544, 14, F_.sans, '#FFFFFF', UP], h: [572, 14, F_.sans, '#FFFFFF', UP] },
     poster('#2F5DA8', '#FBF3E4', '#F6B3D6'),
+    { im: 'greek-2', t: [334, 70, 40, 0.56, F_.sans, '#141C46', 'font-weight:800;letter-spacing:-.01em;', 1.05, 200, 'left'], i: [296, 30, "'Reenie Beanie','Frank Ruhl Libre',cursive", '#141C46', '', 'left'], w: [416, 15, F_.sans, '#141C46', '', 'left'], p: [440, 15, F_.sans, '#141C46', '', 'left'], h: [488, 15, F_.sans, '#141C46', 'white-space:pre-line;', 'left'], g: [548, 15, F_.sans, '#141C46', '', 'left'] },
   ],
   [
     { im: 'disco-0', g: [522, 18, F_.hand, '#F0687C', 'transform:rotate(-2deg);'], t: [396, 84, 68, 0.52, F_.serif, '#F3F2F7', '', 1.05], i: [364, 20, F_.hand, '#F3F2F7', 'transform:rotate(-3deg);'], w: [490, 16, F_.sans, '#F3F2F7', 'font-weight:600;' + UP], p: [568, 14, F_.sans, '#F3F2F7', UP], h: [594, 14, F_.sans, '#F3F2F7', UP] },
     poster('#8E1F33', '#F3F2F7', '#C9CCD8'),
+    { im: 'disco-2', g: [612, 19, F_.hand, '#8C1627', ''], t: [200, 84, 66, 0.55, "'Shrikhand','Frank Ruhl Libre',cursive", '#8C1627', '', 1.0], i: [178, 14, F_.sans, '#8C1627', 'font-weight:600;' + UP], w: [298, 14, F_.sans, '#8C1627', 'font-weight:600;' + UP], p: [578, 13, F_.sans, '#8C1627', UP], h: [546, 17, F_.sans, '#8C1627', 'font-weight:700;' + UP] },
   ],
   [
     { im: 'cafe-0', g: [530, 21, F_.brush, '#FBF3E4', 'transform:rotate(-2deg);'], t: [50, 126, 80, 0.46, F_.brush, '#FBF3E4', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#E0A055', ''], w: [496, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#FBF3E4', UP], h: [604, 20, F_.serif, '#E0A055', ''] },
