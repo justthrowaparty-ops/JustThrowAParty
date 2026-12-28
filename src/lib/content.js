@@ -71,6 +71,10 @@ function publish() {
     acc: ws.map((w) => w.colorMain), flags: ws.map((w) => [w.flag1, w.flag2, w.flag3]),
     spotify: ws.map((w) => w.spotify || ''), shein: ws.map((w) => w.shein || ''), pinterest: ws.map((w) => w.pinterest || ''),
     img: Object.fromEntries(ws.map((w) => [w.id, { card: w.cardImg, inv: [w.inv1, w.inv2, w.inv3].filter(Boolean) }])),
+    kit: ws.map((w) => ({ movie: w.movie, gift: w.gift, activity: w.activity, extras: w.extras, drinks: w.drinks, tableDesign: w.tableDesign, labelsImg: w.labelsImg, labelsPdf: w.labelsPdf, signImg: w.signImg, signPdf: w.signPdf, bottlesImg: w.bottlesImg, bottlesPdf: w.bottlesPdf })),
+    tableImgs: ws.map((w) => [w.tableMealImg || '', w.tableSnackImg || '']),
+    decor: ws.map((w) => { const d = rows('decor').filter((x) => x.world === w.id && x.name); return { table: d.filter((x) => x.type === 'table').map((x) => x.name), decor: d.filter((x) => x.type === 'decor').map((x) => x.name) }; }),
+    themeOver: (i) => { const w = ws[i]; if (!w) return {}; const o = {}; if (/^#[0-9a-f]{6}$/i.test(w.colorMain || '')) { const n = parseInt(w.colorMain.slice(1), 16); o.acc = w.colorMain; o.rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(','); } if (w.cardImg && w.cardImg !== 'n/a') o.img = w.cardImg; return o; },
     cards: ws.map((w) => (w.cardImg && w.cardImg !== 'n/a' ? w.cardImg : '')),
     dishData: (idx, food) => buildDishData(rows('dish'), WORLD_ORDER[idx] || WORLD_ORDER[0], food),
   };
@@ -87,3 +91,28 @@ export const WORLD_FIELDS = [
 ];
 export const FILE_FIELDS = WORLD_FIELDS.flatMap((g) => g.items).filter((i) => i[2] === 'image' || i[2] === 'pdf' || i[2] === 'link').map((i) => i[0]);
 export const missing = (w) => WORLD_FIELDS.flatMap((g) => g.items).filter(([k, , t]) => t !== 'num' && t !== 'color' && k !== 'invPdf' && k !== 'invRefs' && k !== 'notes' && !w[k]).length;
+
+// World cards: the pictures drawn into the boards are swapped for whatever the table says (admin: World card).
+const ORIG_CARD = { italian: 'f1348c38d3d9dde8960c4ee0a3625f80', greek: 'f8f19836c6920e04d905afeece6c8479', disco: '2534d7fed16a6544f3fc51401c81c4ac', cafe: 'eadef097d819afd71d781a357350d88c', garden: 'b2080b5d08032ad1cbea5cb5c2cf01fe', wine: '911a1fefa771dd356280094c8144c3c6', coquette: '2346eb6139110a2813053e86457c1107' };
+export function swapCards(root = document) {
+  const C = window.__jtapC; if (!C || !C.cards) return;
+  root.querySelectorAll('img').forEach((img) => {
+    const m = (img.getAttribute('src') || '').match(/\/blob\/([0-9a-f]{32})\./); if (!m) return;
+    const i = WORLD_ORDER.findIndex((id) => ORIG_CARD[id] === m[1]); if (i < 0) return;
+    const to = C.cards[i]; if (to && img.getAttribute('src') !== to) img.setAttribute('src', to);
+  });
+  // links to a world's Pinterest board
+  root.querySelectorAll('a[href*="pinterest.com/justthrowaparty/"]').forEach((a) => {
+    const h = a.getAttribute('href').replace(/\/$/, '');
+    const i = base.worlds.findIndex((w) => w.pinterest && w.pinterest.replace(/\/$/, '') === h);
+    const to = i >= 0 && C.pinterest[i]; if (to && to.replace(/\/$/, '') !== h) a.setAttribute('href', to);
+  });
+}
+if (typeof document !== 'undefined') {
+  let t = 0;
+  const run = () => { t = 0; try { swapCards(); } catch (e) {} };
+  new MutationObserver(() => { if (!t) t = requestAnimationFrame(run); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+}
+
+// started once, as soon as the site loads; the pages wait for it (see App.jsx)
+export const contentReady = typeof window !== 'undefined' ? load() : Promise.resolve();

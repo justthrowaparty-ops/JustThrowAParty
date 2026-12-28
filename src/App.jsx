@@ -9,7 +9,7 @@ import { track, setTrackWorld, startTracking } from './lib/track';
 import { DCPage } from './dc/runtime';
 import PAGES from './dc/pages';
 import Admin from './pages/Admin';
-import { load as loadContent } from './lib/content';
+import { contentReady } from './lib/content';
 import CalPop from './CalPop';
 import { startInvites } from './invites';
 
@@ -269,21 +269,24 @@ export default function App() {
   useEffect(() => { if (loc.pathname === '/MyParties' && AUTH.ready && AUTH.reload) AUTH.reload(); }, [loc.pathname]);
   useEffect(() => { if (AUTH.ready && !AUTH.user && loc.pathname === '/MyParties') nav('/Login', { replace: true }); }, [loc.pathname, AUTH.ready, AUTH.user]);
   useEffect(() => { if (AUTH.user && (loc.pathname === '/Login' || loc.pathname === '/Signup')) nav('/MyParties', { replace: true }); }, [loc.pathname, AUTH.user]);
-  useEffect(() => { if (!started) { started = true; startTracking(); loadContent(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
+  useEffect(() => { if (!started) { started = true; startTracking(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
   useEffect(() => {
     if (loc.pathname.startsWith('/admin')) return;
     try { const P = JSON.parse(localStorage.getItem('jtap2') || '{}'); setTrackWorld(WORLDS[P.world || 0]?.id); } catch (e) {}
     track('page_view');
   }, [loc.pathname]);
+  // the pages read the table (dishes, colours, pictures) when they open, so they wait for it, but never longer than 2 seconds
+  const [cReady, setCReady] = useState(false);
+  useEffect(() => { let done = false; const go = () => { if (!done) { done = true; setCReady(true); } }; contentReady.then(go, go); const t = setTimeout(go, 2000); return () => clearTimeout(t); }, []);
   const itm = { display: 'block', width: '100%', textAlign: 'left', padding: '10px 14px', border: 0, background: 'transparent', font: "600 16px 'DM Sans',sans-serif", color: '#2A1F1A', cursor: 'pointer', textDecoration: 'none', borderRadius: 10, boxSizing: 'border-box' };
   return (
     <>
-      <Routes>
+      {!cReady && !loc.pathname.startsWith('/admin') ? <div style={{ minHeight: '100vh', background: '#FBF3E4' }} /> : <Routes>
         <Route path="/" element={<DCRoute />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/:name" element={<DCRoute />} />
         <Route path="*" element={<Navigate to="/" />} />
-      </Routes>
+      </Routes>}
       <CalPop />
       {menu && AUTH.user && (
         <div data-usermenu="1" style={{ position: 'fixed', right: menu.right, top: menu.top, zIndex: 1000, background: '#FBF3E4', border: '2px solid #2A1F1A', borderRadius: 16, boxShadow: '4px 4px 0 #2A1F1A', padding: 6, minWidth: 190 }}>

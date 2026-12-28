@@ -76,7 +76,7 @@ function pickMenu(items, counts, cats, tier, scale, noMeat) {
 }
 
 export function buildDishData(allDishes, worldId, food) {
-  const live = allDishes.filter((d) => d.world === worldId && d.costPerGuestILS > 0 && (d.cats || []).length && !d.hidden);
+  const live = allDishes.filter((d) => d.world === worldId && d.costPerGuestILS > 0 && (d.cats || []).length && d.hidden !== true);
   const mk = (mode) => pool(live, mode);
   const items = mk(food);
   const DL = []; const STEPS = {}; const CAT = {};

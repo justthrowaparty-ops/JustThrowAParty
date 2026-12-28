@@ -245,6 +245,7 @@ class Component extends DCLogic`);
   }
   ({ t, s } = tweak2(name, t, s));
   s = dishPatch(s);
+  s = s.replace('const T = THEMES[P.world] || THEMES[0];', "const T = Object.assign({}, THEMES[P.world] || THEMES[0], (window.__jtapC && window.__jtapC.themeOver && window.__jtapC.themeOver(P.world || 0)) || {});");
   s = HELPERS + EXTRA + s;
   s = s.replace('const DEFAULTS = { world: 0,', "const DEFAULTS = { date: nextSat(), place: 'My place, Tel Aviv', world: 0,");
   s = s.replace('return { party: WORLDS[P.world]', 'return { ...dateVals(P), party: WORLDS[P.world]');

@@ -166,3 +166,18 @@ function inviteCard(P, n) {
     title: 'position:absolute;outline:none;left:' + L + 'px;width:' + (al === 'left' ? W : W + 16) + 'px;top:' + Math.round(y + pad) + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-weight:400;font-size:' + s + 'px;line-height:' + lh + ';color:' + c + ';' + x,
   };
 }
+// Extra lines in "for the table": the world's print files and the little extras from the table (admin: Content).
+const kitRows = (P) => {
+  const C = window.__jtapC; const K = C && C.kit && C.kit[P.world || 0]; if (!K) return [];
+  const ok = (v) => v && v !== 'n/a';
+  const out = [];
+  [['Food labels', 'labels'], ['Entrance sign', 'sign'], ['Bottle labels', 'bottles']].forEach(([n, k]) => {
+    const pdf = K[k + 'Pdf'], img = K[k + 'Img'];
+    if (ok(pdf) || ok(img)) out.push({ n, d: 'Print and cut at home.', q: '', href: ok(pdf) ? pdf : img, lbl: ok(pdf) ? 'PDF' : 'Image' });
+  });
+  [['Background movie', 'movie'], ['End-of-night gift', 'gift'], ['Suggested activity', 'activity'], ['Little extras', 'extras']].forEach(([n, k]) => { if (ok(K[k])) out.push({ n, d: K[k], q: '', href: '', lbl: '' }); });
+  const dec = C.decor && C.decor[P.world || 0];
+  if (dec && dec.decor && dec.decor.length) out.push({ n: 'Decor ideas', d: dec.decor.join(' · '), q: '', href: '', lbl: '' });
+  return out;
+};
+const kitExtraH = (P) => kitRows(P).reduce((a, r) => a + 40 + 19 * Math.floor(String(r.d || '').length / 44), 0);

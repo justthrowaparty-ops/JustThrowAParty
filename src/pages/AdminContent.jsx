@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { rows, save, saveNewRow, upload, onContent, WORLD_FIELDS, missing } from '../lib/content';
+import { ingToText } from '../lib/dishes';
 
 const CATS = [['starter', 'Starter'], ['main', 'Main'], ['dessert', 'Dessert'], ['drink', 'Drink'], ['snack', 'Snack']];
 const ALLERGENS = ['gluten', 'dairy', 'eggs', 'fish', 'nuts', 'sesame', 'soy', 'sulfites'];
@@ -63,12 +64,13 @@ function Worlds() {
 }
 
 const Pill = ({ on, children, onClick }) => <button className={'chip' + (on ? ' on' : '')} style={{ padding: '2px 8px', fontSize: 12 }} onClick={onClick}>{children}</button>;
+const live = (d) => d.costPerGuestILS > 0 && (d.cats || []).length > 0 && d.hidden !== true;
 function Dishes() {
   const [world, setWorld] = useState('all'); const [cat, setCat] = useState('all'); const [q, setQ] = useState(''); const [group, setGroup] = useState('world'); const [open, setOpen] = useState(null);
   const ws = rows('world'); const wn = (id) => ws.find((w) => w.id === id)?.name || id;
   let list = rows('dish').filter((d) => (world === 'all' || d.world === world) && (cat === 'all' || d.cats.includes(cat)) && (!q || d.name.toLowerCase().includes(q.toLowerCase())));
   const groups = {}; list.forEach((d) => { const ks = group === 'world' ? [d.world] : d.cats.length ? d.cats : ['none']; ks.forEach((k) => (groups[k] = groups[k] || []).push(d)); });
-  const add = async () => { const w = world === 'all' ? ws[0].id : world; const id = `new-${w}-${Date.now().toString(36)}`; await saveNewRow('dish', { id, world: w, name: 'New dish', cats: cat === 'all' ? ['main'] : [cat], difficulty: '', allergens: [], kind: '', diet: [], costPerGuestILS: null, workMin: null, waitMin: null, makeAhead: false, finishAtServing: false, steps: [], recipeUrl: '', buyReady: false, src: 'admin' }); setOpen(id); };
+  const add = async () => { const w = world === 'all' ? ws[0].id : world; const id = `new-${w}-${Date.now().toString(36)}`; await saveNewRow('dish', { id, world: w, name: 'New dish', hidden: false, ing: [], cats: cat === 'all' ? ['main'] : [cat], difficulty: '', allergens: [], kind: '', diet: [], costPerGuestILS: null, workMin: null, waitMin: null, makeAhead: false, finishAtServing: false, steps: [], recipeUrl: '', buyReady: false, src: 'admin' }); setOpen(id); };
   const toggle = (d, k, arr, item) => save('dish', d.id, k, arr.includes(item) ? arr.filter((x) => x !== item) : [...arr, item]);
   return (<>
     <div className="row" style={{ marginBottom: 8, flexWrap: 'wrap' }}>
@@ -84,6 +86,7 @@ function Dishes() {
           <button className="link" style={{ fontWeight: 700, textAlign: 'left' }} onClick={() => setOpen(open === d.id ? null : d.id)}>{open === d.id ? '▾' : '▸'} {d.name}</button>
           {group === 'cat' && <span style={{ fontSize: 12, opacity: .7 }}>{wn(d.world)}</span>}
           {d.src === 'doc' && <span style={{ fontSize: 11, background: '#F5E3A0', borderRadius: 8, padding: '1px 7px' }}>from doc</span>}
+          {live(d) ? <span style={{ fontSize: 11, background: '#CFE5B8', borderRadius: 8, padding: '1px 7px' }}>on the site</span> : <span style={{ fontSize: 11, background: '#E4DCCB', borderRadius: 8, padding: '1px 7px' }}>not on the site: needs a cost and a type</span>}
           {CATS.map(([k, l]) => <Pill key={k} on={d.cats.includes(k)} onClick={() => toggle(d, 'cats', d.cats, k)}>{l}</Pill>)}
         </div>
         {open === d.id && <div style={{ padding: '8px 0 4px 18px' }}>
@@ -96,6 +99,8 @@ function Dishes() {
           <div style={{ margin: '4px 0' }}><b style={{ fontSize: 13 }}>Allergens: </b>{ALLERGENS.map((a) => <Pill key={a} on={d.allergens.includes(a)} onClick={() => toggle(d, 'allergens', d.allergens, a)}>{a}</Pill>)}</div>
           <div style={{ margin: '4px 0' }}><b style={{ fontSize: 13 }}>Type: </b>{[['dairy', 'Dairy'], ['meat', 'Meat'], ['fish', 'Fish'], ['pareve', 'Pareve']].map(([k, l]) => <Pill key={k} on={d.kind === k} onClick={() => save('dish', d.id, 'kind', d.kind === k ? '' : k)}>{l}</Pill>)} <b style={{ fontSize: 13, marginLeft: 10 }}>Diet: </b>{[['vegetarian', 'Vegetarian'], ['vegan', 'Vegan'], ['gluten_free', 'Gluten-free']].map(([k, l]) => <Pill key={k} on={d.diet.includes(k)} onClick={() => toggle(d, 'diet', d.diet, k)}>{l}</Pill>)}
             <Pill on={d.buyReady} onClick={() => save('dish', d.id, 'buyReady', String(!d.buyReady))}>Can be bought ready-made</Pill></div>
+          <Cell entity="dish" id={d.id} k="ingText" label="Ingredients per guest, one per line: amount, unit, name (for example: 85 g Tomatoes). This builds the shopping list." type="long" value={d.ingText ?? ingToText(d.ing)} />
+          <div style={{ margin: '4px 0' }}><Pill on={d.hidden === true} onClick={() => save('dish', d.id, 'hidden', String(!(d.hidden === true)))}>Hide from the site</Pill> <span style={{ fontSize: 12, opacity: .7 }}>A dish shows on the site when it has a cost and a type. In snacks mode, “Snack” and “Starter” dishes show with the drinks.</span></div>
           <Cell entity="dish" id={d.id} k="recipeUrl" label="Link to a recipe" type="link" value={d.recipeUrl} />
           <Cell entity="dish" id={d.id} k="stepsText" label="Or write the recipe (one step per line)" type="long" value={d.stepsText ?? (d.steps || []).join('\n')} />
         </div>}

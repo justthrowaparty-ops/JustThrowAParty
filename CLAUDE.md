@@ -24,6 +24,11 @@
 - Designs are in `scripts/helpers-extra.js`: `INVD` (invitations per world) and `MCARD` (menus); artwork without text in `public/media/inv-bg` and `public/media/menu-bg`. Every word on them is live: never bake wording into the artwork, and never name dishes in a fixed line (dishes change).
 - The host's own text is in `inv[lang][role]`: 0 intro, 1 party name, 2 host, 3 short line. Name and short line also show on the menu; the name also goes to the calendar and WhatsApp.
 
+## Table and admin (what the site reads)
+- `data/table.json` (worlds, dishes, decor, ingredient `catalog`) plus admin edits in Supabase `content` is the single source. `src/lib/content.js` merges them and publishes `window.__jtapC`; the pages wait for it (App.jsx, max 2 s).
+- Dishes: `src/lib/dishes.js` turns a world's live dishes (cost + type, not hidden) into the board's `DL`, `STEPS`, `CAT` and default menus per budget; `scripts/build-pages.mjs` (`dishPatch`) swaps the boards' Italian data for it. Snacks mode shows dishes tagged Snack or Starter, plus drinks. Pages that use it are rebuilt on every visit (`dynamic` in `src/dc/runtime.jsx`).
+- Also live from the table: colour, Spotify, Shein, Pinterest link, world card picture, table photos, print files, extras and decor ideas on the plan page. Not live: bunting colours (pre-coloured pictures), invitations and menu card art (see the section above).
+
 ## Design port
 - Pages are the canvas boards themselves: `design/canvas-sources/*.dc.html` -> `node scripts/build-pages.mjs` -> `src/dc/pages/` (generated, rerun after changing a board). `src/dc/runtime.jsx` interprets them. Images in `public/blob/`.
 - All canvas boards are copied. The six `World<Name>` inspiration pages are generated from `WorldItalian2` (mood cards instead of photos until real photos exist). World-coloured bunting: `python3 scripts/recolor_bunting.py`.
