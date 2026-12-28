@@ -1,5 +1,5 @@
 // Invitation text: your edits stay on every design and when you come back; English / Hebrew switch; host name from the account.
-const HE_WORLD = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'טעימת יין', 'יום קוקט'];
+const HE_WORLD = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'ערב שמפניה ורודה', 'ערב הוליווד של פעם'];
 const HE_RE = /[֐-׿]/;
 const getP = () => { try { return JSON.parse(localStorage.getItem('jtap2') || '{}'); } catch (e) { return {}; } };
 const setP = (patch) => { try { const s = getP(); Object.assign(s, patch); s.t = Date.now(); localStorage.setItem('jtap2', JSON.stringify(s)); } catch (e) {} };
@@ -21,13 +21,21 @@ function defaultText(role, el, P, lg) {
   return orig;
 }
 
+// Hebrew text gets a Hebrew font; anything else goes back to the design's own look
+const LOOK = ['fontFamily', 'letterSpacing', 'textTransform', 'fontWeight'];
+const OWN = new WeakMap();
+function hebrewLook(el, he) {
+  if (!OWN.has(el)) OWN.set(el, Object.fromEntries(LOOK.map((k) => [k, el.style[k]])));
+  const own = OWN.get(el);
+  el.style.fontFamily = he ? "'Frank Ruhl Libre','Heebo',serif" : own.fontFamily;
+  el.style.letterSpacing = he ? 'normal' : own.letterSpacing;
+  el.style.textTransform = he ? 'none' : own.textTransform;
+}
 function style(el, text) {
   const he = HE_RE.test(text);
+  hebrewLook(el, he);
   el.style.direction = he ? 'rtl' : '';
-  el.style.fontFamily = he ? "'Frank Ruhl Libre','Heebo',serif" : '';
-  el.style.letterSpacing = he ? 'normal' : '';
-  el.style.textTransform = he ? 'none' : '';
-  el.style.fontWeight = he ? '500' : '';
+  el.style.fontWeight = he ? '500' : OWN.get(el).fontWeight;
 }
 
 function fit(el) {
@@ -86,7 +94,7 @@ function localize(card, lg) {
     if (n.nodeValue !== t) n.nodeValue = t;
     const el = n.parentElement; if (!el) return;
     const he = HE_RE.test(t);
-    el.style.fontFamily = he ? "'Frank Ruhl Libre','Heebo',serif" : ''; el.style.letterSpacing = he ? 'normal' : ''; el.style.textTransform = he ? 'none' : '';
+    hebrewLook(el, he);
   });
 }
 
@@ -112,6 +120,8 @@ function init() {
     applyEl(el, i % 3, false);
     if (el.parentElement && !el.parentElement.dataset.lines) { el.parentElement.dataset.lines = '1'; localize(el.parentElement, lang()); fitLines(el.parentElement); }
   });
+  // the finished card on the plan page: its date line follows the language too
+  if (lang() === 'he') document.querySelectorAll('#invCard,#invCardView').forEach((c) => localize(c, 'he'));
   paintToggle();
 }
 

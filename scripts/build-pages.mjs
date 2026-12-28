@@ -6,6 +6,10 @@ const EXTRA = fs.readFileSync('scripts/helpers-extra.js', 'utf8');
 const SRC = 'design/canvas-sources', OUT = 'src/dc/pages';
 const blobs = {};
 for (const f of fs.readdirSync('public/blob')) blobs[f.split('.')[0]] = f;
+// the invitation card: same markup in step 3 (editable), on the plan and on the guest page
+const invMarkup = (v, o) => `<div style="width:${Math.round(440 * (o.k || 0.8334))}px;height:${Math.round(660 * (o.k || 0.8334))}px;position:relative;margin:${o.margin};border:2px solid #2A1F1A;box-sizing:content-box;border-radius:4px;box-shadow:5px 5px 0 #2A1F1A;overflow:hidden"><div style="width:440px;height:660px;transform:scale(${o.k || 0.8334});transform-origin:0 0"><div ${o.id ? 'id="' + o.id + '" ' : ''}style="{{ ${v}.box }}"><div ${o.ed} style="{{ ${v}.intro }}"><span ${o.gen}>${o.intro}</span></div><div ${o.ed} style="{{ ${v}.title }}"><span ${o.gen}>${o.title}</span></div><div style="{{ ${v}.when }}">{{ dateLong }} · {{ timeTxt }}</div><div ${o.ed} style="{{ ${v}.host }}"><span ${o.gen}>${o.host}</span></div><div style="{{ ${v}.place }}">{{ placeLow }}</div></div></div></div>`;
+const cutDiv = (t, i) => { let d = 0; for (let k = i; k < t.length; k++) { if (t.startsWith('<div', k)) d++; else if (t.startsWith('</div>', k)) { d--; if (!d) return k + 6; } } return -1; };
+const swapDiv = (t, start, html) => { const i = t.indexOf(start); if (i < 0) { console.warn('invitation: missing ' + start.slice(0, 60)); return t; } return t.slice(0, i) + html + t.slice(cutDiv(t, i)); };
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 const HELPERS = `const __MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -181,6 +185,12 @@ class Component extends DCLogic`);
   s = s.replace(/const base = d\.cpg \* P\.guests;/g, 'const base = d.cpg * P.guests * (P.food === 0 ? 0.6 : 1);').replace(/r\[1\] \* P\.guests/g, 'r[1] * P.guests * (P.food === 0 ? 0.6 : 1)');
   // invitation step: no "Optional", no date/place line, a language switch
   if (/^HomeStep3M?$/.test(name)) {
+    // each world's own chosen designs, two or three of them
+    for (const n of [0, 1, 2]) t = swapDiv(t, '<div style="position:relative;width:440px;height:550px;', '<!--inv' + n + '-->');
+    for (const n of [0, 1, 2]) t = t.replace('<!--inv' + n + '-->', invMarkup('ic' + n, { margin: '6px 0 0 94px', ed: 'contenteditable="true" spellcheck="false"', gen: 'class="gen" style="text-decoration-color:currentColor;text-decoration-thickness:1px"', intro: 'Join us for', title: '{{ party }}', host: 'Hosted by Noa' }));
+    s = s.replace('v0: view === 0, v1: view === 1, v2: view === 2,', 'v0: view === 0, v1: view === 1, v2: view === 2, ic0: inviteCard(P, 0), ic1: inviteCard(P, 1), ic2: inviteCard(P, 2),')
+      .replace('(view + 2) % 3', '(view + invCount(P) - 1) % invCount(P)').replace('(view + 1) % 3', '(view + 1) % invCount(P)')
+      .replace('dots: [0, 1, 2].map(', 'dots: [0, 1, 2].slice(0, invCount(P)).map(').replace('view: 0, P: loadP()', 'view: invPick(loadP()), P: loadP()');
     t = t.replace('Optional. Guests see', 'Guests see');
     t = t.replace(/<div style="margin-top:6px">Date and place come from step 1\. <a [^>]*>Change<\/a><\/div>/, '');
     const pill = (l, tx) => `<span data-invlang="${l}" role="button" style="cursor:pointer;display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:2px solid #2A1F1A;border-radius:999px;font-size:14px;line-height:1">${tx}</span>`;
@@ -197,6 +207,15 @@ class Component extends DCLogic`);
       t = t.slice(0, i) + head + '<sc-if value="{{ dietShow }}"><div style="margin-top:12px">' + t.slice(st, e) + '</div></sc-if>' + t.slice(e);
       s = s.replace('foodChips:', "dietShow: this.state.dietShow, dietRot: this.state.dietShow ? 'rotate(90deg)' : 'none', toggleDiet: () => this.setState({ dietShow: !this.state.dietShow }), dietSum: (() => { const n = ['Kosher', 'Vegetarian', 'Vegan', 'Gluten-free'].map((x, i) => P.diet[i] > 0 ? x + ' ' + P.diet[i] : '').filter(Boolean); if (P.allergy) n.push('Allergy: ' + P.allergy); return n.length ? n.join(' · ') : 'None added. Tap to add'; })(), foodChips:");
     }
+  }
+  // the plan and the guest page show the design that was picked in step 3
+  if (/^HomeStep6M?$/.test(name)) {
+    t = swapDiv(t, '<div style="width:246px;height:305px;', '<div style="width:246px;flex:none">' + invMarkup('ic', { k: 0.5, margin: '0 auto', id: 'invCard', ed: '', gen: '', intro: '{{ invIntro }}', title: '{{ invTitle }}', host: '{{ invHost }}' }) + '</div>');
+    s = s.replace('hasGuestInfo: !!guestInfo,', 'ic: inviteCard(P, invPick(P)), hasGuestInfo: !!guestInfo,');
+  }
+  if (name === 'GuestInviteM') {
+    t = swapDiv(t, '<div style="width:356px;height:445px;', '<div style="margin-bottom:24px">' + invMarkup('ic', { k: 0.8, margin: '0 auto', ed: '', gen: '', intro: 'Join us for', title: '{{ party }}', host: 'Hosted by {{ host }}' }) + '</div>');
+    s = s.replace("...themeVals(P), host: 'Noa',", "...themeVals(P), ic: inviteCard(P, invPick(P)), host: 'Noa',");
   }
   ({ t, s } = tweak2(name, t, s));
   s = HELPERS + EXTRA + s;

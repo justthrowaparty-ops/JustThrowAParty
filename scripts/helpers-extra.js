@@ -94,3 +94,62 @@ function menuCard(world, menu) {
     item: "font-family:'DM Sans',sans-serif;font-weight:" + (m.w || 500) + ';font-size:' + s + 'px;line-height:1.32;color:' + m.c,
   };
 }
+// Invitations: the designs chosen for each world (public/media/inv-bg), with live text on top. Order = the order in step 3.
+// Numbers are card pixels (440 x 660). t = title: [top, height, biggest size, letter width], the rest: [top, size].
+const F_ = { sans: "'DM Sans','Heebo',sans-serif", serif: "'DM Serif Display','Frank Ruhl Libre',serif", ital: "'Italiana','Frank Ruhl Libre',serif", mark: "'Permanent Marker','Frank Ruhl Libre',cursive", hand: "'Nothing You Could Do','Frank Ruhl Libre',cursive", brush: "'Caveat Brush','Frank Ruhl Libre',cursive", script: "'Pinyon Script','Frank Ruhl Libre',cursive", anton: "'Anton','Frank Ruhl Libre',sans-serif", cond: "'Instrument Serif','Frank Ruhl Libre',serif", mono: "'Space Mono','Heebo',monospace" };
+const UP = 'text-transform:uppercase;letter-spacing:.1em;';
+const poster = (bg, c, a) => ({ bg, t: [118, 300, 112, 0.57, F_.ital, c, 'letter-spacing:-.02em;', 1.0], i: [58, 18, F_.ital, c, UP], w: [452, 22, F_.ital, a, ''], p: [484, 22, F_.ital, a, ''], h: [580, 18, F_.ital, c, UP] });
+const INVD = [
+  [
+    { im: 'italian-0', t: [420, 60, 40, 0.68, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);', 1.1], i: [388, 21, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], w: [206, 25, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], p: [482, 22, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], h: [602, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'] },
+    { im: 'italian-1', t: [58, 122, 78, 0.45, F_.anton, '#F0C541', 'text-transform:uppercase;', 1.12], i: [32, 18, F_.mark, '#FBF3E4', 'transform:rotate(-2deg);'], w: [498, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [578, 14, F_.sans, '#FBF3E4', UP], h: [604, 14, F_.sans, '#FBF3E4', UP] },
+    { im: 'italian-2', t: [62, 84, 74, 0.45, F_.ital, '#161210', '', 1.05], i: [38, 19, F_.ital, '#161210', ''], w: [574, 17, F_.ital, '#161210', 'font-weight:600;' + UP], p: [632, 16, F_.ital, '#161210', 'letter-spacing:.04em;'], h: [602, 20, F_.ital, '#161210', UP] },
+  ],
+  [
+    { im: 'greek-0', t: [408, 62, 48, 0.46, F_.brush, '#FFFFFF', '', 1.1], i: [380, 24, F_.brush, '#F6B3D6', ''], w: [482, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [510, 14, F_.sans, '#FFFFFF', UP], h: [552, 24, F_.brush, '#F6B3D6', ''] },
+    { im: 'greek-1', t: [358, 84, 66, 0.52, F_.serif, '#FBF3E4', '', 1.05], i: [328, 19, F_.hand, '#FFFFFF', 'transform:rotate(-2deg);'], w: [452, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [544, 14, F_.sans, '#FFFFFF', UP], h: [572, 14, F_.sans, '#FFFFFF', UP] },
+    poster('#2F5DA8', '#FBF3E4', '#F6B3D6'),
+  ],
+  [
+    { im: 'disco-0', t: [396, 84, 68, 0.52, F_.serif, '#F3F2F7', '', 1.05], i: [364, 20, F_.hand, '#F3F2F7', 'transform:rotate(-3deg);'], w: [490, 16, F_.sans, '#F3F2F7', 'font-weight:600;' + UP], p: [568, 14, F_.sans, '#F3F2F7', UP], h: [594, 14, F_.sans, '#F3F2F7', UP] },
+    poster('#8E1F33', '#F3F2F7', '#C9CCD8'),
+  ],
+  [
+    { im: 'cafe-0', t: [50, 126, 80, 0.46, F_.brush, '#FBF3E4', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#E0A055', ''], w: [496, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#FBF3E4', UP], h: [604, 20, F_.serif, '#E0A055', ''] },
+    poster('#6E3A22', '#FBF3E4', '#E9B97C'),
+  ],
+  [
+    { im: 'garden-0', t: [114, 74, 64, 0.52, F_.serif, '#2A1F1A', '', 1.05], i: [92, 18, F_.hand, '#2A1F1A', ''], w: [190, 15, F_.sans, '#2A1F1A', 'font-weight:600;' + UP], p: [550, 14, F_.sans, '#2A1F1A', UP], h: [580, 20, F_.serif, '#9C2140', ''] },
+    poster('#4F7A45', '#FBF3E4', '#F5E3A0'),
+  ],
+  [
+    { im: 'wine-0', t: [218, 134, 66, 0.44, F_.cond, '#C0142B', 'text-transform:uppercase;letter-spacing:-.01em;', 0.98, 330], i: [192, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], w: [366, 17, F_.mono, '#A80F24', 'text-transform:uppercase;'], p: [404, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], h: [430, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'] },
+    { im: 'wine-1', t: [52, 128, 76, 0.47, F_.script, '#FFF8EC', '', 0.95], i: [30, 17, F_.ital, '#5E0A1C', 'text-transform:uppercase;letter-spacing:.2em;'], w: [540, 17, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], p: [570, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], h: [596, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP] },
+    poster('#C0272D', '#FFF8EC', '#F6C9D8'),
+  ],
+  [
+    { im: 'coquette-0', t: [210, 116, 66, 0.44, F_.script, '#94692A', '', 1.0, 340], i: [180, 16, F_.ital, '#8A6020', 'font-weight:600;text-transform:uppercase;letter-spacing:.2em;'], w: [356, 17, F_.ital, '#8A6020', 'font-weight:600;' + UP], p: [392, 16, F_.ital, '#8A6020', 'font-weight:600;' + UP], h: [430, 28, F_.script, '#8A6020', ''] },
+    { im: 'coquette-1', t: [66, 140, 66, 0.55, F_.ital, '#FBF0DC', '', 1.05, 376, 'left'], i: [36, 17, F_.ital, '#E3AE4E', 'text-transform:uppercase;letter-spacing:.2em;', 'left'], w: [570, 16, F_.sans, '#E3AE4E', UP], p: [598, 14, F_.sans, '#FBF0DC', UP], h: [622, 14, F_.sans, '#FBF0DC', UP] },
+    poster('#2A1F1A', '#F1E3C0', '#E3AE4E'),
+  ],
+];
+const invCount = (P) => (INVD[P.world || 0] || INVD[0]).length;
+const invPick = (P) => { const n = P.picked == null ? 0 : P.picked; return n < invCount(P) ? n : 0; };
+const invTitleOf = (P) => { const c = P.inv && P.inv[P.invLang === 'he' ? 'he' : 'en']; return (c && c[1]) || WORLDS[P.world || 0] || WORLDS[0]; };
+function inviteCard(P, n) {
+  const d = (INVD[P.world || 0] || INVD[0])[n]; if (!d) return {};
+  const line = (y, s, f, c, x, al) => 'position:absolute;outline:none;left:' + (al === 'left' ? 32 : 24) + 'px;right:24px;top:' + y + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-size:' + s + 'px;line-height:1.25;color:' + c + ';' + x;
+  const [y, H, big, k, f, c, x, lh, W = 392, al] = d.t;
+  const words = invTitleOf(P).split(/\s+/); let s = big, rows = 1;
+  for (; s > 18; s -= 1) {
+    const max = W / (s * k); rows = 1; let len = 0; let ok = true;
+    for (const w of words) { if (w.length > max) { ok = false; break; } if (len && len + 1 + w.length > max) { rows += 1; len = w.length; } else len += (len ? 1 : 0) + w.length; }
+    if (ok && rows * s * lh <= H) break;
+  }
+  const pad = al === 'left' ? 0 : Math.max(0, (H - rows * s * lh) / 2), L = al === 'left' ? 30 : (440 - W - 16) / 2;
+  return {
+    box: 'position:relative;width:440px;height:660px;box-sizing:border-box;overflow:hidden;background:' + (d.im ? 'url(/media/inv-bg/' + d.im + '.jpeg) center/cover' : d.bg),
+    intro: line(...d.i), when: line(...d.w), place: line(...d.p), host: line(...d.h),
+    title: 'position:absolute;outline:none;left:' + L + 'px;width:' + (al === 'left' ? W : W + 16) + 'px;top:' + Math.round(y + pad) + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-weight:400;font-size:' + s + 'px;line-height:' + lh + ';color:' + c + ';' + x,
+  };
+}
