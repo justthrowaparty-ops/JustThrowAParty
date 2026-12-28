@@ -20,6 +20,10 @@
 - Own analytics in `src/lib/track.js`; admin page `#/admin` (magic-link login, `admins` table).
 - A world with no dishes shows "Menu coming soon" and cannot be picked.
 
+## Invitation and menu cards
+- Designs are in `scripts/helpers-extra.js`: `INVD` (invitations per world) and `MCARD` (menus); artwork without text in `public/media/inv-bg` and `public/media/menu-bg`. Every word on them is live: never bake wording into the artwork, and never name dishes in a fixed line (dishes change).
+- The host's own text is in `inv[lang][role]`: 0 intro, 1 party name, 2 host, 3 short line. Name and short line also show on the menu; the name also goes to the calendar and WhatsApp.
+
 ## Design port
 - Pages are the canvas boards themselves: `design/canvas-sources/*.dc.html` -> `node scripts/build-pages.mjs` -> `src/dc/pages/` (generated, rerun after changing a board). `src/dc/runtime.jsx` interprets them. Images in `public/blob/`.
 - All canvas boards are copied. The six `World<Name>` inspiration pages are generated from `WorldItalian2` (mood cards instead of photos until real photos exist). World-coloured bunting: `python3 scripts/recolor_bunting.py`.

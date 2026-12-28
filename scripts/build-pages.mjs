@@ -7,7 +7,7 @@ const SRC = 'design/canvas-sources', OUT = 'src/dc/pages';
 const blobs = {};
 for (const f of fs.readdirSync('public/blob')) blobs[f.split('.')[0]] = f;
 // the invitation card: same markup in step 3 (editable), on the plan and on the guest page
-const invMarkup = (v, o) => `<div style="width:${Math.round(440 * (o.k || 0.8334))}px;height:${Math.round(660 * (o.k || 0.8334))}px;position:relative;margin:${o.margin};border:2px solid #2A1F1A;box-sizing:content-box;border-radius:4px;box-shadow:5px 5px 0 #2A1F1A;overflow:hidden"><div style="width:440px;height:660px;transform:scale(${o.k || 0.8334});transform-origin:0 0"><div ${o.id ? 'id="' + o.id + '" ' : ''}style="{{ ${v}.box }}"><div ${o.ed} style="{{ ${v}.intro }}"><span ${o.gen}>${o.intro}</span></div><div ${o.ed} style="{{ ${v}.title }}"><span ${o.gen}>${o.title}</span></div><div style="{{ ${v}.when }}">{{ dateLong }} · {{ timeTxt }}</div><div ${o.ed} style="{{ ${v}.host }}"><span ${o.gen}>${o.host}</span></div><div style="{{ ${v}.place }}">{{ placeLow }}</div></div></div></div>`;
+const invMarkup = (v, o) => `<div style="width:${Math.round(440 * (o.k || 0.8334))}px;height:${Math.round(660 * (o.k || 0.8334))}px;position:relative;margin:${o.margin};border:2px solid #2A1F1A;box-sizing:content-box;border-radius:4px;box-shadow:5px 5px 0 #2A1F1A;overflow:hidden"><div style="width:440px;height:660px;transform:scale(${o.k || 0.8334});transform-origin:0 0"><div ${o.id ? 'id="' + o.id + '" ' : ''}style="{{ ${v}.box }}"><div ${o.ed && o.ed + ' data-r="0"'} style="{{ ${v}.intro }}"><span ${o.gen}>${o.intro}</span></div><div ${o.ed && o.ed + ' data-r="1"'} style="{{ ${v}.title }}"><span ${o.gen}>${o.title}</span></div><div style="{{ ${v}.when }}">{{ dateLong }} · {{ timeTxt }}</div><div ${o.ed && o.ed + ' data-r="2"'} style="{{ ${v}.host }}"><span ${o.gen}>${o.host}</span></div><div style="{{ ${v}.place }}">{{ placeLow }}</div><div ${o.ed && o.ed + ' data-r="3"'} style="{{ ${v}.tag }}"><span ${o.gen}>${o.tag || '{{ ' + v + '.tagText }}'}</span></div></div></div></div>`;
 const cutDiv = (t, i) => { let d = 0; for (let k = i; k < t.length; k++) { if (t.startsWith('<div', k)) d++; else if (t.startsWith('</div>', k)) { d--; if (!d) return k + 6; } } return -1; };
 const swapDiv = (t, start, html) => { const i = t.indexOf(start); if (i < 0) { console.warn('invitation: missing ' + start.slice(0, 60)); return t; } return t.slice(0, i) + html + t.slice(cutDiv(t, i)); };
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -210,8 +210,8 @@ class Component extends DCLogic`);
   }
   // the plan and the guest page show the design that was picked in step 3
   if (/^HomeStep6M?$/.test(name)) {
-    t = swapDiv(t, '<div style="width:246px;height:305px;', '<div style="width:246px;flex:none">' + invMarkup('ic', { k: 0.5, margin: '0 auto', id: 'invCard', ed: '', gen: '', intro: '{{ invIntro }}', title: '{{ invTitle }}', host: '{{ invHost }}' }) + '</div>');
-    s = s.replace('hasGuestInfo: !!guestInfo,', 'ic: inviteCard(P, invPick(P)), hasGuestInfo: !!guestInfo,');
+    t = swapDiv(t, '<div style="width:246px;height:305px;', '<div style="width:246px;flex:none">' + invMarkup('ic', { k: 0.5, margin: '0 auto', id: 'invCard', ed: '', gen: '', intro: '{{ invIntro }}', title: '{{ invTitle }}', host: '{{ invHost }}', tag: '{{ invTag }}' }) + '</div>');
+    s = s.replace('hasGuestInfo: !!guestInfo,', 'ic: inviteCard(P, invPick(P)), invTag: invText(P, 3), hasGuestInfo: !!guestInfo,');
   }
   if (name === 'GuestInviteM') {
     t = swapDiv(t, '<div style="width:356px;height:445px;', '<div style="margin-bottom:24px">' + invMarkup('ic', { k: 0.8, margin: '0 auto', ed: '', gen: '', intro: 'Join us for', title: '{{ party }}', host: 'Hosted by {{ host }}' }) + '</div>');

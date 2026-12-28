@@ -62,19 +62,30 @@ function fmtIngQty(p, k) {
 }
 function scaleIng(line, k) { const p = parseIng(line); if (p.q == null) return p.name || String(line).trim(); return (fmtIngQty(p, k) + ' ' + p.name).trim(); }
 function ingRow(line) { const p = parseIng(line); const n = p.name || String(line).trim(); return { n: n.charAt(0).toUpperCase() + n.slice(1), q: fmtIngQty(p, 1) }; }
+const F_ = { sans: "'DM Sans','Heebo',sans-serif", serif: "'DM Serif Display','Frank Ruhl Libre',serif", ital: "'Italiana','Frank Ruhl Libre',serif", mark: "'Permanent Marker','Frank Ruhl Libre',cursive", hand: "'Nothing You Could Do','Frank Ruhl Libre',cursive", brush: "'Caveat Brush','Frank Ruhl Libre',cursive", script: "'Pinyon Script','Frank Ruhl Libre',cursive", anton: "'Anton','Frank Ruhl Libre',sans-serif", cond: "'Instrument Serif','Frank Ruhl Libre',serif", mono: "'Space Mono','Heebo',monospace" };
+const UP = 'text-transform:uppercase;letter-spacing:.1em;';
 // Menu card on the plan page: each world's own artwork (public/media/menu-bg), with the chosen dishes laid out on it.
 // Sizes are in card pixels (794 x 1123, A4); the text shrinks until every dish fits.
+// The short line at the bottom of the invitation and the menu. No dish names here: dishes change. The host can rewrite it in step 3.
+const TAGS = ['one long table, nobody leaves', 'sun, sea & nowhere to be', 'last one dancing wins', 'make a wish, stay a while', 'soft grass, bare feet', 'pink, bubbly & my favorite people', 'black tie, pearls & red lips'];
+const TAGS_HE = ['שולחן אחד ארוך ואף אחד לא הולך', 'שמש, ים ושום מקום למהר אליו', 'מי שנשאר לרקוד מנצח', 'מבקשים משאלה ונשארים', 'דשא רך ורגליים יחפות', 'ורוד, בועות והאנשים שאני אוהבת', 'שחור, פנינים ואודם אדום'];
+const PARTY_HE = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'ערב שמפניה ורוד', 'ערב הוליווד הישנה'];
+// what the host wrote on the invitation, or our words: 1 = name of the party, 3 = the short line
+const invText = (P, role) => { const he = P.invLang === 'he', w = P.world || 0; const c = P.inv && P.inv[he ? 'he' : 'en']; if (c && c[role] != null) return c[role]; return role === 1 ? (he ? PARTY_HE[w] : WORLDS[w]) : (he ? TAGS_HE[w] : TAGS[w]); };
+const partyName = (P) => invText(P, 1).replace(/\s+/g, ' ').trim() || WORLDS[P.world || 0];
 const MCARD = [
-  { k: 'italian', bg: '#A31E16', h: '#F0C541', c: '#FBF3E4', f: 'Anton', up: 1 },
-  { k: 'greek', bg: '#1B70C2', h: '#FFD3E8', c: '#FFFFFF', f: 'DM Serif Display' },
-  { k: 'disco', bg: '#161419', h: '#F0687C', c: '#F3F2F7', f: 'DM Serif Display' },
-  { k: 'cafe', bg: '#3A2215', h: '#E0A055', c: '#FBF3E4', f: 'DM Serif Display' },
-  { k: 'garden', bg: '#89B27D', h: '#9C2140', c: '#2A1F1A', f: 'DM Serif Display', y: 634 },
-  { k: 'wine', bg: '#EC8181', h: '#5E0A1C', c: '#5E0A1C', f: 'Italiana', w: 600 },
-  { k: 'coquette', bg: '#500812', h: '#E3AE4E', c: '#FBF0DC', f: 'Italiana', one: 1 },
+  { k: 'italian', bg: '#A31E16', h: '#F0C541', c: '#FBF3E4', f: 'Anton', up: 1, n: [28, 27, F_.mark, '#FBF3E4', -2], g: [1046, 27, F_.mark, '#F0C541', -2] },
+  { k: 'greek', bg: '#1B70C2', h: '#FFD3E8', c: '#FFFFFF', f: 'DM Serif Display', n: [32, 29, F_.hand, '#FFFFFF', -2], g: [1048, 26, F_.hand, '#FFD3E8', -2] },
+  { k: 'disco', bg: '#161419', h: '#F0687C', c: '#F3F2F7', f: 'DM Serif Display', n: [394, 23, F_.hand, '#F3F2F7', -3], g: [1048, 26, F_.hand, '#F0687C', -2] },
+  { k: 'cafe', bg: '#3A2215', h: '#E0A055', c: '#FBF3E4', f: 'DM Serif Display', n: [34, 28, F_.serif, '#E0A055', 0], g: [1044, 32, F_.brush, '#FBF3E4', -2] },
+  { k: 'garden', bg: '#89B27D', h: '#9C2140', c: '#2A1F1A', f: 'DM Serif Display', y: 660, n: [140, 25, F_.hand, '#2A1F1A', -1], g: [1054, 24, F_.hand, '#9C2140', -1] },
+  { k: 'wine', bg: '#EC8181', h: '#5E0A1C', c: '#5E0A1C', f: 'Italiana', w: 600, n: [40, 26, F_.ital, '#5E0A1C', 0, UP], g: [1040, 38, F_.script, '#5E0A1C', 0] },
+  { k: 'coquette', bg: '#500812', h: '#E3AE4E', c: '#FBF0DC', f: 'Italiana', one: 1, n: [62, 28, F_.ital, '#E3AE4E', 0, UP], g: [1016, 42, F_.script, '#E3AE4E', 0] },
 ];
-function menuCard(world, menu) {
-  const m = MCARD[world] || MCARD[0];
+function menuCard(P, menu) {
+  const m = MCARD[P.world || 0] || MCARD[0];
+  const name = partyName(P), tag = invText(P, 3);
+  const strip = ([y, s, f, c, rot, x], t) => { const he = /[\u0590-\u05FF]/.test(t); return 'position:absolute;left:' + (m.one ? 70 : 60) + 'px;right:60px;top:' + y + 'px;text-align:' + (m.one ? 'left' : 'center') + ';font-family:' + f + ';font-size:' + Math.min(s, 1100 / Math.max(1, t.length)) + 'px;line-height:1.35;white-space:nowrap;color:' + c + ';' + (he ? '' : x || '') + (rot ? 'transform:rotate(' + rot + 'deg)' : ''); };
   const cols = m.one ? 1 : 2, top = m.one ? 300 : (m.y || 592), H = (m.one ? 1000 : 1030) - top, W = m.one ? 330 : 700, cw = m.one ? 320 : 340;
   // start at a size that keeps ordinary dish names on one line
   const longest = Math.max(1, ...menu.flatMap((g) => g.items.map((t) => String(t).length)));
@@ -87,6 +98,7 @@ function menuCard(world, menu) {
   }
   const al = m.one ? 'left' : 'center';
   return {
+    name, tag, nameCss: strip(m.n, name), tagCss: strip(m.g, tag),
     box: 'position:relative;width:794px;height:1123px;box-sizing:border-box;overflow:hidden;background:' + m.bg + ' url(/media/menu-bg/' + m.k + '.jpeg) center/cover',
     area: 'position:absolute;left:' + (m.one ? 70 : 47) + 'px;top:' + top + 'px;width:' + W + 'px;height:' + H + 'px;display:flex;flex-wrap:wrap;justify-content:' + al + ';align-content:' + (m.one ? 'flex-start' : 'center') + ';row-gap:' + gap + 'px;text-align:' + al,
     grp: 'width:' + (m.one ? cw : 350) + 'px;box-sizing:border-box;' + (m.one ? '' : 'padding:0 5px'),
@@ -96,46 +108,44 @@ function menuCard(world, menu) {
 }
 // Invitations: the designs chosen for each world (public/media/inv-bg), with live text on top. Order = the order in step 3.
 // Numbers are card pixels (440 x 660). t = title: [top, height, biggest size, letter width], the rest: [top, size].
-const F_ = { sans: "'DM Sans','Heebo',sans-serif", serif: "'DM Serif Display','Frank Ruhl Libre',serif", ital: "'Italiana','Frank Ruhl Libre',serif", mark: "'Permanent Marker','Frank Ruhl Libre',cursive", hand: "'Nothing You Could Do','Frank Ruhl Libre',cursive", brush: "'Caveat Brush','Frank Ruhl Libre',cursive", script: "'Pinyon Script','Frank Ruhl Libre',cursive", anton: "'Anton','Frank Ruhl Libre',sans-serif", cond: "'Instrument Serif','Frank Ruhl Libre',serif", mono: "'Space Mono','Heebo',monospace" };
-const UP = 'text-transform:uppercase;letter-spacing:.1em;';
 const poster = (bg, c, a) => ({ bg, t: [118, 300, 112, 0.57, F_.ital, c, 'letter-spacing:-.02em;', 1.0], i: [58, 18, F_.ital, c, UP], w: [452, 22, F_.ital, a, ''], p: [484, 22, F_.ital, a, ''], h: [580, 18, F_.ital, c, UP] });
 const INVD = [
   [
-    { im: 'italian-0', t: [420, 60, 40, 0.68, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);', 1.1], i: [388, 21, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], w: [206, 25, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], p: [482, 22, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], h: [602, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'] },
-    { im: 'italian-1', t: [58, 122, 78, 0.45, F_.anton, '#F0C541', 'text-transform:uppercase;', 1.12], i: [32, 18, F_.mark, '#FBF3E4', 'transform:rotate(-2deg);'], w: [498, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [578, 14, F_.sans, '#FBF3E4', UP], h: [604, 14, F_.sans, '#FBF3E4', UP] },
+    { im: 'italian-0', g: [558, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'], t: [420, 60, 40, 0.68, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);', 1.1], i: [388, 21, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], w: [206, 25, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], p: [482, 22, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], h: [602, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'] },
+    { im: 'italian-1', g: [530, 18, F_.mark, '#F0C541', 'transform:rotate(-2deg);'], t: [58, 122, 78, 0.45, F_.anton, '#F0C541', 'text-transform:uppercase;', 1.12], i: [32, 18, F_.mark, '#FBF3E4', 'transform:rotate(-2deg);'], w: [498, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [578, 14, F_.sans, '#FBF3E4', UP], h: [604, 14, F_.sans, '#FBF3E4', UP] },
     { im: 'italian-2', t: [62, 84, 74, 0.45, F_.ital, '#161210', '', 1.05], i: [38, 19, F_.ital, '#161210', ''], w: [574, 17, F_.ital, '#161210', 'font-weight:600;' + UP], p: [632, 16, F_.ital, '#161210', 'letter-spacing:.04em;'], h: [602, 20, F_.ital, '#161210', UP] },
   ],
   [
-    { im: 'greek-0', t: [408, 62, 48, 0.46, F_.brush, '#FFFFFF', '', 1.1], i: [380, 24, F_.brush, '#F6B3D6', ''], w: [482, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [510, 14, F_.sans, '#FFFFFF', UP], h: [552, 24, F_.brush, '#F6B3D6', ''] },
-    { im: 'greek-1', t: [358, 84, 66, 0.52, F_.serif, '#FBF3E4', '', 1.05], i: [328, 19, F_.hand, '#FFFFFF', 'transform:rotate(-2deg);'], w: [452, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [544, 14, F_.sans, '#FFFFFF', UP], h: [572, 14, F_.sans, '#FFFFFF', UP] },
+    { im: 'greek-0', g: [532, 18, F_.brush, '#FFFFFF', ''], t: [408, 62, 48, 0.46, F_.brush, '#FFFFFF', '', 1.1], i: [380, 24, F_.brush, '#F6B3D6', ''], w: [482, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [510, 14, F_.sans, '#FFFFFF', UP], h: [562, 21, F_.brush, '#F6B3D6', ''] },
+    { im: 'greek-1', g: [486, 18, F_.hand, '#FFD3E8', 'transform:rotate(-1deg);'], t: [358, 84, 66, 0.52, F_.serif, '#FBF3E4', '', 1.05], i: [328, 19, F_.hand, '#FFFFFF', 'transform:rotate(-2deg);'], w: [452, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [544, 14, F_.sans, '#FFFFFF', UP], h: [572, 14, F_.sans, '#FFFFFF', UP] },
     poster('#2F5DA8', '#FBF3E4', '#F6B3D6'),
   ],
   [
-    { im: 'disco-0', t: [396, 84, 68, 0.52, F_.serif, '#F3F2F7', '', 1.05], i: [364, 20, F_.hand, '#F3F2F7', 'transform:rotate(-3deg);'], w: [490, 16, F_.sans, '#F3F2F7', 'font-weight:600;' + UP], p: [568, 14, F_.sans, '#F3F2F7', UP], h: [594, 14, F_.sans, '#F3F2F7', UP] },
+    { im: 'disco-0', g: [522, 18, F_.hand, '#F0687C', 'transform:rotate(-2deg);'], t: [396, 84, 68, 0.52, F_.serif, '#F3F2F7', '', 1.05], i: [364, 20, F_.hand, '#F3F2F7', 'transform:rotate(-3deg);'], w: [490, 16, F_.sans, '#F3F2F7', 'font-weight:600;' + UP], p: [568, 14, F_.sans, '#F3F2F7', UP], h: [594, 14, F_.sans, '#F3F2F7', UP] },
     poster('#8E1F33', '#F3F2F7', '#C9CCD8'),
   ],
   [
-    { im: 'cafe-0', t: [50, 126, 80, 0.46, F_.brush, '#FBF3E4', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#E0A055', ''], w: [496, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#FBF3E4', UP], h: [604, 20, F_.serif, '#E0A055', ''] },
+    { im: 'cafe-0', g: [530, 21, F_.brush, '#FBF3E4', 'transform:rotate(-2deg);'], t: [50, 126, 80, 0.46, F_.brush, '#FBF3E4', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#E0A055', ''], w: [496, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#FBF3E4', UP], h: [604, 20, F_.serif, '#E0A055', ''] },
     poster('#6E3A22', '#FBF3E4', '#E9B97C'),
   ],
   [
-    { im: 'garden-0', t: [114, 74, 64, 0.52, F_.serif, '#2A1F1A', '', 1.05], i: [92, 18, F_.hand, '#2A1F1A', ''], w: [190, 15, F_.sans, '#2A1F1A', 'font-weight:600;' + UP], p: [550, 14, F_.sans, '#2A1F1A', UP], h: [580, 20, F_.serif, '#9C2140', ''] },
+    { im: 'garden-0', g: [508, 17, F_.hand, '#9C2140', 'transform:rotate(-1deg);'], t: [114, 74, 64, 0.52, F_.serif, '#2A1F1A', '', 1.05], i: [92, 18, F_.hand, '#2A1F1A', ''], w: [190, 15, F_.sans, '#2A1F1A', 'font-weight:600;' + UP], p: [550, 14, F_.sans, '#2A1F1A', UP], h: [580, 20, F_.serif, '#9C2140', ''] },
     poster('#4F7A45', '#FBF3E4', '#F5E3A0'),
   ],
   [
-    { im: 'wine-0', t: [218, 134, 66, 0.44, F_.cond, '#C0142B', 'text-transform:uppercase;letter-spacing:-.01em;', 0.98, 330], i: [192, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], w: [366, 17, F_.mono, '#A80F24', 'text-transform:uppercase;'], p: [404, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], h: [430, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'] },
-    { im: 'wine-1', t: [52, 128, 76, 0.47, F_.script, '#FFF8EC', '', 0.95], i: [30, 17, F_.ital, '#5E0A1C', 'text-transform:uppercase;letter-spacing:.2em;'], w: [540, 17, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], p: [570, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], h: [596, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP] },
+    { im: 'wine-0', g: [458, 12, F_.mono, '#A80F24', 'text-transform:uppercase;'], t: [218, 134, 66, 0.44, F_.cond, '#C0142B', 'text-transform:uppercase;letter-spacing:-.01em;', 0.98, 330], i: [192, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], w: [366, 17, F_.mono, '#A80F24', 'text-transform:uppercase;'], p: [404, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], h: [430, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'] },
+    { im: 'wine-1', g: [488, 25, F_.script, '#5E0A1C', ''], t: [52, 128, 76, 0.47, F_.script, '#FFF8EC', '', 0.95], i: [30, 17, F_.ital, '#5E0A1C', 'text-transform:uppercase;letter-spacing:.2em;'], w: [540, 17, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], p: [570, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], h: [596, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP] },
     poster('#C0272D', '#FFF8EC', '#F6C9D8'),
   ],
   [
-    { im: 'coquette-0', t: [210, 116, 66, 0.44, F_.script, '#94692A', '', 1.0, 340], i: [180, 16, F_.ital, '#8A6020', 'font-weight:600;text-transform:uppercase;letter-spacing:.2em;'], w: [356, 17, F_.ital, '#8A6020', 'font-weight:600;' + UP], p: [392, 16, F_.ital, '#8A6020', 'font-weight:600;' + UP], h: [430, 28, F_.script, '#8A6020', ''] },
-    { im: 'coquette-1', t: [66, 140, 66, 0.55, F_.ital, '#FBF0DC', '', 1.05, 376, 'left'], i: [36, 17, F_.ital, '#E3AE4E', 'text-transform:uppercase;letter-spacing:.2em;', 'left'], w: [570, 16, F_.sans, '#E3AE4E', UP], p: [598, 14, F_.sans, '#FBF0DC', UP], h: [622, 14, F_.sans, '#FBF0DC', UP] },
+    { im: 'coquette-0', g: [478, 24, F_.script, '#8A6020', ''], t: [210, 116, 66, 0.44, F_.script, '#94692A', '', 1.0, 340], i: [180, 16, F_.ital, '#8A6020', 'font-weight:600;text-transform:uppercase;letter-spacing:.2em;'], w: [356, 17, F_.ital, '#8A6020', 'font-weight:600;' + UP], p: [392, 16, F_.ital, '#8A6020', 'font-weight:600;' + UP], h: [430, 28, F_.script, '#8A6020', ''] },
+    { im: 'coquette-1', g: [250, 30, F_.script, '#FBF0DC', 'right:225px;', 'left'], t: [66, 140, 66, 0.55, F_.ital, '#FBF0DC', '', 1.05, 376, 'left'], i: [36, 17, F_.ital, '#E3AE4E', 'text-transform:uppercase;letter-spacing:.2em;', 'left'], w: [570, 16, F_.sans, '#E3AE4E', UP], p: [598, 14, F_.sans, '#FBF0DC', UP], h: [622, 14, F_.sans, '#FBF0DC', UP] },
     poster('#2A1F1A', '#F1E3C0', '#E3AE4E'),
   ],
 ];
 const invCount = (P) => (INVD[P.world || 0] || INVD[0]).length;
 const invPick = (P) => { const n = P.picked == null ? 0 : P.picked; return n < invCount(P) ? n : 0; };
-const invTitleOf = (P) => { const c = P.inv && P.inv[P.invLang === 'he' ? 'he' : 'en']; return (c && c[1]) || WORLDS[P.world || 0] || WORLDS[0]; };
+const invTitleOf = partyName;
 function inviteCard(P, n) {
   const d = (INVD[P.world || 0] || INVD[0])[n]; if (!d) return {};
   const line = (y, s, f, c, x, al) => 'position:absolute;outline:none;left:' + (al === 'left' ? 32 : 24) + 'px;right:24px;top:' + y + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-size:' + s + 'px;line-height:1.25;color:' + c + ';' + x;
@@ -149,7 +159,7 @@ function inviteCard(P, n) {
   const pad = al === 'left' ? 0 : Math.max(0, (H - rows * s * lh) / 2), L = al === 'left' ? 30 : (440 - W - 16) / 2;
   return {
     box: 'position:relative;width:440px;height:660px;box-sizing:border-box;overflow:hidden;background:' + (d.im ? 'url(/media/inv-bg/' + d.im + '.jpeg) center/cover' : d.bg),
-    intro: line(...d.i), when: line(...d.w), place: line(...d.p), host: line(...d.h),
+    intro: line(...d.i), when: line(...d.w), place: line(...d.p), host: line(...d.h), tag: d.g ? line(...d.g) : 'display:none', tagText: TAGS[P.world || 0],
     title: 'position:absolute;outline:none;left:' + L + 'px;width:' + (al === 'left' ? W : W + 16) + 'px;top:' + Math.round(y + pad) + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-weight:400;font-size:' + s + 'px;line-height:' + lh + ';color:' + c + ';' + x,
   };
 }

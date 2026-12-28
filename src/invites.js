@@ -1,11 +1,12 @@
 // Invitation text: your edits stay on every design and when you come back; English / Hebrew switch; host name from the account.
-const HE_WORLD = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'ערב שמפניה ורודה', 'ערב הוליווד של פעם'];
+const HE_WORLD = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'ערב שמפניה ורוד', 'ערב הוליווד הישנה'];
+const HE_TAG = ['שולחן אחד ארוך ואף אחד לא הולך', 'שמש, ים ושום מקום למהר אליו', 'מי שנשאר לרקוד מנצח', 'מבקשים משאלה ונשארים', 'דשא רך ורגליים יחפות', 'ורוד, בועות והאנשים שאני אוהבת', 'שחור, פנינים ואודם אדום'];
 const HE_RE = /[֐-׿]/;
 const getP = () => { try { return JSON.parse(localStorage.getItem('jtap2') || '{}'); } catch (e) { return {}; } };
 const setP = (patch) => { try { const s = getP(); Object.assign(s, patch); s.t = Date.now(); localStorage.setItem('jtap2', JSON.stringify(s)); } catch (e) {} };
 const userName = () => { try { return (window.__jtapGlobals && window.__jtapGlobals().uName) || ''; } catch (e) { return ''; } };
 
-const roleEls = () => Array.from(document.querySelectorAll('[contenteditable="true"]')).filter((e) => e.querySelector(':scope > .gen'));
+const roleEls = () => Array.from(document.querySelectorAll('[contenteditable="true"][data-r]'));
 const lang = () => (getP().invLang === 'he' ? 'he' : 'en');
 
 function defaultText(role, el, P, lg) {
@@ -15,6 +16,7 @@ function defaultText(role, el, P, lg) {
   if (lg === 'he') {
     if (role === 0) return 'מוזמנים ל';
     if (role === 1) return HE_WORLD[P.world || 0] || HE_WORLD[0];
+    if (role === 3) return HE_TAG[P.world || 0] || HE_TAG[0];
     return 'מארח/ת:' + (nl ? '\n' : ' ') + (name || 'השם שלך');
   }
   if (role === 2) return 'Hosted by' + (nl ? '\n' : ' ') + (name || 'your name');
@@ -70,7 +72,8 @@ function applyEl(el, role, force) {
   const P = getP(); const lg = lang();
   const custom = (P.inv && P.inv[lg] && P.inv[lg][role]);
   const text = custom != null ? custom : defaultText(role, el, P, lg);
-  const gen = el.querySelector(':scope > .gen');
+  let gen = el.querySelector(':scope > .gen');
+  if (!gen) { el.textContent = ''; gen = document.createElement('span'); gen.className = 'gen'; gen.style.textDecorationColor = 'currentColor'; el.appendChild(gen); } // typing over everything can drop the span
   if (gen && (force || gen.textContent !== text)) gen.textContent = text;
   style(el, text);
   fit(el);
@@ -109,15 +112,15 @@ function paintToggle() {
 
 function init() {
   const els = roleEls();
-  els.forEach((el, i) => {
+  els.forEach((el) => {
     if (el.dataset.inv) return;
     el.dataset.inv = '1';
     const gen = el.querySelector(':scope > .gen');
     el.dataset.orig = gen ? gen.textContent : '';
-    el.dataset.role = String(i % 3);
+    el.dataset.role = el.dataset.r;
     el.dataset.fs0 = parseFloat(getComputedStyle(el).fontSize);
     el.dataset.h0 = el.offsetHeight;
-    applyEl(el, i % 3, false);
+    applyEl(el, +el.dataset.r, false);
     if (el.parentElement && !el.parentElement.dataset.lines) { el.parentElement.dataset.lines = '1'; localize(el.parentElement, lang()); fitLines(el.parentElement); }
   });
   // the finished card on the plan page: its date line follows the language too
@@ -129,11 +132,13 @@ export function startInvites() {
   let raf = 0;
   const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(init); });
   mo.observe(document.body, { childList: true, subtree: true });
+  // innerText follows text-transform, so read it without the capitals of the design
+  const typed = (el) => { const tt = el.style.textTransform; el.style.textTransform = 'none'; const v = el.innerText.replace(/\n+$/, ''); el.style.textTransform = tt; return v; };
   const onInput = (e) => {
     const el = e.target && e.target.closest && e.target.closest('[contenteditable="true"][data-role]');
     if (!el) return;
     const role = parseInt(el.dataset.role, 10); const lg = lang();
-    const P = getP(); const inv = P.inv || {}; inv[lg] = Object.assign({}, inv[lg], { [role]: el.innerText.replace(/\n+$/, '') });
+    const P = getP(); const inv = P.inv || {}; inv[lg] = Object.assign({}, inv[lg], { [role]: typed(el) });
     setP({ inv });
     style(el, el.innerText); fit(el);
   };
