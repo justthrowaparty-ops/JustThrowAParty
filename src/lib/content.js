@@ -2,6 +2,7 @@
 import base from '../../data/table.json';
 import { sb } from './supabase';
 import { WORLDS } from './themes';
+import { buildDishData } from './dishes';
 
 export const WORLD_ORDER = base.worlds.map((w) => w.id);
 // Which entity a row belongs to. Overrides are stored as (entity, row_id, field, value).
@@ -70,6 +71,8 @@ function publish() {
     acc: ws.map((w) => w.colorMain), flags: ws.map((w) => [w.flag1, w.flag2, w.flag3]),
     spotify: ws.map((w) => w.spotify || ''), shein: ws.map((w) => w.shein || ''), pinterest: ws.map((w) => w.pinterest || ''),
     img: Object.fromEntries(ws.map((w) => [w.id, { card: w.cardImg, inv: [w.inv1, w.inv2, w.inv3].filter(Boolean) }])),
+    cards: ws.map((w) => (w.cardImg && w.cardImg !== 'n/a' ? w.cardImg : '')),
+    dishData: (idx, food) => buildDishData(rows('dish'), WORLD_ORDER[idx] || WORLD_ORDER[0], food),
   };
 }
 publish();

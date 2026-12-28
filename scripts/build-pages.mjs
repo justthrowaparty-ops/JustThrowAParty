@@ -23,6 +23,30 @@ function dateVals(P) {
   return { dateIso: __iso(d), dateMin: __iso(new Date()), dateShort: __DAY[d.getDay()].slice(0, 3) + ', ' + d.getDate() + ' ' + __MON[d.getMonth()].slice(0, 3), dateLong: __DAY[d.getDay()] + ' ' + dm, dateFull: dm + ' ' + d.getFullYear(), dateStack: d.getDate() + '\\n' + __MON[d.getMonth()].toLowerCase() + '\\n' + d.getFullYear(), dateLow: (dm + ' ' + d.getFullYear()).toLowerCase(), tStart: Math.min(56, Math.floor(560 / ((10 + (WORLDS[P.world] || '').length) * 0.47))), tLoad: Math.min(52, Math.floor(640 / ((15 + (WORLDS[P.world] || '').length) * 0.47))), tReady: Math.min(64, Math.floor(700 / ((14 + (WORLDS[P.world] || '').length) * 0.47))), placeTxt: place, placeLow: place.toLowerCase() };
 }
 `;
+// Dishes, steps, ingredients and the default menus come from the table (src/lib/dishes.js) for the world in the saved plan.
+// The board's own Italian data stays as the fallback when the table cannot be read.
+function dishPatch(s) {
+  if (!/const (DL|MENUS|DEFAULT_SLOTS) = /.test(s)) return s;
+  const boot = "const __DD = (function () { try { const _s = JSON.parse(localStorage.getItem('jtap2') || '{}'); const _d = window.__jtapC && window.__jtapC.dishData && window.__jtapC.dishData(_s.world || 0, _s.food === 0 ? 0 : 1); if (_d) _d.snack = _s.food === 0; return _d || null; } catch (e) { return null; } })();\n";
+  const block = (open, close, name, repl) => {
+    const i = s.indexOf(open); if (i < 0) return;
+    const j = s.indexOf(close, i); if (j < 0) return;
+    s = s.slice(0, i) + 'const ' + name + '_OLD' + s.slice(i + ('const ' + name).length, j + close.length) + 'const ' + name + ' = ' + repl + ';\n' + s.slice(j + close.length);
+  };
+  s = s.replace('const DEFAULT_SLOTS = [', boot + 'const DEFAULT_SLOTS_OLD = [');
+  s = s.replace(/const DEFAULT_SLOTS_OLD = ([^\n]*);\n/, (m, a) => 'const DEFAULT_SLOTS_OLD = ' + a + ';\nconst DEFAULT_SLOTS = __DD ? (__DD.snack ? __DD.SNACKMENUS : __DD.MENUS)[1] : DEFAULT_SLOTS_OLD;\n');
+  s = s.replace(/const SNACKMENUS = ([^\n]*);\n/, (m, a) => 'const SNACKMENUS = __DD ? __DD.SNACKMENUS : ' + a + ';\n');
+  s = s.replace(/const MENUS = ([^\n]*);\n/, (m, a) => 'const MENUS = __DD ? __DD.MENUS : ' + a + ';\n');
+  block('const DL = [', '\n];\n', 'DL', '__DD ? __DD.DL : DL_OLD');
+  block('const STEPS = {', '\n};\n', 'STEPS', '__DD ? __DD.STEPS : STEPS_OLD');
+  block('const CAT = {', '\n};\n', 'CAT', '__DD ? Object.assign({}, __DD.CAT) : CAT_OLD');
+  // the snack budget is 60% of the tier, as the budget line on the food page says
+  s = s.replace('const pg = t / P.guests; const b = BUDGETS[P.bud];', 'const pg = t / P.guests; const _f = P.food === 0 ? 0.6 : 1; const b = [Math.round(BUDGETS[P.bud][0] * _f / 5) * 5, Math.round(BUDGETS[P.bud][1] * _f / 5) * 5, BUDGETS[P.bud][2]];');
+  // slots that do not belong to this world's dishes (a plan saved for another world) fall back to the default menu
+  s = s.replace('return Object.assign({}, DEFAULTS, s);', "const _P = Object.assign({}, DEFAULTS, s); if (__DD && typeof D !== 'undefined' && (_P.slots || []).some((id) => !D[id])) { _P.slots = DEFAULT_SLOTS.slice(); _P.ready = {}; } return _P;");
+  return s;
+}
+
 function tweak(name, t, s) {
   // no footer tagline, no "All vibes" in the nav
   t = t.replace(/<span>Just Throw a Party · Pick a vibe\. We did the rest\.<\/span>/g, '<span></span>');
@@ -170,6 +194,8 @@ function tweak(name, t, s) {
   const l = v.toLowerCase();
   return /spritz|wine|cocktail|juice|lemonade|beer|punch|tea|coffee|mojito/.test(l) ? 3 : /cake|cookie|ice cream|tart|pie|mousse|brownie|sorbet|pudding|fruit|tiramisu|cannoli|gelato/.test(l) ? 2 : /salad|dip|soup|bread|skewer|hummus|bruschetta|olive|cheese|antipast/.test(l) ? 0 : 1;
 }
+
+
 function scaleLine(l, k) {
   const m = l.match(/^(~?\\s*)(\\d+\\s+\\d\\/\\d|\\d+\\/\\d+|\\d+(?:[.,]\\d+)?|[\\u00bd\\u00bc\\u00be\\u2153\\u2154])(\\s*[-\\u2013]\\s*(\\d+(?:[.,]\\d+)?))?(.*)$/);
   if (!m) return l;
@@ -218,6 +244,7 @@ class Component extends DCLogic`);
     s = s.replace("...themeVals(P), host: 'Noa',", "...themeVals(P), ic: inviteCard(P, invPick(P)), host: 'Noa',");
   }
   ({ t, s } = tweak2(name, t, s));
+  s = dishPatch(s);
   s = HELPERS + EXTRA + s;
   s = s.replace('const DEFAULTS = { world: 0,', "const DEFAULTS = { date: nextSat(), place: 'My place, Tel Aviv', world: 0,");
   s = s.replace('return { party: WORLDS[P.world]', 'return { ...dateVals(P), party: WORLDS[P.world]');

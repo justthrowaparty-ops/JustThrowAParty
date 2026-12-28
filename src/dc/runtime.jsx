@@ -124,15 +124,16 @@ function load(page) {
   const xdc = doc.body;
   const css = Array.from(xdc.querySelectorAll('helmet style')).map((s) => s.textContent).join('\n');
   const render = (() => { const kids = Array.from(xdc.childNodes).map(compile); return (scope) => kids.map((k, i) => <React.Fragment key={i}>{k(scope)}</React.Fragment>); })();
-  const Component = new Function('DCLogic', page.script + '\nreturn Component;')(DCLogic);
-  const out = { css, render, Component };
+  const make = () => new Function('DCLogic', page.script + '\nreturn Component;')(DCLogic);
+  // pages that read the dishes of the chosen world build their data when the script runs, so they get a fresh copy on every visit
+  const out = { css, render, Component: make(), make, dynamic: /__jtapC\.dishData/.test(page.script) };
   cache.set(page.name, out);
   return out;
 }
 
 export function DCPage({ page }) {
   const [, force] = useReducer((x) => x + 1, 0);
-  const compiled = useMemo(() => load(page), [page]);
+  const compiled = useMemo(() => { const c = load(page); return c.dynamic ? { ...c, Component: c.make() } : c; }, [page]);
   const inst = useRef(null);
   if (!inst.current) { inst.current = new compiled.Component({}); inst.current._host = force; }
   const vals = Object.assign({}, window.__jtapGlobals ? window.__jtapGlobals() : {}, inst.current.renderVals());
