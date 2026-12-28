@@ -78,9 +78,9 @@ publish();
 export const WORLD_FIELDS = [
   { g: 'Colours', items: [['colorMain', 'Main colour (headers, buttons)', 'color'], ['flag1', 'Bunting 1 (light background)', 'color'], ['flag2', 'Bunting 2 (main)', 'color'], ['flag3', 'Bunting 3 (contrast)', 'color']] },
   { g: 'Links', items: [['pinterest', 'Pinterest board', 'link'], ['pins', 'Pins on the board', 'num'], ['spotify', 'Spotify playlist', 'link'], ['shein', 'Shein cart (use the board\'s Share link)', 'link']] },
-  { g: 'World card and invitations', items: [['cardImg', 'World card', 'image'], ['inv1', 'Invitation 1', 'image'], ['inv2', 'Invitation 2', 'image'], ['inv3', 'Invitation 3', 'image'], ['invPdf', 'Her own invitation', 'pdf']] },
+  { g: 'World card and invitations', items: [['cardImg', 'World card', 'image'], ['inv1', 'Invitation 1', 'image'], ['inv2', 'Invitation 2', 'image'], ['inv3', 'Invitation 3', 'image'], ['invPdf', 'Her own invitation', 'pdf'], ['invRefs', 'Invitation pins on Pinterest (reference only, not for the site)', 'long']] },
   { g: 'Print files', items: [['menuImg', 'Menu', 'image'], ['menuPdf', 'Menu', 'pdf'], ['labelsImg', 'Food labels', 'image'], ['labelsPdf', 'Food labels', 'pdf'], ['signImg', 'Entrance sign', 'image'], ['signPdf', 'Entrance sign', 'pdf'], ['bottlesImg', 'Bottle labels', 'image'], ['bottlesPdf', 'Bottle labels', 'pdf']] },
   { g: 'Content', items: [['movie', 'Background movie', 'text'], ['gift', 'End-of-night gift', 'text'], ['activity', 'Suggested activity', 'text'], ['extras', 'Unique extras', 'long'], ['drinks', 'Drinks menu', 'long'], ['cartIdeas', 'Ideas for the Shein cart', 'long'], ['tableDesign', 'Table design', 'long'], ['notes', 'Notes', 'long']] },
 ];
 export const FILE_FIELDS = WORLD_FIELDS.flatMap((g) => g.items).filter((i) => i[2] === 'image' || i[2] === 'pdf' || i[2] === 'link').map((i) => i[0]);
-export const missing = (w) => WORLD_FIELDS.flatMap((g) => g.items).filter(([k, , t]) => t !== 'num' && t !== 'color' && k !== 'invPdf' && k !== 'notes' && !w[k]).length;
+export const missing = (w) => WORLD_FIELDS.flatMap((g) => g.items).filter(([k, , t]) => t !== 'num' && t !== 'color' && k !== 'invPdf' && k !== 'invRefs' && k !== 'notes' && !w[k]).length;
