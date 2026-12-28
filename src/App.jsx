@@ -9,6 +9,7 @@ import { track, setTrackWorld, startTracking } from './lib/track';
 import { DCPage } from './dc/runtime';
 import PAGES from './dc/pages';
 import Admin from './pages/Admin';
+import { load as loadContent } from './lib/content';
 import CalPop from './CalPop';
 import { startInvites } from './invites';
 
@@ -268,7 +269,7 @@ export default function App() {
   useEffect(() => { if (loc.pathname === '/MyParties' && AUTH.ready && AUTH.reload) AUTH.reload(); }, [loc.pathname]);
   useEffect(() => { if (AUTH.ready && !AUTH.user && loc.pathname === '/MyParties') nav('/Login', { replace: true }); }, [loc.pathname, AUTH.ready, AUTH.user]);
   useEffect(() => { if (AUTH.user && (loc.pathname === '/Login' || loc.pathname === '/Signup')) nav('/MyParties', { replace: true }); }, [loc.pathname, AUTH.user]);
-  useEffect(() => { if (!started) { started = true; startTracking(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
+  useEffect(() => { if (!started) { started = true; startTracking(); loadContent(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
   useEffect(() => {
     if (loc.pathname.startsWith('/admin')) return;
     try { const P = JSON.parse(localStorage.getItem('jtap2') || '{}'); setTrackWorld(WORLDS[P.world || 0]?.id); } catch (e) {}

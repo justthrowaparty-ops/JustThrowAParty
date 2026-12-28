@@ -1,5 +1,5 @@
 try {
-  const ACCW = ['#6F9B2B', '#2F5DA8', '#161319', '#522B1A', '#8BB080', '#E07FA9', '#B8893A'];
+  const ACCW = (window.__jtapC && window.__jtapC.acc) || ['#6F9B2B', '#2F5DA8', '#161319', '#522B1A', '#8BB080', '#E07FA9', '#B8893A'];
   const w = (JSON.parse(localStorage.getItem('jtap2') || '{}')).world || 0;
   const step = /#\/Home(Start|Food|Step|Loading)/.test(location.hash);
   if (window.__jtapWO) { window.__jtapWO.disconnect(); window.__jtapWO = null; }

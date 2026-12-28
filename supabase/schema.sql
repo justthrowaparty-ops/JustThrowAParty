@@ -70,3 +70,20 @@ alter table parties enable row level security;
 drop policy if exists parties_own on parties;
 create policy parties_own on parties for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 grant select, insert, update, delete on parties to authenticated;
+
+
+-- One editable table for the whole site (worlds, dishes, decor). Baseline is data/table.json; rows here override it.
+create table if not exists content (
+  entity text not null, row_id text not null, field text not null, value text not null default '',
+  updated_at timestamptz not null default now(), primary key (entity, row_id, field)
+);
+alter table content enable row level security;
+drop policy if exists content_read on content;  create policy content_read on content for select using (true);
+drop policy if exists content_admin on content; create policy content_admin on content for all using (is_admin()) with check (is_admin());
+grant select on content to anon, authenticated;
+grant insert, update, delete on content to authenticated;
+
+-- Pictures and PDFs uploaded from the admin page (public read, admin write).
+insert into storage.buckets (id, name, public) values ('media', 'media', true) on conflict (id) do update set public = true;
+drop policy if exists media_read on storage.objects;  create policy media_read on storage.objects for select using (bucket_id = 'media');
+drop policy if exists media_write on storage.objects; create policy media_write on storage.objects for all using (bucket_id = 'media' and is_admin()) with check (bucket_id = 'media' and is_admin());

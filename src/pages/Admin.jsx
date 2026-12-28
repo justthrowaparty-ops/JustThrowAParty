@@ -3,6 +3,7 @@ import { sb, hasDb } from '../lib/supabase';
 import { WORLDS } from '../lib/themes';
 import { BY_WORLD, toRow } from '../lib/data';
 import bundledWorlds from '../lib/bundledWorlds';
+import AdminContent from './AdminContent';
 
 const box = { maxWidth: 980, margin: '0 auto', padding: 20 };
 const AppBar = ({ right }) => <div className="hdr" style={{ height: 72 }}><a className="logo" href="#/" style={{ fontSize: 30 }}><small>just throw a</small>party</a><div style={{ display: 'flex', gap: 14, alignItems: 'center', color: '#FBF3E4', fontWeight: 600 }}><a href="#/" style={{ color: '#FBF3E4' }}>Back to the site</a>{right}</div></div>;
@@ -86,20 +87,20 @@ function Dishes({ onChange }) {
 }
 
 export default function Admin() {
-  const [session, setSession] = useState(undefined); const [ok, setOk] = useState(null); const [tab, setTab] = useState('stats'); const [, bump] = useState(0);
+  const [session, setSession] = useState(undefined); const [ok, setOk] = useState(null); const [tab, setTab] = useState('content'); const [, bump] = useState(0);
   useEffect(() => { if (!sb) return; sb.auth.getSession().then(({ data }) => setSession(data.session)); const { data } = sb.auth.onAuthStateChange((_e, s) => setSession(s)); return () => data.subscription.unsubscribe(); }, []);
   useEffect(() => { if (session) sb.rpc('is_admin').then(({ data }) => setOk(!!data)); }, [session]);
   const refresh = useCallback(async () => { const { loadRemote } = await import('../lib/data'); const { setWorlds } = await import('../lib/themes'); await loadRemote(sb, setWorlds); bump((x) => x + 1); }, []);
-  if (!hasDb) return <Page><h1 className="t">Admin</h1><p>The database is not connected yet.</p></Page>;
+  if (!hasDb) return <Page><h1 className="t">Admin (offline preview)</h1><p className="sub">The database is not connected, so edits stay in this browser only.</p><AdminContent /></Page>;
   if (session === undefined) return <Page>Loading…</Page>;
   if (!session) return <Login />;
   if (ok === null) return <Page>Checking…</Page>;
   const out = <button className="link" style={{ color: '#FBF3E4' }} onClick={() => sb.auth.signOut()}>Sign out</button>;
   if (!ok) return <Page right={out}><h1 className="t">No access</h1><p>{session.user.email} is not an admin.</p></Page>;
-  const TABS = [['stats', 'Statistics', 'How people use the site'], ['worlds', 'Worlds', 'The party worlds and their colours'], ['dishes', 'Dishes', 'Add or update dishes for a world']];
+  const TABS = [['content', 'Content', 'The table behind the site: worlds, dishes, pictures and files'], ['stats', 'Statistics', 'How people use the site'], ['worlds', 'Worlds', 'The party worlds and their colours'], ['dishes', 'Dishes', 'Add or update dishes for a world']];
   return (<Page right={<><span style={{ fontWeight: 400 }}>{session.user.email}</span>{out}</>}>
     <h1 className="t">Admin</h1>
     <p className="sub" style={{ margin: '0 0 6px' }}>{TABS.find((t) => t[0] === tab)[2]}.</p>
     <div className="tabs">{TABS.map(([k, l]) => <button key={k} className={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{l}</button>)}</div>
-    {tab === 'stats' && <Stats />}{tab === 'worlds' && <Worlds onChange={refresh} />}{tab === 'dishes' && <Dishes onChange={refresh} />}</Page>);
+    {tab === 'content' && <AdminContent />}{tab === 'stats' && <Stats />}{tab === 'worlds' && <Worlds onChange={refresh} />}{tab === 'dishes' && <Dishes onChange={refresh} />}</Page>);
 }
