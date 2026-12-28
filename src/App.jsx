@@ -157,7 +157,7 @@ function DCRoute() {
 let started = false;
 
 // card -> image: share sheet on phones, clipboard + WhatsApp on desktop, else a download
-const cardBlob = (id) => { const el = document.getElementById(id); if (!el) return Promise.reject(new Error('no card')); return toBlob(el, { pixelRatio: 3, cacheBust: true }); };
+const cardBlob = (id) => { const el = document.getElementById(id); if (!el) return Promise.reject(new Error('no card')); return toBlob(el, { pixelRatio: el.offsetWidth > 600 ? 2 : 3, cacheBust: true }); };
 const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
 window.__jtapImg = {
   download: async (id, name) => { try { saveBlob(await cardBlob(id), name); return 'saved'; } catch (e) { return 'failed'; } },

@@ -62,3 +62,35 @@ function fmtIngQty(p, k) {
 }
 function scaleIng(line, k) { const p = parseIng(line); if (p.q == null) return p.name || String(line).trim(); return (fmtIngQty(p, k) + ' ' + p.name).trim(); }
 function ingRow(line) { const p = parseIng(line); const n = p.name || String(line).trim(); return { n: n.charAt(0).toUpperCase() + n.slice(1), q: fmtIngQty(p, 1) }; }
+// Menu card on the plan page: each world's own artwork (public/media/menu-bg), with the chosen dishes laid out on it.
+// Sizes are in card pixels (794 x 1123, A4); the text shrinks until every dish fits.
+const MCARD = [
+  { k: 'italian', bg: '#A31E16', h: '#F0C541', c: '#FBF3E4', f: 'Anton', up: 1 },
+  { k: 'greek', bg: '#1B70C2', h: '#FFD3E8', c: '#FFFFFF', f: 'DM Serif Display' },
+  { k: 'disco', bg: '#161419', h: '#F0687C', c: '#F3F2F7', f: 'DM Serif Display' },
+  { k: 'cafe', bg: '#3A2215', h: '#E0A055', c: '#FBF3E4', f: 'DM Serif Display' },
+  { k: 'garden', bg: '#89B27D', h: '#9C2140', c: '#2A1F1A', f: 'DM Serif Display', y: 634 },
+  { k: 'wine', bg: '#EC8181', h: '#5E0A1C', c: '#5E0A1C', f: 'Italiana', w: 600 },
+  { k: 'coquette', bg: '#500812', h: '#E3AE4E', c: '#FBF0DC', f: 'Italiana', one: 1 },
+];
+function menuCard(world, menu) {
+  const m = MCARD[world] || MCARD[0];
+  const cols = m.one ? 1 : 2, top = m.one ? 300 : (m.y || 592), H = (m.one ? 1000 : 1030) - top, W = m.one ? 330 : 700, cw = m.one ? 320 : 340;
+  // start at a size that keeps ordinary dish names on one line
+  const longest = Math.max(1, ...menu.flatMap((g) => g.items.map((t) => String(t).length)));
+  let s = Math.max(22, Math.min(m.one ? 25 : 30, Math.floor((cw / (longest * 0.54)) * 2) / 2)), hs = 0, gap = 0;
+  for (; s > 11; s -= 0.5) {
+    hs = Math.min(m.one ? 38 : 40, s * 1.45); gap = s * 0.7;
+    const hg = menu.map((g) => hs * 1.2 + 4 + g.items.reduce((a, t) => a + Math.ceil((String(t).length * s * 0.54) / cw) * s * 1.32, 0));
+    let sum = 0; for (let i = 0; i < hg.length; i += cols) sum += Math.max(...hg.slice(i, i + cols)) + (i ? gap : 0);
+    if (sum <= H) break;
+  }
+  const al = m.one ? 'left' : 'center';
+  return {
+    box: 'position:relative;width:794px;height:1123px;box-sizing:border-box;overflow:hidden;background:' + m.bg + ' url(/media/menu-bg/' + m.k + '.jpeg) center/cover',
+    area: 'position:absolute;left:' + (m.one ? 70 : 47) + 'px;top:' + top + 'px;width:' + W + 'px;height:' + H + 'px;display:flex;flex-wrap:wrap;justify-content:' + al + ';align-content:' + (m.one ? 'flex-start' : 'center') + ';row-gap:' + gap + 'px;text-align:' + al,
+    grp: 'width:' + (m.one ? cw : 350) + 'px;box-sizing:border-box;' + (m.one ? '' : 'padding:0 5px'),
+    head: "font-family:'" + m.f + "',serif;font-weight:400;font-size:" + hs + 'px;line-height:1.2;margin-bottom:4px;color:' + m.h + (m.up ? ';text-transform:uppercase;letter-spacing:1px' : ''),
+    item: "font-family:'DM Sans',sans-serif;font-weight:" + (m.w || 500) + ';font-size:' + s + 'px;line-height:1.32;color:' + m.c,
+  };
+}
