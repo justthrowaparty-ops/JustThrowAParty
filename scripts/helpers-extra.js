@@ -77,7 +77,7 @@ const MCARD = [
   { k: 'italian', bg: '#A31E16', h: '#F0C541', c: '#FBF3E4', f: 'Anton', up: 1, n: [28, 27, F_.mark, '#FBF3E4', -2], g: [1046, 27, F_.mark, '#F0C541', -2] },
   { k: 'greek', bg: '#1B70C2', h: '#FFD3E8', c: '#FFFFFF', f: 'DM Serif Display', n: [32, 29, F_.hand, '#FFFFFF', -2], g: [1048, 26, F_.hand, '#FFD3E8', -2] },
   { k: 'disco', bg: '#161419', h: '#F0687C', c: '#F3F2F7', f: 'DM Serif Display', n: [394, 23, F_.hand, '#F3F2F7', -3], g: [1048, 26, F_.hand, '#F0687C', -2] },
-  { k: 'cafe', bg: '#3A2215', h: '#E0A055', c: '#FBF3E4', f: 'DM Serif Display', n: [34, 28, F_.serif, '#E0A055', 0], g: [1044, 32, F_.brush, '#FBF3E4', -2] },
+  { k: 'cafe', im: 'cafe-c', bg: '#FBF3E4', h: '#B3202A', c: '#5A3A2A', f: 'DM Serif Display', n: [34, 28, F_.serif, '#5A3A2A', 0], g: [1044, 32, F_.brush, '#B3202A', -2] },
   { k: 'garden', bg: '#89B27D', h: '#9C2140', c: '#2A1F1A', f: 'DM Serif Display', y: 660, n: [140, 25, F_.hand, '#2A1F1A', -1], g: [1054, 24, F_.hand, '#9C2140', -1] },
   { k: 'wine', bg: '#EC8181', h: '#5E0A1C', c: '#5E0A1C', f: 'Italiana', w: 600, n: [40, 26, F_.ital, '#5E0A1C', 0, UP], g: [1040, 38, F_.script, '#5E0A1C', 0] },
   { k: 'coquette', bg: '#500812', h: '#E3AE4E', c: '#FBF0DC', f: 'Italiana', one: 1, n: [62, 28, F_.ital, '#E3AE4E', 0, UP], g: [1016, 42, F_.script, '#E3AE4E', 0] },
@@ -99,7 +99,7 @@ function menuCard(P, menu) {
   const al = m.one ? 'left' : 'center';
   return {
     name, tag, nameCss: strip(m.n, name), tagCss: strip(m.g, tag),
-    box: 'position:relative;width:794px;height:1123px;box-sizing:border-box;overflow:hidden;background:' + m.bg + ' url(/media/menu-bg/' + m.k + '.jpeg) center/cover',
+    box: 'position:relative;width:794px;height:1123px;box-sizing:border-box;overflow:hidden;background:' + m.bg + ' url(/media/menu-bg/' + (m.im || m.k) + '.jpeg) center/cover',
     area: 'position:absolute;left:' + (m.one ? 70 : 47) + 'px;top:' + top + 'px;width:' + W + 'px;height:' + H + 'px;display:flex;flex-wrap:wrap;justify-content:' + al + ';align-content:' + (m.one ? 'flex-start' : 'center') + ';row-gap:' + gap + 'px;text-align:' + al,
     grp: 'width:' + (m.one ? cw : 350) + 'px;box-sizing:border-box;' + (m.one ? '' : 'padding:0 5px'),
     head: "font-family:'" + m.f + "',serif;font-weight:400;font-size:" + hs + 'px;line-height:1.2;margin-bottom:4px;color:' + m.h + (m.up ? ';text-transform:uppercase;letter-spacing:1px' : ''),
