@@ -210,6 +210,15 @@ export default function App() {
     return () => { document.removeEventListener('click', f, true); document.removeEventListener('keydown', k); };
   }, []);
   useEffect(() => { setMenu(null); }, [loc.pathname]);
+  // On a phone every world link opens the one mobile landing page: scroll to that world's card
+  useEffect(() => {
+    const ids = { 'Piece-2qpu': 'v-Italian', HomeGreek: 'v-Greek', HomeDisco: 'v-Disco', HomeCafe: 'v-Birthday', HomeGarden: 'v-Garden', HomeWine: 'v-Wine', HomeCoquette: 'v-Old Hollywood' };
+    const id = ids[loc.pathname.replace(/^\//, '')];
+    if (!id || window.innerWidth >= 900) return undefined;
+    let n = 0;
+    const iv = setInterval(() => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(iv); } else if (++n > 20) clearInterval(iv); }, 150);
+    return () => clearInterval(iv);
+  }, [loc.pathname]);
   useEffect(() => { if (!/HomeStep6/.test(loc.pathname + location.hash)) return undefined; const run = () => { try { window.__jtapImg.prepare('invCard', 'invitation.png'); } catch (e) {} }; const t0 = setTimeout(run, 2000); const iv = setInterval(run, 4000); return () => { clearTimeout(t0); clearInterval(iv); }; }, [loc.pathname, loc.key]);
   useEffect(() => { const on = () => { try { if (/HomeStep6/.test(location.hash)) sessionStorage.setItem('jtap_y6', String(window.scrollY)); } catch (e) {} }; window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on); }, []);
   // a change started from the finished plan brings you straight back to it
