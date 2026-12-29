@@ -48,6 +48,14 @@ function dishPatch(s) {
 }
 
 function tweak(name, t, s) {
+  // Phone top bar = the desktop bar (same logo, same Log in button, no menu button), 76 px high on every page
+  if (/M$/.test(name)) {
+    t = t.replace(/<a href="#\/MenuM" aria-label="Menu".*?<\/svg><\/a>/s, '');
+    if (t.includes('height:58px;overflow:hidden;background:#6F9B2B;position:relative"><div style="width:520px;transform:scale(.75);transform-origin:0 0">')) {
+      t = t.replace('height:58px;overflow:hidden;background:#6F9B2B;position:relative"><div style="width:520px;transform:scale(.75);transform-origin:0 0">', 'background:#6F9B2B;position:relative"><div>');
+      t = t.replace('top:52px;width:440px', 'top:70px;width:440px').replace('padding:78px 20px 0', 'padding:96px 20px 0');
+    }
+  }
   // no footer tagline, no "All vibes" in the nav
   t = t.replace(/<span>Just Throw a Party · Pick a vibe\. We did the rest\.<\/span>/g, '<span></span>');
   t = t.replace(/<a [^>]*>All vibes<\/a>/g, '');
