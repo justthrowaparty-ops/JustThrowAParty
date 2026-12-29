@@ -216,7 +216,7 @@ export default function App() {
     const id = ids[loc.pathname.replace(/^\//, '')];
     if (!id || window.innerWidth >= 900) return undefined;
     let n = 0;
-    const iv = setInterval(() => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); clearInterval(iv); } else if (++n > 20) clearInterval(iv); }, 150);
+    const iv = setInterval(() => { const el = document.getElementById(id); if (el) { for (let p = el.parentElement; p; p = p.parentElement) { if (p.scrollTop) p.scrollTop = 0; if (p.scrollLeft) p.scrollLeft = 0; } window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12)); clearInterval(iv); } else if (++n > 20) clearInterval(iv); }, 150);
     return () => clearInterval(iv);
   }, [loc.pathname]);
   useEffect(() => { if (!/HomeStep6/.test(loc.pathname + location.hash)) return undefined; const run = () => { try { window.__jtapImg.prepare('invCard', 'invitation.png'); } catch (e) {} }; const t0 = setTimeout(run, 2000); const iv = setInterval(run, 4000); return () => { clearTimeout(t0); clearInterval(iv); }; }, [loc.pathname, loc.key]);
