@@ -82,6 +82,7 @@ function tweak(name, t, s) {
   { const HK = { 'Piece-2qpu': 'italian', HomeGreek: 'greek', HomeDisco: 'disco', HomeCafe: 'cafe', HomeGarden: 'garden', HomeWine: 'wine', HomeCoquette: 'coquette' }[name]; if (HK) t = t.split(file(ORIG_BUNT)).join('/blob/bunt-h-' + HK + '.png'); }
   if (name === 'HomeM') {
     ['Italian Summer', 'Greek Summer', 'Disco Night', 'Birthday Caf\u00e9', 'Garden Party', 'Pink Champagne', 'Old Hollywood'].forEach((n, i) => { t = t.replace('<a href="#/HomeStart" aria-label="Pick the ' + n + ' vibe"', '<a href="#/HomeStart" onClick="{{ pick' + i + ' }}" aria-label="Pick the ' + n + ' vibe"'); });
+    t = t.replace(/(onClick="\{\{ (pick\d) \}\}"[\s\S]*?<\/a>)<a class="cta" href="#\/HomeStart"/g, '$1<a class="cta" onClick="{{ $2 }}" href="#/HomeStart"');
     s = s.replace('renderVals() { return {}; }', 'renderVals() { const pk = (w) => () => { try { localStorage.setItem("jtap2", JSON.stringify({ world: w, t: Date.now() })); } catch (e) {} }; return { pick0: pk(0), pick1: pk(1), pick2: pk(2), pick3: pk(3), pick4: pk(4), pick5: pk(5), pick6: pk(6) }; }');
   }
   if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
