@@ -112,7 +112,7 @@ function DCRoute() {
         if (el.firstChild) return;
         const a = document.createElement('a');
         a.setAttribute('data-pin-do', 'embedBoard'); a.setAttribute('data-pin-board-width', el.dataset.w || '1200');
-        a.setAttribute('data-pin-scale-height', '360'); a.setAttribute('data-pin-scale-width', '115'); a.href = el.dataset.href;
+        a.setAttribute('data-pin-scale-height', '360'); a.setAttribute('data-pin-scale-width', '115'); a.href = (() => { try { const b = window.__jtapC && window.__jtapC.pinterest && window.__jtapC.pinterest[+el.dataset.wi]; if (b && el.dataset.sl) return b.replace(/\/?$/, '/') + el.dataset.sl + '/'; } catch (e) {} return el.dataset.href; })();
         el.appendChild(a);
       });
       if (window.PinUtils) window.PinUtils.build();

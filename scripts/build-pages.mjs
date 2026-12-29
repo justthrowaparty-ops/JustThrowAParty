@@ -104,9 +104,9 @@ function tweak(name, t, s) {
   if (name === 'WorldItalian2M') {
     const IB = 'https://www.pinterest.com/justthrowaparty/italian-summer/';
     const a1 = t.indexOf('<div style="padding-top:36px">'), b1 = t.indexOf('<div style="padding:22px 20px 0">');
-    const secI = (sl, k) => `<div style="display:flex;align-items:baseline;margin:${k ? '34px' : '0'} 0 14px"><span style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[sl]}</span></div><div class="pinslot" data-href="${IB}${sl}/" data-w="350" style="min-height:380px"></div>`;
+    const secI = (sl, k) => `<div style="display:flex;align-items:baseline;margin:${k ? '34px' : '0'} 0 14px"><span style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[sl]}</span></div><div class="pinslot" data-href="${IB}${sl}/" data-wi="0" data-sl="${sl}" data-w="320" style="min-height:380px"></div>`;
     if (a1 > 0 && b1 > a1) t = t.slice(0, a1) + '<div style="padding:36px 20px 0">' + ['mood', 'table-setup', 'food'].map(secI).join('') + '</div>' + t.slice(b1);
-    t = t.replace(/width:390px;height:2390px/, 'width:390px;height:3060px').replace('https://pin.it/7IaClXUuB', IB);
+    t = t.split('position:sticky;bottom:60px;padding:0 20px;margin-top:24px;z-index:6').join('padding:0 20px;margin-top:24px'); t = t.replace(/width:390px;height:2390px/, 'width:390px;height:3060px').replace('https://pin.it/7IaClXUuB', IB);
   }
   if (name === 'WorldItalian2') {
     const IB = 'https://www.pinterest.com/justthrowaparty/italian-summer/';
@@ -294,7 +294,8 @@ const ORIG_BUNT = 'bc184ff2e33f0665a4f770661f0f33a9';
 const file = (id) => '/blob/' + blobs[id];
 
 const SEC_TITLE = { mood: 'the feeling', 'table-setup': 'the table', food: 'the food' };
-const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug}/" data-w="1300" style="min-height:420px"></div>`;
+const WIDX_OF = (b) => { const k = WLD.findIndex((x) => x.board === b); return k >= 0 ? k + 1 : 0; };
+const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug}/" data-wi="${WIDX_OF(boardUrl)}" data-sl="${slug}" data-w="1300" style="min-height:420px"></div>`;
 const SECS = { wine: ['mood', 'table-setup', 'food'], greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'], coquette: ['mood', 'table-setup', 'food'] };
 function inspirationPage(raw, w, i) {
   const nxt = WLD[(i + 1) % WLD.length];
@@ -333,11 +334,12 @@ function inspirationPageM(raw, w, i) {
   const dark = w.id === 'disco' || w.id === 'cafe' || w.id === 'coquette';
   const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:4px 4px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && dark ? '#FBF3E4' : '#2A1F1A'};min-height:120px;padding:16px;display:flex;align-items:flex-end;font-family:'Gloock',serif;font-size:24px;line-height:1.05">${txt}</div>`;
   const secsM = SECS[w.id];
-  const secM = (sl, k) => `<div style="display:flex;align-items:baseline;margin:${k ? '34px' : '0'} 0 14px"><span style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK}">${SEC_TITLE[sl]}</span></div><div class="pinslot" data-href="${w.board}${sl}/" data-w="350" style="min-height:380px"></div>`;
+  const secM = (sl, k) => `<div style="display:flex;align-items:baseline;margin:${k ? '34px' : '0'} 0 14px"><span style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK}">${SEC_TITLE[sl]}</span></div><div class="pinslot" data-href="${w.board}${sl}/" data-wi="${WIDX_OF(w.board)}" data-sl="${sl}" data-w="320" style="min-height:380px"></div>`;
   const mood = w.sections ? `<div style="padding:36px 20px 0">${secsM.map(secM).join('')}</div>` : `<div style="padding:36px 20px 0"><div style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK};margin:0 0 14px">the feeling</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${w.mood.map(card).join('')}</div></div>`;
   t = t.slice(0, a) + mood + t.slice(b);
   t = t.replace('https://pin.it/7IaClXUuB', w.board).replace('Open the full board on Pinterest', 'Open the board on Pinterest');
   t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join('World' + nxt.id[0].toUpperCase() + nxt.id.slice(1) + '.dc.html');
+  t = t.split('position:sticky;bottom:60px;padding:0 20px;margin-top:24px;z-index:6').join('padding:0 20px;margin-top:24px');
   t = t.replace(/width:390px;height:2390px/, 'width:390px;height:' + (w.sections ? 1560 + 500 * secsM.length : 1960) + 'px');
   return t;
 }
