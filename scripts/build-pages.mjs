@@ -86,8 +86,8 @@ function tweak(name, t, s) {
     s = s.replace('renderVals() { return {}; }', 'renderVals() { const pk = (w) => () => { try { localStorage.setItem("jtap2", JSON.stringify({ world: w, t: Date.now() })); } catch (e) {} }; return { pick0: pk(0), pick1: pk(1), pick2: pk(2), pick3: pk(3), pick4: pk(4), pick5: pk(5), pick6: pk(6) }; }');
   }
   if (name === 'HomeM') {
-    const SEE = ['WorldItalian2', 'WorldGreek', 'WorldDisco', 'WorldCafe', 'WorldGarden', 'WorldWine', 'WorldCoquette'];
-    const seeLink = (k) => `<div style="text-align:center;margin:12px 0 0"><a href="#/${SEE[k]}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;display:inline-block;padding:8px;transform:rotate(-2deg)">see the inspiration</a></div>`;
+    const SEE = JSON.parse(fs.readFileSync('data/table.json', 'utf8')).worlds.map((x) => x.pinterest);
+    const seeLink = (k) => `<div style="text-align:center;margin:12px 0 0"><a href="${SEE[k]}" target="_blank" rel="noopener" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;display:inline-block;padding:8px;transform:rotate(-2deg)">see the inspiration on Pinterest</a></div>`;
     let k = 0;
     t = t.replace(/(<a class="cta" onClick="\{\{ pick\d \}\}" href="#\/HomeStart"[\s\S]*?<\/a>)(<\/div>)/g, (m, a, b) => a + seeLink(k++) + b);
   }
