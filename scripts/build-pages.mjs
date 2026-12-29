@@ -86,8 +86,8 @@ function tweak(name, t, s) {
     s = s.replace('renderVals() { return {}; }', 'renderVals() { const pk = (w) => () => { try { localStorage.setItem("jtap2", JSON.stringify({ world: w, t: Date.now() })); } catch (e) {} }; return { pick0: pk(0), pick1: pk(1), pick2: pk(2), pick3: pk(3), pick4: pk(4), pick5: pk(5), pick6: pk(6) }; }');
   }
   if (name === 'HomeM') {
-    const SEE = JSON.parse(fs.readFileSync('data/table.json', 'utf8')).worlds.map((x) => x.pinterest);
-    const seeLink = (k) => `<div style="text-align:center;margin:12px 0 0"><a href="${SEE[k]}" target="_blank" rel="noopener" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;display:inline-block;padding:8px;transform:rotate(-2deg)">see the inspiration on Pinterest</a></div>`;
+    const SEE = ['#/WorldItalian2', '#/WorldGreek', '#/WorldDisco', '#/WorldCafe', '#/WorldGarden', '#/WorldWine', '#/WorldCoquette'];
+    const seeLink = (k) => `<div style="text-align:center;margin:12px 0 0"><a href="${SEE[k]}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;display:inline-block;padding:8px;transform:rotate(-2deg)">see the inspiration</a></div>`;
     let k = 0;
     t = t.replace(/(<a class="cta" onClick="\{\{ pick\d \}\}" href="#\/HomeStart"[\s\S]*?<\/a>)(<\/div>)/g, (m, a, b) => a + seeLink(k++) + b);
   }
@@ -100,6 +100,13 @@ function tweak(name, t, s) {
   if (name in WIDX) {
     t = t.replace(/<a class="cta" href="#\/HomeStart"/g, '<a class="cta" onClick="{{ pick }}" href="#/HomeStart"');
     s = s.replace('renderVals() { return {}; }', "renderVals() { return { pick: () => { try { localStorage.setItem('jtap2', JSON.stringify({ world: " + WIDX[name] + ", t: Date.now() })); } catch (e) {} } }; }");
+  }
+  if (name === 'WorldItalian2M') {
+    const IB = 'https://www.pinterest.com/justthrowaparty/italian-summer/';
+    const a1 = t.indexOf('<div style="padding-top:36px">'), b1 = t.indexOf('<div style="padding:22px 20px 0">');
+    const secI = (sl, k) => `<div style="display:flex;align-items:baseline;margin:${k ? '34px' : '0'} 0 14px"><span style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[sl]}</span></div><div class="pinslot" data-href="${IB}${sl}/" data-w="350" style="min-height:380px"></div>`;
+    if (a1 > 0 && b1 > a1) t = t.slice(0, a1) + '<div style="padding:36px 20px 0">' + ['mood', 'table-setup', 'food'].map(secI).join('') + '</div>' + t.slice(b1);
+    t = t.replace(/width:390px;height:2390px/, 'width:390px;height:3060px').replace('https://pin.it/7IaClXUuB', IB);
   }
   if (name === 'WorldItalian2') {
     const IB = 'https://www.pinterest.com/justthrowaparty/italian-summer/';
@@ -325,11 +332,13 @@ function inspirationPageM(raw, w, i) {
   const a = t.indexOf('<div style="padding-top:36px">'), b = t.indexOf('<div style="padding:22px 20px 0">');
   const dark = w.id === 'disco' || w.id === 'cafe' || w.id === 'coquette';
   const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:4px 4px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && dark ? '#FBF3E4' : '#2A1F1A'};min-height:120px;padding:16px;display:flex;align-items:flex-end;font-family:'Gloock',serif;font-size:24px;line-height:1.05">${txt}</div>`;
-  const mood = `<div style="padding:36px 20px 0"><div style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK};margin:0 0 14px">the feeling</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${w.mood.map(card).join('')}</div></div>`;
+  const secsM = SECS[w.id];
+  const secM = (sl, k) => `<div style="display:flex;align-items:baseline;margin:${k ? '34px' : '0'} 0 14px"><span style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK}">${SEC_TITLE[sl]}</span></div><div class="pinslot" data-href="${w.board}${sl}/" data-w="350" style="min-height:380px"></div>`;
+  const mood = w.sections ? `<div style="padding:36px 20px 0">${secsM.map(secM).join('')}</div>` : `<div style="padding:36px 20px 0"><div style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK};margin:0 0 14px">the feeling</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${w.mood.map(card).join('')}</div></div>`;
   t = t.slice(0, a) + mood + t.slice(b);
   t = t.replace('https://pin.it/7IaClXUuB', w.board).replace('Open the full board on Pinterest', 'Open the board on Pinterest');
   t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join('World' + nxt.id[0].toUpperCase() + nxt.id.slice(1) + '.dc.html');
-  t = t.replace(/width:390px;height:2390px/, 'width:390px;height:1960px');
+  t = t.replace(/width:390px;height:2390px/, 'width:390px;height:' + (w.sections ? 1560 + 500 * secsM.length : 1960) + 'px');
   return t;
 }
 
