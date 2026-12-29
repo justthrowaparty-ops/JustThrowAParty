@@ -85,13 +85,18 @@ function tweak(name, t, s) {
     t = t.replace(/(onClick="\{\{ (pick\d) \}\}"[\s\S]*?<\/a>)<a class="cta" href="#\/HomeStart"/g, '$1<a class="cta" onClick="{{ $2 }}" href="#/HomeStart"');
     s = s.replace('renderVals() { return {}; }', 'renderVals() { const pk = (w) => () => { try { localStorage.setItem("jtap2", JSON.stringify({ world: w, t: Date.now() })); } catch (e) {} }; return { pick0: pk(0), pick1: pk(1), pick2: pk(2), pick3: pk(3), pick4: pk(4), pick5: pk(5), pick6: pk(6) }; }');
   }
-  if (name === 'HomeM') t = t.split(file('251ef39a3ea972a3ae52b3e91be936c1')).join(file('3c40946c17fc9cfca9dfd1c04276d8e8'));
+  if (name === 'HomeM') {
+    const SEE = ['WorldItalian2', 'WorldGreek', 'WorldDisco', 'WorldCafe', 'WorldGarden', 'WorldWine', 'WorldCoquette'];
+    const seeLink = (k) => `<div style="text-align:center;margin:12px 0 0"><a href="#/${SEE[k]}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;display:inline-block;padding:8px;transform:rotate(-2deg)">see the inspiration</a></div>`;
+    let k = 0;
+    t = t.replace(/(<a class="cta" onClick="\{\{ pick\d \}\}" href="#\/HomeStart"[\s\S]*?<\/a>)(<\/div>)/g, (m, a, b) => a + seeLink(k++) + b);
+  }
   if (w || name === 'Piece-2qpu') { t = t.replace('width:1440px;height:900px', 'width:1440px;height:840px').replace('<span>© 2026</span>', ''); }
   for (const [k, id] of Object.entries(OLD_STEP_BUNT)) { t = t.split(file(id)).join('/blob/bunt-s-' + k + '.png'); s = s.split(file(id)).join('/blob/bunt-s-' + k + '.png'); }
   t = t.replace(/font-size:56px;line-height:1;letter-spacing:-\.02em;margin:0">Plan your/, 'font-size:{{ tStart }}px;line-height:1;letter-spacing:-.02em;margin:0;white-space:nowrap">Plan your');
   t = t.replace(/font-size:52px;line-height:1;letter-spacing:-\.02em;margin:0">Cooking up/, 'font-size:{{ tLoad }}px;line-height:1;letter-spacing:-.02em;margin:0;white-space:nowrap">Cooking up');
   t = t.replace(/font-size:64px;line-height:1;letter-spacing:-\.02em;margin:0 0 12px">Your \{\{ party \}\} is ready/, 'font-size:{{ tReady }}px;line-height:1;letter-spacing:-.02em;margin:0 0 12px;white-space:nowrap">Your {{ party }} is ready');
-  const WIDX = { WorldItalian2: 0, WorldItalian2M: 0, WorldGreek: 1, WorldDisco: 2, WorldCafe: 3, WorldGarden: 4, WorldWine: 5, WorldCoquette: 6 };
+  const WIDX = { WorldItalian2: 0, WorldItalian2M: 0, WorldGreek: 1, WorldGreekM: 1, WorldDiscoM: 2, WorldCafeM: 3, WorldGardenM: 4, WorldWineM: 5, WorldCoquetteM: 6, WorldDisco: 2, WorldCafe: 3, WorldGarden: 4, WorldWine: 5, WorldCoquette: 6 };
   if (name in WIDX) {
     t = t.replace(/<a class="cta" href="#\/HomeStart"/g, '<a class="cta" onClick="{{ pick }}" href="#/HomeStart"');
     s = s.replace('renderVals() { return {}; }', "renderVals() { return { pick: () => { try { localStorage.setItem('jtap2', JSON.stringify({ world: " + WIDX[name] + ", t: Date.now() })); } catch (e) {} } }; }");
@@ -307,6 +312,27 @@ function inspirationPage(raw, w, i) {
   return t;
 }
 
+function inspirationPageM(raw, w, i) {
+  const nxt = WLD[(i + 1) % WLD.length];
+  const INK = { greek: '#2F5DA8', disco: '#161319', cafe: '#522B1A', garden: '#4F7A45', wine: '#B5467A', coquette: '#8A6420' }[w.id];
+  let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
+  t = t.split('Italian Summer drawing').join(w.name + ' drawing').split('Italian Summer').join(w.name);
+  t = t.split(file('f1348c38d3d9dde8960c4ee0a3625f80')).join(file(w.img));
+  t = t.split(file('3c40946c17fc9cfca9dfd1c04276d8e8')).join(file('251ef39a3ea972a3ae52b3e91be936c1'));
+  t = t.replace('height:250px;background:#B3202A', 'height:250px;background:' + w.acc).split('#B3202A').join(INK);
+  t = t.replace(/(<p style="font-size:18px[^>]*>)[^<]*(<\/p>)/, '$1' + w.desc + '$2');
+  ['Red-checked invite', 'Antipasti menu', 'Spritz &amp; limoncello list', 'Long-table setup'].forEach((c, k) => { t = t.replace(c, w.chips[k]); });
+  const a = t.indexOf('<div style="padding-top:36px">'), b = t.indexOf('<div style="padding:22px 20px 0">');
+  const dark = w.id === 'disco' || w.id === 'cafe' || w.id === 'coquette';
+  const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:4px 4px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && dark ? '#FBF3E4' : '#2A1F1A'};min-height:120px;padding:16px;display:flex;align-items:flex-end;font-family:'Gloock',serif;font-size:24px;line-height:1.05">${txt}</div>`;
+  const mood = `<div style="padding:36px 20px 0"><div style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK};margin:0 0 14px">the feeling</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${w.mood.map(card).join('')}</div></div>`;
+  t = t.slice(0, a) + mood + t.slice(b);
+  t = t.replace('https://pin.it/7IaClXUuB', w.board).replace('Open the full board on Pinterest', 'Open the board on Pinterest');
+  t = t.split('Try Greek Summer').join('Try ' + nxt.name).split('HomeGreek.dc.html').join('World' + nxt.id[0].toUpperCase() + nxt.id.slice(1) + '.dc.html');
+  t = t.replace(/width:390px;height:2390px/, 'width:390px;height:1960px');
+  return t;
+}
+
 const ren = (x) => x.replace(/(Home|World)Coquette/g, '$1@@CQ@@').replace(/Coquette day/g, 'Old Hollywood night').replace(/Coquette/g, 'Old Hollywood').replace(/@@CQ@@/g, 'Coquette')
   .split('Pink drinks, bows on everything.').join('Pearls, gold and a little glamour.').split("cheer: 'bows on'").join("cheer: 'cheers, darling'").split('What goes on the pink table?').join('What goes on the golden table?').split('Pretty plates, pink drinks.').join('Champagne first, then the good stuff.')
   .split('Wine tasting').join('Pink champagne night').split('Wine Tasting').join('Pink Champagne').split('Cork-stamped invite').join('Pink-ribbon invite').split('Tasting menu').join('Champagne menu').split('Cheese-board list').join('Canap&eacute; list').split('Glass &amp; pairing setup').join('Coupes &amp; bubbles setup').split('Swirl, sip, pretend you taste cherry.').join('Bubbles, pink and a toast to everything.').split('What goes with the wine?').join('What goes with the bubbles?').split('Plates built around the glass.').join('Small bites built around the bubbles.').split('#C99A12').join('#E07FA9').split('201,154,18').join('224,127,169').split('Pink drinks menu').join('Champagne &amp; martini menu').split('Bows &amp; ribbons list').join('Pearls &amp; candles list').split('Pearl table setup').join('Black-tie table setup').split('Satin-bow invite').join('Gold-foil invite').split('#E07FA9').join('#B8893A').split('224,127,169').join('184,137,58');
@@ -325,6 +351,16 @@ for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
   ({ template, script } = tweak(name, template, script));
   fs.writeFileSync(path.join(OUT, name + '.js'), 'export default ' + JSON.stringify({ name, template, script }) + ';\n');
   names.push(name);
+  if (name === 'WorldItalian2M') {
+    const rawFull = s.slice(a, b);
+    WLD.forEach((w, i) => {
+      const nm = 'World' + w.id[0].toUpperCase() + w.id.slice(1) + 'M';
+      const tt = fix(inspirationPageM(rawFull, w, i));
+      const r = tweak(nm, tt, 'class Component extends DCLogic { renderVals() { return {}; } }');
+      fs.writeFileSync(path.join(OUT, nm + '.js'), 'export default ' + JSON.stringify({ name: nm, template: r.template, script: r.script }) + ';\n');
+      names.push(nm);
+    });
+  }
   if (name === 'WorldItalian2') {
     const rawFull = s.slice(a, b);
     WLD.forEach((w, i) => {
