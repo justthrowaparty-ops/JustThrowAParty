@@ -71,6 +71,25 @@ function tweak(name, t, s) {
     const link = `<a href="#/World${w.id[0].toUpperCase()}${w.id.slice(1)}" style="font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:#2A1F1A;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#B3202A;text-decoration-thickness:3px;transform:rotate(-2deg)">see the inspiration</a>`;
     t = t.replace(/(Pick this vibe<svg[\s\S]*?<\/svg><\/a>)/, '$1' + link);
   }
+  // landing: the label, the thumbnails and "more vibes coming soon" follow the button in the flow, so a two-line title never makes them collide
+  {
+    const lm = t.match(/<div style="position:absolute;left:668px;top:\d+px;(font-family:'Reenie Beanie'[^"]*)">or tap another vibe[\s\S]*?<\/svg><\/div>\s*<div style="position:absolute;left:668px;top:\d+px;(display:flex;gap:14px;align-items:flex-end)">/);
+    const more = t.match(/<div style="position:absolute;left:1079px;top:\d+px;[^"]*">more vibes coming soon…<\/div>/);
+    const anchor = 'see the inspiration</a></div>';
+    if (lm && more && t.includes(anchor)) {
+      const lbl = lm[0].slice(0, lm[0].indexOf('<div style="position:absolute;left:668px;top:', 10));
+      const lblEnd = lm[0].indexOf('</svg></div>') + 12;
+      const labelHtml = lm[0].slice(0, lblEnd).replace(/position:absolute;left:668px;top:\d+px;/, 'margin:30px 0 0 0;display:block;');
+      const rowStart = t.indexOf(lm[0]) + lblEnd;
+      // the thumbnail row: from its opening tag to the matching close
+      let i = t.indexOf('<div style="position:absolute;left:668px;top:', rowStart), d = 0, e = i;
+      for (let k = i; k < t.length; k++) { if (t.startsWith('<div', k)) d++; else if (t.startsWith('</div>', k)) { d--; if (d === 0) { e = k + 6; break; } } }
+      const row = t.slice(i, e).replace(/position:absolute;left:668px;top:\d+px;/, 'margin-top:14px;');
+      const moreHtml = more[0].replace(/position:absolute;left:1079px;top:\d+px;/, 'margin:14px 0 0 380px;display:block;');
+      t = t.replace(t.slice(t.indexOf(lm[0]), e), '').replace(more[0], '');
+      t = t.replace(anchor, anchor + labelHtml + row + moreHtml);
+    }
+  }
   t = t.replace(/title="([^"]*)"( style="display:block;text-decoration:none;color:#2A1F1A;flex:none" class="vt")/g, 'data-n="$1"$2');
   if (t.includes('class="vt"')) t = '<style>.vt{position:relative}.vt:hover::after{content:attr(data-n);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:6px;background:#2A1F1A;color:#FBF3E4;font:600 13px DM Sans,sans-serif;padding:5px 11px;border-radius:999px;white-space:nowrap;z-index:50;pointer-events:none}</style>' + t;
   if (t.includes('a07f1c67e829') || t.includes('1d3bddb1f277')) {
@@ -282,9 +301,9 @@ const WLD = [
     desc: 'Sun on whitewashed walls, plates in the middle of the table and a lunch that quietly turns into dinner. Everyone reaches, everyone shares.', mood: ['whitewashed walls', 'one very long lunch', 'blue shutters', 'plates to share'] },
   { id: 'disco', board: 'https://www.pinterest.com/justthrowaparty/disco-night/', sections: true, page: 'HomeDisco', name: 'Disco Night', acc: '#161319', img: '2534d7fed16a6544f3fc51401c81c4ac', chips: ['Glitter invite', 'Playlist starter', 'Mocktail &amp; cocktail menu', 'Mirror-ball decor list'],
     desc: 'Lights down, volume up. Small bites you can eat with one hand, drinks that keep up, and a dance floor in the living room.', mood: ['mirror ball', 'one hand, one bite', 'silver and wine red', 'last song at midnight'] },
-  { id: 'cafe', board: 'https://www.pinterest.com/justthrowaparty/birthday-caf%C3%A9/', page: 'HomeCafe', name: 'Birthday Café', acc: '#522B1A', img: 'eadef097d819afd71d781a357350d88c', chips: ['Cherry-red invite', 'Brunch menu', 'Pastry shopping list', 'Coffee-bar setup'],
+  { id: 'cafe', board: 'https://www.pinterest.com/justthrowaparty/birthday-caf%C3%A9/', sections: true, page: 'HomeCafe', name: 'Birthday Café', acc: '#522B1A', img: 'eadef097d819afd71d781a357350d88c', chips: ['Cherry-red invite', 'Brunch menu', 'Pastry shopping list', 'Coffee-bar setup'],
     desc: 'Pastries first, candles later. A birthday that feels like the best corner table at your favourite café.', mood: ['warm croissants', 'iced coffee, red straw', 'candles later', 'the corner table'] },
-  { id: 'garden', board: 'https://www.pinterest.com/justthrowaparty/garden-party/', page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
+  { id: 'garden', board: 'https://www.pinterest.com/justthrowaparty/garden-party/', sections: true, page: 'HomeGarden', name: 'Garden Party', acc: '#8BB080', img: 'b2080b5d08032ad1cbea5cb5c2cf01fe', chips: ['Wildflower invite', 'Picnic menu', 'Lemonade &amp; rosé list', 'String-lights setup'],
     desc: 'Golden hour, lemonade in jugs and string lights coming on as the sun goes down. Shoes optional.', mood: ['golden hour', 'a jug of lemonade', 'wildflowers in a vase', 'bare feet'] },
   { id: 'wine', board: 'https://www.pinterest.com/justthrowaparty/pink-champagne/', sections: true, page: 'HomeWine', name: 'Pink Champagne', acc: '#E07FA9', img: '911a1fefa771dd356280094c8144c3c6', chips: ['Pink-ribbon invite', 'Champagne menu', 'Canap&eacute; list', 'Coupes &amp; bubbles setup'],
     desc: 'Pink bubbles, small bites and a toast to everything. A table of friends in their best, glasses never empty.', mood: ['pink bubbles', 'a toast to everything', 'small bites', 'glasses never empty'] },
@@ -296,10 +315,10 @@ const OLD_STEP_BUNT = { greek: 'c691e976c2a1072a7d898c9439ae850a', disco: '3f6da
 const ORIG_BUNT = 'bc184ff2e33f0665a4f770661f0f33a9';
 const file = (id) => '/blob/' + blobs[id];
 
-const SEC_TITLE = { mood: 'the feeling', 'table-setup': 'the table', food: 'the food' };
+const SEC_TITLE = { board: 'the board', mood: 'the feeling', 'table-setup': 'the table', food: 'the food' };
 const WIDX_OF = (b) => { const k = WLD.findIndex((x) => x.board === b); return k >= 0 ? k + 1 : 0; };
-const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug}/" data-wi="${WIDX_OF(boardUrl)}" data-sl="${slug}" data-w="1300" style="min-height:420px"></div>`;
-const SECS = { wine: ['mood', 'table-setup', 'food'], greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'], coquette: ['mood', 'table-setup', 'food'] };
+const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug === 'board' ? '' : slug + '/'}" data-wi="${WIDX_OF(boardUrl)}" data-sl="${slug}" data-w="1300" style="min-height:420px"></div>`;
+const SECS = { cafe: ['board'], garden: ['board'], wine: ['mood', 'table-setup', 'food'], greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'], coquette: ['mood', 'table-setup', 'food'] };
 function inspirationPage(raw, w, i) {
   const nxt = WLD[(i + 1) % WLD.length];
   let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
@@ -337,7 +356,7 @@ function inspirationPageM(raw, w, i) {
   const dark = w.id === 'disco' || w.id === 'cafe' || w.id === 'coquette';
   const card = (txt, k) => `<div style="border:2px solid #2A1F1A;border-radius:18px;box-shadow:4px 4px 0 #2A1F1A;transform:rotate(${[-1.2, 1.2, -1, 1.4][k]}deg);background:${k % 2 ? w.acc : '#FBF3E4'};color:${k % 2 && dark ? '#FBF3E4' : '#2A1F1A'};min-height:120px;padding:16px;display:flex;align-items:flex-end;font-family:'Gloock',serif;font-size:24px;line-height:1.05">${txt}</div>`;
   const secsM = SECS[w.id];
-  const secM = (sl, k) => `<div style="display:flex;align-items:baseline;margin:${k ? '34px' : '0'} 0 14px"><span style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK}">${SEC_TITLE[sl]}</span></div><div class="pinslot" data-href="${w.board}${sl}/" data-wi="${WIDX_OF(w.board)}" data-sl="${sl}" data-w="320" style="min-height:380px"></div>`;
+  const secM = (sl, k) => `<div style="display:flex;align-items:baseline;margin:${k ? '34px' : '0'} 0 14px"><span style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK}">${SEC_TITLE[sl]}</span></div><div class="pinslot" data-href="${w.board}${sl === 'board' ? '' : sl + '/'}" data-wi="${WIDX_OF(w.board)}" data-sl="${sl}" data-w="320" style="min-height:380px"></div>`;
   const mood = w.sections ? `<div style="padding:36px 20px 0">${secsM.map(secM).join('')}</div>` : `<div style="padding:36px 20px 0"><div style="font-family:'Reenie Beanie',cursive;font-size:46px;line-height:1;transform:rotate(-2deg);display:inline-block;color:${INK};margin:0 0 14px">the feeling</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${w.mood.map(card).join('')}</div></div>`;
   t = t.slice(0, a) + mood + t.slice(b);
   t = t.replace('https://pin.it/7IaClXUuB', w.board).replace('Open the full board on Pinterest', 'Open the board on Pinterest');
