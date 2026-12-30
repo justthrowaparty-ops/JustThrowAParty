@@ -111,6 +111,8 @@ const DESIGNS = {
   'disco-0': { im: 'disco-0', g: [522, 18, F_.hand, '#F0687C', 'transform:rotate(-2deg);'], t: [396, 84, 68, 0.52, F_.serif, '#F3F2F7', '', 1.05], i: [364, 20, F_.hand, '#F3F2F7', 'transform:rotate(-3deg);'], w: [490, 16, F_.sans, '#F3F2F7', 'font-weight:600;' + UP], p: [568, 14, F_.sans, '#F3F2F7', UP], h: [594, 14, F_.sans, '#F3F2F7', UP] },
   'disco-plain': poster('#8E1F33', '#F3F2F7', '#C9CCD8'),
   'disco-2': { im: 'disco-2', g: [612, 19, F_.hand, '#8C1627', ''], t: [200, 84, 66, 0.55, "'Shrikhand','Frank Ruhl Libre',cursive", '#8C1627', '', 1.0], i: [178, 14, F_.sans, '#8C1627', 'font-weight:600;' + UP], w: [298, 14, F_.sans, '#8C1627', 'font-weight:600;' + UP], p: [578, 13, F_.sans, '#8C1627', UP], h: [546, 17, F_.sans, '#8C1627', 'font-weight:700;' + UP] },
+  // neon sign: the live letters are the white core, their outline is the tube, the light is a filter behind them (a text-shadow would tint the white core)
+  'disco-3': { im: 'disco-3', heb: 0.62, light: 'radial-gradient(ellipse 72% 46% at 50% 47%,rgba(255,28,52,.42),rgba(220,18,44,.2) 48%,rgba(160,10,34,.07) 76%,transparent),', i: [118, 15, F_.sans, '#F6E9EA', 'font-weight:600;' + UP], t: [160, 312, 116, 0.42, "'Sacramento','Frank Ruhl Libre',cursive", '#FFFFFF', '-webkit-text-stroke:.036em #FF9A9F;paint-order:stroke fill;filter:drop-shadow(0 0 .01em #FF3A4C) drop-shadow(0 0 .016em #FF2A40) drop-shadow(0 0 .03em #FF2A40) drop-shadow(0 0 .07em #FF1E36) drop-shadow(0 0 .22em rgba(255,24,48,.75)) drop-shadow(.05em .1em .05em rgba(0,0,0,.5));', 0.9, 340], w: [486, 16, F_.sans, '#F6E9EA', 'font-weight:600;' + UP], p: [512, 13, F_.sans, '#F6E9EA', UP], g: [540, 28, F_.script, '#FFE6E4', 'text-shadow:0 0 4px #FF3347,0 0 12px rgba(255,30,54,.8);'], h: [606, 13, F_.sans, '#D9C6C9', UP] },
   'cafe-0c': { im: 'cafe-0c', g: [530, 21, F_.brush, '#B3202A', 'transform:rotate(-2deg);'], t: [50, 126, 80, 0.46, F_.brush, '#B3202A', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#5A3A2A', ''], w: [496, 16, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#5A3A2A', UP], h: [604, 20, F_.serif, '#5A3A2A', ''] },
   'cafe-2c': { im: 'cafe-2c', i: [222, 13, F_.sans, '#B3202A', 'font-weight:600;' + UP], t: [248, 138, 56, 0.5, F_.serif, '#5A3A2A', '', 1.02, 290], g: [398, 27, "'Dancing Script','Frank Ruhl Libre',cursive", '#B3202A', ''], w: [458, 14, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [482, 13, F_.sans, '#5A3A2A', UP], h: [520, 17, F_.serif, '#5A3A2A', 'left:84px;right:84px;'] },
   'cafe-3k': { im: 'cafe-3k', i: [58, 13, F_.sans, '#A3202C', 'font-weight:700;' + UP], t: [62, 330, 124, 0.55, "'Mansalva','Frank Ruhl Libre',cursive", '#A3202C', 'transform:rotate(-2deg) scaleY(1.4);transform-origin:50% 0;', 0.95, 412], w: [522, 16, F_.sans, '#A3202C', 'font-weight:700;' + UP], p: [548, 15, F_.sans, '#A3202C', 'font-weight:600;' + UP], h: [576, 14, F_.sans, '#A3202C', ''], g: [598, 15, F_.sans, '#A3202C', ''] },
@@ -129,7 +131,7 @@ const DESIGNS = {
   'coquette-plain': poster('#2A1F1A', '#F1E3C0', '#E3AE4E'),
 };
 // the picture in the admin (with sample words) -> the same design with live words
-const DESIGN_OF = { 'inv-italian-dolcevita.png': 'italian-0', 'inv-italian-2.jpeg': 'italian-1', 'inv-italian-1.jpeg': 'italian-2', 'inv-greek-1.jpeg': 'greek-0', 'inv-greek-2.jpeg': 'greek-1', 'inv-greek-3.jpeg': 'greek-2', 'inv-disco-1.jpeg': 'disco-0', 'inv-disco-2.jpeg': 'disco-2', 'inv-cafe-5.jpeg': 'cafe-0c', 'inv-cafe-6.jpeg': 'cafe-2c', '1798619780330.png': 'cafe-3k', '1798620509248.png': 'cafe-4i', 'inv-garden-1.jpeg': 'garden-0', 'inv-garden-3.jpeg': 'garden-2n', 'inv-garden-2.jpeg': 'garden-1', 'inv-wine-1.jpeg': 'wine-0', 'inv-wine-1t.jpeg': 'wine-0', 'inv-wine-2.jpeg': 'wine-1', 'inv-wine-3.jpeg': 'wine-1', 'inv-coquette-1.jpeg': 'coquette-0', 'inv-coquette-2.jpeg': 'coquette-1', 'inv-coquette-3.jpeg': 'coquette-1' };
+const DESIGN_OF = { 'inv-italian-dolcevita.png': 'italian-0', 'inv-italian-2.jpeg': 'italian-1', 'inv-italian-1.jpeg': 'italian-2', 'inv-greek-1.jpeg': 'greek-0', 'inv-greek-2.jpeg': 'greek-1', 'inv-greek-3.jpeg': 'greek-2', 'inv-disco-1.jpeg': 'disco-0', 'inv-disco-2.jpeg': 'disco-2', '2f3afea90d0bc4382df17cd7991048d8.jpg': 'disco-3', 'inv-cafe-5.jpeg': 'cafe-0c', 'inv-cafe-6.jpeg': 'cafe-2c', '1798619780330.png': 'cafe-3k', '1798620509248.png': 'cafe-4i', 'inv-garden-1.jpeg': 'garden-0', 'inv-garden-3.jpeg': 'garden-2n', 'inv-garden-2.jpeg': 'garden-1', 'inv-wine-1.jpeg': 'wine-0', 'inv-wine-1t.jpeg': 'wine-0', 'inv-wine-2.jpeg': 'wine-1', 'inv-wine-3.jpeg': 'wine-1', 'inv-coquette-1.jpeg': 'coquette-0', 'inv-coquette-2.jpeg': 'coquette-1', 'inv-coquette-3.jpeg': 'coquette-1' };
 const HIDE_ = [0, 1, F_.sans, '#000', 'display:none;'];
 // a picture uploaded in the admin: as it is, or with our words on the top, middle or bottom of it
 function uploaded(v) {
@@ -144,7 +146,8 @@ const invTitleOf = partyName;
 function inviteCard(P, n) {
   const d = invList(P)[n]; if (!d) return {};
   const line = (y, s, f, c, x, al) => 'position:absolute;outline:none;left:' + (al === 'left' ? 32 : 24) + 'px;right:24px;top:' + y + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-size:' + s + 'px;line-height:1.25;color:' + c + ';' + x;
-  const [y, H, big, k, f, c, x, lh, W = 392, al] = d.t;
+  const [y, H, big, k0, f, c, x, lh, W = 392, al] = d.t;
+  const k = d.heb && /[\u0590-\u05FF]/.test(invTitleOf(P)) ? d.heb : k0; // Hebrew falls back to a wider font
   const words = invTitleOf(P).split(/\s+/); let s = big, rows = 1;
   for (; s > 18; s -= 1) {
     const max = W / (s * k); rows = 1; let len = 0; let ok = true;
@@ -153,7 +156,7 @@ function inviteCard(P, n) {
   }
   const pad = al === 'left' ? 0 : Math.max(0, (H - rows * s * lh) / 2), L = al === 'left' ? 30 : (440 - W - 16) / 2;
   return {
-    box: 'position:relative;width:440px;height:660px;box-sizing:border-box;overflow:hidden;background:' + (d.im ? 'url(/media/inv-bg/' + d.im + '.jpeg) center/cover' : d.src ? '#FBF3E4 url("' + d.src + '") center/' + (d.plain ? 'contain' : 'cover') + ' no-repeat' : d.bg),
+    box: 'position:relative;width:440px;height:660px;box-sizing:border-box;overflow:hidden;background:' + (d.light || '') + (d.im ? 'url(/media/inv-bg/' + d.im + '.jpeg) center/cover' : d.src ? '#FBF3E4 url("' + d.src + '") center/' + (d.plain ? 'contain' : 'cover') + ' no-repeat' : d.bg),
     rows: d.r ? 'color:' + d.r : '', wear: d.r ? (P.dress || '').trim() : '',
     intro: line(...d.i), when: line(...d.w), place: line(...d.p), host: line(...d.h), tag: d.g ? line(...d.g) : 'display:none', tagText: TAGS[P.world || 0],
     title: 'position:absolute;outline:none;left:' + L + 'px;width:' + (al === 'left' ? W : W + 16) + 'px;top:' + Math.round(y + pad) + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-weight:400;font-size:' + s + 'px;line-height:' + lh + ';color:' + c + ';' + x,
