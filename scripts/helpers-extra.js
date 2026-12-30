@@ -1,18 +1,8 @@
-try {
-  const ACCW = (window.__jtapC && window.__jtapC.acc) || ['#6F9B2B', '#2F5DA8', '#161319', '#522B1A', '#8BB080', '#E07FA9', '#B8893A'];
-  const w = (JSON.parse(localStorage.getItem('jtap2') || '{}')).world || 0;
-  const step = false; // the green top bar never changes with the world
-  if (window.__jtapWO) { window.__jtapWO.disconnect(); window.__jtapWO = null; }
-  if (step && w > 0) {
-    const c = ACCW[w]; const ce = encodeURIComponent(c);
-    const run = () => { document.querySelectorAll('div,span,a').forEach((el) => { const st = el.style; if (!st) return; if (st.backgroundColor === 'rgb(111, 155, 43)') st.backgroundColor = c; const bi = st.backgroundImage; if (bi && bi.indexOf('%236F9B2B') >= 0) st.backgroundImage = bi.split('%236F9B2B').join(ce); if (st.boxShadow && st.boxShadow.indexOf('rgb(111, 155, 43)') >= 0) st.boxShadow = st.boxShadow.split('rgb(111, 155, 43)').join(c); }); };
-    run(); let busy = false;
-    window.__jtapWO = new MutationObserver(() => { if (busy) return; busy = true; setTimeout(() => { busy = false; run(); }, 30); });
-    window.__jtapWO.observe(document.body, { childList: true, subtree: true });
-  }
-} catch (e) {}
+const JC = window.__jtapC; // everything about a world comes from here (src/lib/content.js: data/table.json + the admin)
 try { document.documentElement.setAttribute('data-w', String((JSON.parse(localStorage.getItem('jtap2') || '{}')).world || 0)); } catch (e) {}
 const editBack = () => { try { return sessionStorage.getItem('jtap_edit') === '1'; } catch (e) { return false; } };
+// a world without a full meal is always snacks, also for plans that were saved before
+const worldFood = (P) => { if (!JC.fullMeal(P.world || 0)) P.food = 0; return P; };
 const secsFor = (P) => (P.food === 0 ? ['Snacks', 'Mains', 'Desserts', 'Drinks'] : ['Starters', 'Mains', 'Desserts', 'Drinks']);
 // ingredient lines: "200 g dark chocolate", "שוקולד 200 גרם", "3 eggs" -> amount, unit, product; multiplied and written in one language
 const HEW = { 'ביצה': 'egg', 'ביצים': 'eggs', 'חמאה': 'butter', 'סוכר': 'sugar', 'סוכר חום': 'brown sugar', 'קמח': 'flour', 'שוקולד': 'chocolate', 'שוקולד מריר': 'dark chocolate', 'שוקולד חלב': 'milk chocolate', 'שוקולד לבן': 'white chocolate', 'שמנת': 'cream', 'שמנת מתוקה': 'cream', 'שמנת חמוצה': 'sour cream', 'חלב': 'milk', 'גבינה': 'cheese', 'גבינת שמנת': 'cream cheese', 'גבינת קוטג': 'cottage cheese', 'מסקרפונה': 'mascarpone', 'ריקוטה': 'ricotta', 'פרמזן': 'parmesan', 'מוצרלה': 'mozzarella', 'פטה': 'feta', 'עגבניה': 'tomato', 'עגבנייה': 'tomato', 'עגבניות': 'tomatoes', 'בצל': 'onion', 'בצלים': 'onions', 'שום': 'garlic', 'לימון': 'lemon', 'לימונים': 'lemons', 'תפוז': 'orange', 'תפוזים': 'oranges', 'שמן': 'oil', 'שמן זית': 'olive oil', 'מלח': 'salt', 'פלפל': 'pepper', 'אורז': 'rice', 'פסטה': 'pasta', 'ספגטי': 'spaghetti', 'לחם': 'bread', 'באגט': 'baguette', 'בננה': 'banana', 'בננות': 'bananas', 'תפוח': 'apple', 'תפוחים': 'apples', 'תות': 'strawberry', 'תותים': 'strawberries', 'פירות': 'fruit', 'פירות יער': 'berries', 'מים': 'water', 'יין': 'wine', 'וניל': 'vanilla', 'תמצית וניל': 'vanilla extract', 'קקאו': 'cocoa', 'קפה': 'coffee', 'אספרסו': 'espresso', 'דבש': 'honey', 'שקדים': 'almonds', 'אגוזים': 'walnuts', 'בוטנים': 'peanuts', 'פיסטוק': 'pistachios', 'גזר': 'carrots', 'תפוחי אדמה': 'potatoes', 'פטריות': 'mushrooms', 'חציל': 'eggplant', 'מלפפון': 'cucumber', 'מלפפונים': 'cucumbers', 'זיתים': 'olives', 'בזיליקום': 'basil', 'פטרוזיליה': 'parsley', 'נענע': 'mint', 'רוזמרין': 'rosemary', 'עוף': 'chicken', 'בשר': 'beef', 'דג': 'fish', 'סלמון': 'salmon', 'טחינה': 'tahini', 'חומוס': 'hummus', 'שמרים': 'yeast', 'אבקת אפייה': 'baking powder', 'קינמון': 'cinnamon', 'גלידה': 'ice cream', 'ריבה': 'jam', 'מיץ': 'juice', 'סודה': 'soda', 'בירה': 'beer', 'קרח': 'ice', 'ג׳לטין': 'gelatin', 'ג\'לטין': 'gelatin', 'אבקת סוכר': 'icing sugar', 'עוגיות': 'cookies', 'ביסקוויטים': 'biscuits', 'תות שדה': 'strawberries', 'אפרסק': 'peach', 'אפרסקים': 'peaches', 'אבוקדו': 'avocado', 'חסה': 'lettuce', 'פטל': 'raspberries', 'אוכמניות': 'blueberries' };
@@ -66,10 +56,8 @@ const F_ = { sans: "'DM Sans','Heebo',sans-serif", serif: "'DM Serif Display','F
 const UP = 'text-transform:uppercase;letter-spacing:.1em;';
 // Menu card on the plan page: each world's own artwork (public/media/menu-bg), with the chosen dishes laid out on it.
 // Sizes are in card pixels (794 x 1123, A4); the text shrinks until every dish fits.
-// The short line at the bottom of the invitation and the menu. No dish names here: dishes change. The host can rewrite it in step 3.
-const TAGS = ['one long table, nobody leaves', 'sun, sea & nowhere to be', 'last one dancing wins', 'make a wish, stay a while', 'soft grass, bare feet', 'pink, bubbly & my favorite people', 'black tie, pearls & red lips'];
-const TAGS_HE = ['שולחן אחד ארוך ואף אחד לא הולך', 'שמש, ים ושום מקום למהר אליו', 'מי שנשאר לרקוד מנצח', 'מבקשים משאלה ונשארים', 'דשא רך ורגליים יחפות', 'ורוד, בועות והאנשים שאני אוהבת', 'שחור, פנינים ואודם אדום'];
-const PARTY_HE = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'ערב שמפניה ורוד', 'ערב הוליווד הישנה'];
+// The short line at the bottom of the invitation and the menu, and the party's name: from the admin. The host can rewrite them in step 3.
+const TAGS = JC.tags, TAGS_HE = JC.tagsHe, PARTY_HE = JC.namesHe;
 // what the host wrote on the invitation, or our words: 1 = name of the party, 3 = the short line
 const invText = (P, role) => { const he = P.invLang === 'he', w = P.world || 0; const c = P.inv && P.inv[he ? 'he' : 'en']; if (c && c[role] != null) return c[role]; return role === 1 ? (he ? PARTY_HE[w] : WORLDS[w]) : (he ? TAGS_HE[w] : TAGS[w]); };
 const partyName = (P) => invText(P, 1).replace(/\s+/g, ' ').trim() || WORLDS[P.world || 0];
@@ -83,7 +71,10 @@ const MCARD = [
   { k: 'coquette', bg: '#500812', h: '#E3AE4E', c: '#FBF0DC', f: 'Italiana', one: 1, n: [62, 28, F_.ital, '#E3AE4E', 0, UP], g: [1016, 42, F_.script, '#E3AE4E', 0] },
 ];
 function menuCard(P, menu) {
-  const m = MCARD[P.world || 0] || MCARD[0];
+  const art = JC.menuArt(P.world || 0);
+  const m = Object.assign({ area: art.area }, MCARD.find((x) => art.bg.endsWith('/menu-bg/' + (x.im || x.k) + '.jpeg')) || { f: 'DM Serif Display', y: art.area === 'full' ? 130 : 592, n: [40, 27, F_.serif, '', 0], g: [1046, 25, F_.serif, '', 0] });
+  // colours: headings and dishes as set in the admin; the party name and the short line follow whichever of the two they were drawn in
+  const wasHead = (c) => c && c === m.h; m.n = m.n.slice(); m.g = m.g.slice(); m.n[3] = wasHead(m.n[3]) ? art.head : art.text; m.g[3] = wasHead(m.g[3]) || !m.g[3] ? art.head : art.text; m.h = art.head; m.c = art.text;
   const name = partyName(P), tag = invText(P, 3);
   const strip = ([y, s, f, c, rot, x], t) => { const he = /[\u0590-\u05FF]/.test(t); return 'position:absolute;left:' + (m.one ? 70 : 60) + 'px;right:60px;top:' + y + 'px;text-align:' + (m.one ? 'left' : 'center') + ';font-family:' + f + ';font-size:' + Math.min(s, 1100 / Math.max(1, t.length)) + 'px;line-height:1.35;white-space:nowrap;color:' + c + ';' + (he ? '' : x || '') + (rot ? 'transform:rotate(' + rot + 'deg)' : ''); };
   const cols = m.one ? 1 : 2, top = m.one ? 300 : (m.y || 592), H = (m.one ? 1000 : 1030) - top, W = m.one ? 330 : 700, cw = m.one ? 320 : 340;
@@ -99,60 +90,56 @@ function menuCard(P, menu) {
   const al = m.one ? 'left' : 'center';
   return {
     name, tag, nameCss: strip(m.n, name), tagCss: strip(m.g, tag),
-    box: 'position:relative;width:794px;height:1123px;box-sizing:border-box;overflow:hidden;background:' + m.bg + ' url(/media/menu-bg/' + (m.im || m.k) + '.jpeg) center/cover',
+    box: 'position:relative;width:794px;height:1123px;box-sizing:border-box;overflow:hidden;background:' + (m.bg || '#FBF3E4') + ' url("' + art.bg + '") center/cover',
     area: 'position:absolute;left:' + (m.one ? 70 : 47) + 'px;top:' + top + 'px;width:' + W + 'px;height:' + H + 'px;display:flex;flex-wrap:wrap;justify-content:' + al + ';align-content:' + (m.one ? 'flex-start' : 'center') + ';row-gap:' + gap + 'px;text-align:' + al,
     grp: 'width:' + (m.one ? cw : 350) + 'px;box-sizing:border-box;' + (m.one ? '' : 'padding:0 5px'),
     head: "font-family:'" + m.f + "',serif;font-weight:400;font-size:" + hs + 'px;line-height:1.2;margin-bottom:4px;color:' + m.h + (m.up ? ';text-transform:uppercase;letter-spacing:1px' : ''),
     item: "font-family:'DM Sans',sans-serif;font-weight:" + (m.w || 500) + ';font-size:' + s + 'px;line-height:1.32;color:' + m.c,
   };
 }
-// Invitations: the designs chosen for each world (public/media/inv-bg), with live text on top. Order = the order in step 3.
+// Invitations: our own designs (public/media/inv-bg), with live text on top. Which three a world shows, and in what order, is set in the admin.
 // Numbers are card pixels (440 x 660). t = title: [top, height, biggest size, letter width], the rest: [top, size].
 const poster = (bg, c, a) => ({ bg, t: [118, 300, 112, 0.57, F_.ital, c, 'letter-spacing:-.02em;', 1.0], i: [58, 18, F_.ital, c, UP], w: [452, 22, F_.ital, a, ''], p: [484, 22, F_.ital, a, ''], h: [580, 18, F_.ital, c, UP] });
-const INVD = [
-  [
-    { im: 'italian-0', g: [558, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'], t: [420, 60, 40, 0.68, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);', 1.1], i: [388, 21, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], w: [206, 25, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], p: [482, 22, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], h: [602, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'] },
-    { im: 'italian-1', g: [530, 18, F_.mark, '#F0C541', 'transform:rotate(-2deg);'], t: [58, 122, 78, 0.45, F_.anton, '#F0C541', 'text-transform:uppercase;', 1.12], i: [32, 18, F_.mark, '#FBF3E4', 'transform:rotate(-2deg);'], w: [498, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [578, 14, F_.sans, '#FBF3E4', UP], h: [604, 14, F_.sans, '#FBF3E4', UP] },
-    { im: 'italian-2', t: [62, 84, 74, 0.45, F_.ital, '#161210', '', 1.05], i: [38, 19, F_.ital, '#161210', ''], w: [574, 17, F_.ital, '#161210', 'font-weight:600;' + UP], p: [632, 16, F_.ital, '#161210', 'letter-spacing:.04em;'], h: [602, 20, F_.ital, '#161210', UP] },
-  ],
-  [
-    { im: 'greek-0', g: [532, 18, F_.brush, '#FFFFFF', ''], t: [408, 62, 48, 0.46, F_.brush, '#FFFFFF', '', 1.1], i: [380, 24, F_.brush, '#F6B3D6', ''], w: [482, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [510, 14, F_.sans, '#FFFFFF', UP], h: [562, 21, F_.brush, '#F6B3D6', ''] },
-    { im: 'greek-1', g: [486, 18, F_.hand, '#FFD3E8', 'transform:rotate(-1deg);'], t: [358, 84, 66, 0.52, F_.serif, '#FBF3E4', '', 1.05], i: [328, 19, F_.hand, '#FFFFFF', 'transform:rotate(-2deg);'], w: [452, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [544, 14, F_.sans, '#FFFFFF', UP], h: [572, 14, F_.sans, '#FFFFFF', UP] },
-    poster('#2F5DA8', '#FBF3E4', '#F6B3D6'),
-    { im: 'greek-2', t: [334, 70, 40, 0.56, F_.sans, '#141C46', 'font-weight:800;letter-spacing:-.01em;', 1.05, 200, 'left'], i: [296, 30, "'Reenie Beanie','Frank Ruhl Libre',cursive", '#141C46', '', 'left'], w: [416, 15, F_.sans, '#141C46', '', 'left'], p: [440, 15, F_.sans, '#141C46', '', 'left'], h: [488, 15, F_.sans, '#141C46', 'white-space:pre-line;', 'left'], g: [548, 15, F_.sans, '#141C46', '', 'left'] },
-  ],
-  [
-    { im: 'disco-0', g: [522, 18, F_.hand, '#F0687C', 'transform:rotate(-2deg);'], t: [396, 84, 68, 0.52, F_.serif, '#F3F2F7', '', 1.05], i: [364, 20, F_.hand, '#F3F2F7', 'transform:rotate(-3deg);'], w: [490, 16, F_.sans, '#F3F2F7', 'font-weight:600;' + UP], p: [568, 14, F_.sans, '#F3F2F7', UP], h: [594, 14, F_.sans, '#F3F2F7', UP] },
-    poster('#8E1F33', '#F3F2F7', '#C9CCD8'),
-    { im: 'disco-2', g: [612, 19, F_.hand, '#8C1627', ''], t: [200, 84, 66, 0.55, "'Shrikhand','Frank Ruhl Libre',cursive", '#8C1627', '', 1.0], i: [178, 14, F_.sans, '#8C1627', 'font-weight:600;' + UP], w: [298, 14, F_.sans, '#8C1627', 'font-weight:600;' + UP], p: [578, 13, F_.sans, '#8C1627', UP], h: [546, 17, F_.sans, '#8C1627', 'font-weight:700;' + UP] },
-  ],
-  [
-    { im: 'cafe-0c', g: [530, 21, F_.brush, '#B3202A', 'transform:rotate(-2deg);'], t: [50, 126, 80, 0.46, F_.brush, '#B3202A', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#5A3A2A', ''], w: [496, 16, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#5A3A2A', UP], h: [604, 20, F_.serif, '#5A3A2A', ''] },
-    { im: 'cafe-2c', i: [222, 13, F_.sans, '#B3202A', 'font-weight:600;' + UP], t: [248, 138, 56, 0.5, F_.serif, '#5A3A2A', '', 1.02, 290], g: [398, 27, "'Dancing Script','Frank Ruhl Libre',cursive", '#B3202A', ''], w: [458, 14, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [482, 13, F_.sans, '#5A3A2A', UP], h: [520, 17, F_.serif, '#5A3A2A', 'left:84px;right:84px;'] },
-    { im: 'cafe-3k', i: [58, 13, F_.sans, '#A3202C', 'font-weight:700;' + UP], t: [62, 330, 124, 0.55, "'Mansalva','Frank Ruhl Libre',cursive", '#A3202C', 'transform:rotate(-2deg) scaleY(1.4);transform-origin:50% 0;', 0.95, 412], w: [522, 16, F_.sans, '#A3202C', 'font-weight:700;' + UP], p: [548, 15, F_.sans, '#A3202C', 'font-weight:600;' + UP], h: [576, 14, F_.sans, '#A3202C', ''], g: [598, 15, F_.sans, '#A3202C', ''] },
-    { im: 'cafe-4i', t: [231, 22, 15, 0.64, "'Nunito','Heebo',sans-serif", '#8D1F21', 'font-weight:800;text-transform:uppercase;', 1.15, 392], i: [0, 1, "'Nunito','Heebo',sans-serif", '#8D1F21', 'display:none;'], w: [306, 12.5, "'Nunito','Heebo',sans-serif", '#8D1F21', ''], p: [370, 12.5, "'Nunito','Heebo',sans-serif", '#8D1F21', 'white-space:pre-line;'], h: [0, 1, "'Nunito','Heebo',sans-serif", '#8D1F21', 'display:none;'], g: [453, 12.5, "'Nunito','Heebo',sans-serif", '#8D1F21', 'white-space:pre-line;'] },
-    poster('#6E3A22', '#FBF3E4', '#E9B97C'),
-  ],
-  [
-    { im: 'garden-0', g: [508, 17, F_.hand, '#9C2140', 'transform:rotate(-1deg);'], t: [114, 74, 64, 0.52, F_.serif, '#2A1F1A', '', 1.05], i: [92, 18, F_.hand, '#2A1F1A', ''], w: [190, 15, F_.sans, '#2A1F1A', 'font-weight:600;' + UP], p: [550, 14, F_.sans, '#2A1F1A', UP], h: [580, 20, F_.serif, '#9C2140', ''] },
-    poster('#4F7A45', '#FBF3E4', '#F5E3A0'),
-  ],
-  [
-    { im: 'wine-0', g: [458, 12, F_.mono, '#A80F24', 'text-transform:uppercase;'], t: [218, 134, 66, 0.44, F_.cond, '#C0142B', 'text-transform:uppercase;letter-spacing:-.01em;', 0.98, 330], i: [192, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], w: [366, 17, F_.mono, '#A80F24', 'text-transform:uppercase;'], p: [404, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], h: [430, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'] },
-    { im: 'wine-1', g: [488, 25, F_.script, '#5E0A1C', ''], t: [52, 128, 76, 0.47, F_.script, '#FFF8EC', '', 0.95], i: [30, 17, F_.ital, '#5E0A1C', 'text-transform:uppercase;letter-spacing:.2em;'], w: [540, 17, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], p: [570, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], h: [596, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP] },
-    poster('#C0272D', '#FFF8EC', '#F6C9D8'),
-  ],
-  [
-    { im: 'coquette-0', g: [478, 24, F_.script, '#8A6020', ''], t: [210, 116, 66, 0.44, F_.script, '#94692A', '', 1.0, 340], i: [180, 16, F_.ital, '#8A6020', 'font-weight:600;text-transform:uppercase;letter-spacing:.2em;'], w: [356, 17, F_.ital, '#8A6020', 'font-weight:600;' + UP], p: [392, 16, F_.ital, '#8A6020', 'font-weight:600;' + UP], h: [430, 28, F_.script, '#8A6020', ''] },
-    { im: 'coquette-1', g: [250, 30, F_.script, '#FBF0DC', 'right:225px;', 'left'], t: [66, 140, 66, 0.55, F_.ital, '#FBF0DC', '', 1.05, 376, 'left'], i: [36, 17, F_.ital, '#E3AE4E', 'text-transform:uppercase;letter-spacing:.2em;', 'left'], w: [570, 16, F_.sans, '#E3AE4E', UP], p: [598, 14, F_.sans, '#FBF0DC', UP], h: [622, 14, F_.sans, '#FBF0DC', UP] },
-    poster('#2A1F1A', '#F1E3C0', '#E3AE4E'),
-  ],
-];
-const invCount = (P) => (INVD[P.world || 0] || INVD[0]).length;
+const DESIGNS = {
+  'italian-0': { im: 'italian-0', g: [558, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'], t: [420, 60, 40, 0.68, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);', 1.1], i: [388, 21, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], w: [206, 25, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], p: [482, 22, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], h: [602, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'] },
+  'italian-1': { im: 'italian-1', g: [530, 18, F_.mark, '#F0C541', 'transform:rotate(-2deg);'], t: [58, 122, 78, 0.45, F_.anton, '#F0C541', 'text-transform:uppercase;', 1.12], i: [32, 18, F_.mark, '#FBF3E4', 'transform:rotate(-2deg);'], w: [498, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [578, 14, F_.sans, '#FBF3E4', UP], h: [604, 14, F_.sans, '#FBF3E4', UP] },
+  'italian-2': { im: 'italian-2', t: [62, 84, 74, 0.45, F_.ital, '#161210', '', 1.05], i: [38, 19, F_.ital, '#161210', ''], w: [574, 17, F_.ital, '#161210', 'font-weight:600;' + UP], p: [632, 16, F_.ital, '#161210', 'letter-spacing:.04em;'], h: [602, 20, F_.ital, '#161210', UP] },
+  'greek-0': { im: 'greek-0', g: [532, 18, F_.brush, '#FFFFFF', ''], t: [408, 62, 48, 0.46, F_.brush, '#FFFFFF', '', 1.1], i: [380, 24, F_.brush, '#F6B3D6', ''], w: [482, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [510, 14, F_.sans, '#FFFFFF', UP], h: [562, 21, F_.brush, '#F6B3D6', ''] },
+  'greek-1': { im: 'greek-1', g: [486, 18, F_.hand, '#FFD3E8', 'transform:rotate(-1deg);'], t: [358, 84, 66, 0.52, F_.serif, '#FBF3E4', '', 1.05], i: [328, 19, F_.hand, '#FFFFFF', 'transform:rotate(-2deg);'], w: [452, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [544, 14, F_.sans, '#FFFFFF', UP], h: [572, 14, F_.sans, '#FFFFFF', UP] },
+  'greek-plain': poster('#2F5DA8', '#FBF3E4', '#F6B3D6'),
+  'greek-2': { im: 'greek-2', t: [334, 70, 40, 0.56, F_.sans, '#141C46', 'font-weight:800;letter-spacing:-.01em;', 1.05, 200, 'left'], i: [296, 30, "'Reenie Beanie','Frank Ruhl Libre',cursive", '#141C46', '', 'left'], w: [416, 15, F_.sans, '#141C46', '', 'left'], p: [440, 15, F_.sans, '#141C46', '', 'left'], h: [488, 15, F_.sans, '#141C46', 'white-space:pre-line;', 'left'], g: [548, 15, F_.sans, '#141C46', '', 'left'] },
+  'disco-0': { im: 'disco-0', g: [522, 18, F_.hand, '#F0687C', 'transform:rotate(-2deg);'], t: [396, 84, 68, 0.52, F_.serif, '#F3F2F7', '', 1.05], i: [364, 20, F_.hand, '#F3F2F7', 'transform:rotate(-3deg);'], w: [490, 16, F_.sans, '#F3F2F7', 'font-weight:600;' + UP], p: [568, 14, F_.sans, '#F3F2F7', UP], h: [594, 14, F_.sans, '#F3F2F7', UP] },
+  'disco-plain': poster('#8E1F33', '#F3F2F7', '#C9CCD8'),
+  'disco-2': { im: 'disco-2', g: [612, 19, F_.hand, '#8C1627', ''], t: [200, 84, 66, 0.55, "'Shrikhand','Frank Ruhl Libre',cursive", '#8C1627', '', 1.0], i: [178, 14, F_.sans, '#8C1627', 'font-weight:600;' + UP], w: [298, 14, F_.sans, '#8C1627', 'font-weight:600;' + UP], p: [578, 13, F_.sans, '#8C1627', UP], h: [546, 17, F_.sans, '#8C1627', 'font-weight:700;' + UP] },
+  'cafe-0c': { im: 'cafe-0c', g: [530, 21, F_.brush, '#B3202A', 'transform:rotate(-2deg);'], t: [50, 126, 80, 0.46, F_.brush, '#B3202A', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#5A3A2A', ''], w: [496, 16, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#5A3A2A', UP], h: [604, 20, F_.serif, '#5A3A2A', ''] },
+  'cafe-2c': { im: 'cafe-2c', i: [222, 13, F_.sans, '#B3202A', 'font-weight:600;' + UP], t: [248, 138, 56, 0.5, F_.serif, '#5A3A2A', '', 1.02, 290], g: [398, 27, "'Dancing Script','Frank Ruhl Libre',cursive", '#B3202A', ''], w: [458, 14, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [482, 13, F_.sans, '#5A3A2A', UP], h: [520, 17, F_.serif, '#5A3A2A', 'left:84px;right:84px;'] },
+  'cafe-3k': { im: 'cafe-3k', i: [58, 13, F_.sans, '#A3202C', 'font-weight:700;' + UP], t: [62, 330, 124, 0.55, "'Mansalva','Frank Ruhl Libre',cursive", '#A3202C', 'transform:rotate(-2deg) scaleY(1.4);transform-origin:50% 0;', 0.95, 412], w: [522, 16, F_.sans, '#A3202C', 'font-weight:700;' + UP], p: [548, 15, F_.sans, '#A3202C', 'font-weight:600;' + UP], h: [576, 14, F_.sans, '#A3202C', ''], g: [598, 15, F_.sans, '#A3202C', ''] },
+  'cafe-4i': { im: 'cafe-4i', t: [231, 22, 15, 0.64, "'Nunito','Heebo',sans-serif", '#8D1F21', 'font-weight:800;text-transform:uppercase;', 1.15, 392], i: [0, 1, "'Nunito','Heebo',sans-serif", '#8D1F21', 'display:none;'], w: [306, 12.5, "'Nunito','Heebo',sans-serif", '#8D1F21', ''], p: [370, 12.5, "'Nunito','Heebo',sans-serif", '#8D1F21', 'white-space:pre-line;'], h: [0, 1, "'Nunito','Heebo',sans-serif", '#8D1F21', 'display:none;'], g: [453, 12.5, "'Nunito','Heebo',sans-serif", '#8D1F21', 'white-space:pre-line;'] },
+  'cafe-plain': poster('#6E3A22', '#FBF3E4', '#E9B97C'),
+  'garden-0': { im: 'garden-0', g: [508, 17, F_.hand, '#9C2140', 'transform:rotate(-1deg);'], t: [114, 74, 64, 0.52, F_.serif, '#2A1F1A', '', 1.05], i: [92, 18, F_.hand, '#2A1F1A', ''], w: [190, 15, F_.sans, '#2A1F1A', 'font-weight:600;' + UP], p: [550, 14, F_.sans, '#2A1F1A', UP], h: [580, 20, F_.serif, '#9C2140', ''] },
+  'garden-plain': poster('#4F7A45', '#FBF3E4', '#F5E3A0'),
+  'wine-0': { im: 'wine-0', g: [458, 12, F_.mono, '#A80F24', 'text-transform:uppercase;'], t: [218, 134, 66, 0.44, F_.cond, '#C0142B', 'text-transform:uppercase;letter-spacing:-.01em;', 0.98, 330], i: [192, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], w: [366, 17, F_.mono, '#A80F24', 'text-transform:uppercase;'], p: [404, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'], h: [430, 14, F_.mono, '#A80F24', 'text-transform:uppercase;'] },
+  'wine-1': { im: 'wine-1', g: [488, 25, F_.script, '#5E0A1C', ''], t: [52, 128, 76, 0.47, F_.script, '#FFF8EC', '', 0.95], i: [30, 17, F_.ital, '#5E0A1C', 'text-transform:uppercase;letter-spacing:.2em;'], w: [540, 17, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], p: [570, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP], h: [596, 14, F_.sans, '#5E0A1C', 'font-weight:600;' + UP] },
+  'wine-plain': poster('#C0272D', '#FFF8EC', '#F6C9D8'),
+  'coquette-0': { im: 'coquette-0', g: [478, 24, F_.script, '#8A6020', ''], t: [210, 116, 66, 0.44, F_.script, '#94692A', '', 1.0, 340], i: [180, 16, F_.ital, '#8A6020', 'font-weight:600;text-transform:uppercase;letter-spacing:.2em;'], w: [356, 17, F_.ital, '#8A6020', 'font-weight:600;' + UP], p: [392, 16, F_.ital, '#8A6020', 'font-weight:600;' + UP], h: [430, 28, F_.script, '#8A6020', ''] },
+  'coquette-1': { im: 'coquette-1', g: [250, 30, F_.script, '#FBF0DC', 'right:225px;', 'left'], t: [66, 140, 66, 0.55, F_.ital, '#FBF0DC', '', 1.05, 376, 'left'], i: [36, 17, F_.ital, '#E3AE4E', 'text-transform:uppercase;letter-spacing:.2em;', 'left'], w: [570, 16, F_.sans, '#E3AE4E', UP], p: [598, 14, F_.sans, '#FBF0DC', UP], h: [622, 14, F_.sans, '#FBF0DC', UP] },
+  'coquette-plain': poster('#2A1F1A', '#F1E3C0', '#E3AE4E'),
+};
+// the picture in the admin (with sample words) -> the same design with live words
+const DESIGN_OF = { 'inv-italian-dolcevita.png': 'italian-0', 'inv-italian-2.jpeg': 'italian-1', 'inv-italian-1.jpeg': 'italian-2', 'inv-greek-1.jpeg': 'greek-0', 'inv-greek-2.jpeg': 'greek-1', 'inv-greek-3.jpeg': 'greek-2', 'inv-disco-1.jpeg': 'disco-0', 'inv-disco-2.jpeg': 'disco-2', 'inv-cafe-5.jpeg': 'cafe-0c', 'inv-cafe-6.jpeg': 'cafe-2c', '1798619780330.png': 'cafe-3k', '1798620509248.png': 'cafe-4i', 'inv-garden-1.jpeg': 'garden-0', 'inv-wine-1.jpeg': 'wine-0', 'inv-wine-2.jpeg': 'wine-1', 'inv-wine-3.jpeg': 'wine-1', 'inv-coquette-1.jpeg': 'coquette-0', 'inv-coquette-2.jpeg': 'coquette-1', 'inv-coquette-3.jpeg': 'coquette-1' };
+const HIDE_ = [0, 1, F_.sans, '#000', 'display:none;'];
+// a picture uploaded in the admin: as it is, or with our words on the top, middle or bottom of it
+function uploaded(v) {
+  const y = { top: 40, middle: 210, bottom: 390 }[v.mode]; const c = v.color;
+  if (y == null) return { src: v.src, plain: 1, t: [0, 1, 20, 0.5, F_.sans, '#000', 'display:none;', 1], i: HIDE_, w: HIDE_, p: HIDE_, h: HIDE_ };
+  return { src: v.src, i: [y, 18, F_.serif, c, ''], t: [y + 28, 96, 58, 0.52, F_.serif, c, '', 1.02], w: [y + 134, 16, F_.sans, c, 'font-weight:600;' + UP], p: [y + 158, 14, F_.sans, c, UP], h: [y + 182, 14, F_.sans, c, UP], g: [y + 206, 17, F_.serif, c, ''] };
+}
+const invList = (P) => JC.invites(P.world || 0).map((v) => { const f = v.src.split('?')[0].split('/').pop(); const k = v.src.startsWith('design:') ? v.src.slice(7) : DESIGN_OF[f]; return DESIGNS[k] && !v.mode ? DESIGNS[k] : uploaded(v); });
+const invCount = (P) => invList(P).length;
 const invPick = (P) => { const n = P.picked == null ? 0 : P.picked; return n < invCount(P) ? n : 0; };
 const invTitleOf = partyName;
 function inviteCard(P, n) {
-  const d = (INVD[P.world || 0] || INVD[0])[n]; if (!d) return {};
+  const d = invList(P)[n]; if (!d) return {};
   const line = (y, s, f, c, x, al) => 'position:absolute;outline:none;left:' + (al === 'left' ? 32 : 24) + 'px;right:24px;top:' + y + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-size:' + s + 'px;line-height:1.25;color:' + c + ';' + x;
   const [y, H, big, k, f, c, x, lh, W = 392, al] = d.t;
   const words = invTitleOf(P).split(/\s+/); let s = big, rows = 1;
@@ -163,23 +150,25 @@ function inviteCard(P, n) {
   }
   const pad = al === 'left' ? 0 : Math.max(0, (H - rows * s * lh) / 2), L = al === 'left' ? 30 : (440 - W - 16) / 2;
   return {
-    box: 'position:relative;width:440px;height:660px;box-sizing:border-box;overflow:hidden;background:' + (d.im ? 'url(/media/inv-bg/' + d.im + '.jpeg) center/cover' : d.bg),
+    box: 'position:relative;width:440px;height:660px;box-sizing:border-box;overflow:hidden;background:' + (d.im ? 'url(/media/inv-bg/' + d.im + '.jpeg) center/cover' : d.src ? '#FBF3E4 url("' + d.src + '") center/' + (d.plain ? 'contain' : 'cover') + ' no-repeat' : d.bg),
     intro: line(...d.i), when: line(...d.w), place: line(...d.p), host: line(...d.h), tag: d.g ? line(...d.g) : 'display:none', tagText: TAGS[P.world || 0],
     title: 'position:absolute;outline:none;left:' + L + 'px;width:' + (al === 'left' ? W : W + 16) + 'px;top:' + Math.round(y + pad) + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-weight:400;font-size:' + s + 'px;line-height:' + lh + ';color:' + c + ';' + x,
   };
 }
-// Extra lines in "for the table": the world's print files and the little extras from the table (admin: Content).
-const kitRows = (P) => {
-  const C = window.__jtapC; const K = C && C.kit && C.kit[P.world || 0]; if (!K) return [];
-  const ok = (v) => v && v !== 'n/a';
-  const out = [];
-  [['Food labels', 'labels'], ['Entrance sign', 'sign'], ['Bottle labels', 'bottles']].forEach(([n, k]) => {
-    const pdf = K[k + 'Pdf'], img = K[k + 'Img'];
-    if (ok(pdf) || ok(img)) out.push({ n, d: 'Print and cut at home.', q: '', href: ok(pdf) ? pdf : img, lbl: ok(pdf) ? 'PDF' : 'Image' });
+// What the table needs: from the admin (For the table). The number follows the guests.
+function tableFor(P) {
+  const g = P.guests; const size = g <= 8 ? '140 x 180 cm' : g <= 14 ? '140 x 260 cm' : '140 x 260 cm each';
+  return JC.tableItems(P.world || 0, P.food).map((x) => {
+    const n = Number(x.num) || 1;
+    const q = x.rule === 'cloth' ? (g > 14 ? 2 : 1) : x.rule === 'guest' ? Math.ceil(g * n) : x.rule === 'half' ? Math.max(n, Math.ceil(g / 2)) : n;
+    return { n: x.name, d: [x.desc, x.rule === 'cloth' ? size : ''].filter(Boolean).join(', '), q: String(q), href: x.link || '', lbl: /shein\.com\/pdsearch/.test(x.link || '') ? 'Find' : 'Open' };
   });
-  [['Background movie', 'movie'], ['End-of-night gift', 'gift'], ['Suggested activity', 'activity'], ['Little extras', 'extras']].forEach(([n, k]) => { if (ok(K[k])) out.push({ n, d: K[k], q: '', href: '', lbl: '' }); });
-  const dec = C.decor && C.decor[P.world || 0];
-  if (dec && dec.decor && dec.decor.length) out.push({ n: 'Decor ideas', d: dec.decor.join(' · '), q: '', href: '', lbl: '' });
-  return out;
-};
-const kitExtraH = (P) => kitRows(P).reduce((a, r) => a + 40 + 19 * Math.floor(String(r.d || '').length / 44), 0);
+}
+// Which parts the finished plan shows for this world, and the extra categories as cards (admin: Categories).
+function partVals(P) {
+  const w = P.world || 0; const has = (P.slots || []).length + (P.extras || []).length > 0;
+  return {
+    pInv: invCount(P) > 0, showMenu: has && JC.show(w, 'menu', P.food), noMenu: false, pTable: JC.show(w, 'table', P.food), pPlay: JC.show(w, 'playlist'),
+    pShop: has && JC.show(w, 'shopping', P.food), pTodo: has && JC.show(w, 'todo', P.food), kitCards: JC.cards(w), hasFind: JC.show(w, 'table', P.food) && JC.tableItems(w, P.food).some((x) => /shein\.com\/pdsearch/.test(x.link || '')),
+  };
+}

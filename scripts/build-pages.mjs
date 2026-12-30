@@ -2,12 +2,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { tweak2 } from './tweaks2.mjs';
+import { live } from './live.mjs';
 const EXTRA = fs.readFileSync('scripts/helpers-extra.js', 'utf8');
 const SRC = 'design/canvas-sources', OUT = 'src/dc/pages';
 const blobs = {};
 for (const f of fs.readdirSync('public/blob')) blobs[f.split('.')[0]] = f;
 // the invitation card: same markup in step 3 (editable), on the plan and on the guest page
 const invMarkup = (v, o) => `<div style="width:${Math.round(440 * (o.k || 0.8334))}px;height:${Math.round(660 * (o.k || 0.8334))}px;position:relative;margin:${o.margin};border:2px solid #2A1F1A;box-sizing:content-box;border-radius:4px;box-shadow:5px 5px 0 #2A1F1A;overflow:hidden"><div style="width:440px;height:660px;transform:scale(${o.k || 0.8334});transform-origin:0 0"><div ${o.id ? 'id="' + o.id + '" ' : ''}style="{{ ${v}.box }}"><div ${o.ed && o.ed + ' data-r="0"'} style="{{ ${v}.intro }}"><span ${o.gen}>${o.intro}</span></div><div ${o.ed && o.ed + ' data-r="1"'} style="{{ ${v}.title }}"><span ${o.gen}>${o.title}</span></div><div style="{{ ${v}.when }}">{{ dateLong }} · {{ timeTxt }}</div><div ${o.ed && o.ed + ' data-r="2"'} style="{{ ${v}.host }}"><span ${o.gen}>${o.host}</span></div><div style="{{ ${v}.place }}">{{ placeLow }}</div><div ${o.ed && o.ed + ' data-r="3"'} style="{{ ${v}.tag }}"><span ${o.gen}>${o.tag || '{{ ' + v + '.tagText }}'}</span></div></div></div></div>`;
+// last step for every page: what belongs to a world is read from the admin, not from the board (scripts/live.mjs)
+const put = (name, t, s) => { const r = live(name, t, s); fs.writeFileSync(path.join(OUT, name + '.js'), 'export default ' + JSON.stringify({ name, template: r.t, script: r.s }) + ';\n'); };
 const cutDiv = (t, i) => { let d = 0; for (let k = i; k < t.length; k++) { if (t.startsWith('<div', k)) d++; else if (t.startsWith('</div>', k)) { d--; if (!d) return k + 6; } } return -1; };
 const swapDiv = (t, start, html) => { const i = t.indexOf(start); if (i < 0) { console.warn('invitation: missing ' + start.slice(0, 60)); return t; } return t.slice(0, i) + html + t.slice(cutDiv(t, i)); };
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -27,7 +30,7 @@ function dateVals(P) {
 // The board's own Italian data stays as the fallback when the table cannot be read.
 function dishPatch(s) {
   if (!/const (DL|MENUS|DEFAULT_SLOTS) = /.test(s)) return s;
-  const boot = "const __DD = (function () { try { const _s = JSON.parse(localStorage.getItem('jtap2') || '{}'); const _d = window.__jtapC && window.__jtapC.dishData && window.__jtapC.dishData(_s.world || 0, _s.food === 0 ? 0 : 1); if (_d) _d.snack = _s.food === 0; return _d || null; } catch (e) { return null; } })();\n";
+  const boot = "const __DD = (function () { try { const _s = JSON.parse(localStorage.getItem('jtap2') || '{}'); const _d = window.__jtapC && window.__jtapC.dishData && window.__jtapC.dishData(_s.world || 0, _s.food === 0 || !window.__jtapC.fullMeal(_s.world || 0) ? 0 : 1); if (_d) _d.snack = _s.food === 0 || !window.__jtapC.fullMeal(_s.world || 0); return _d || null; } catch (e) { return null; } })();\n";
   const block = (open, close, name, repl) => {
     const i = s.indexOf(open); if (i < 0) return;
     const j = s.indexOf(close, i); if (j < 0) return;
@@ -43,7 +46,7 @@ function dishPatch(s) {
   // the snack budget is 60% of the tier, as the budget line on the food page says
   s = s.replace('const pg = t / P.guests; const b = BUDGETS[P.bud];', 'const pg = t / P.guests; const _f = P.food === 0 ? 0.6 : 1; const b = [Math.round(BUDGETS[P.bud][0] * _f / 5) * 5, Math.round(BUDGETS[P.bud][1] * _f / 5) * 5, BUDGETS[P.bud][2]];');
   // slots that do not belong to this world's dishes (a plan saved for another world) fall back to the default menu
-  s = s.replace('return Object.assign({}, DEFAULTS, s);', "const _P = Object.assign({}, DEFAULTS, s); if (__DD && typeof D !== 'undefined' && (_P.slots || []).some((id) => !D[id])) { _P.slots = DEFAULT_SLOTS.slice(); _P.ready = {}; } return _P;");
+  s = s.replace('return Object.assign({}, DEFAULTS, s);', "const _P = worldFood(Object.assign({}, DEFAULTS, s)); if (__DD && typeof D !== 'undefined' && (_P.slots || []).some((id) => !D[id])) { const _k = _P.slots.filter((id) => D[id]); _P.slots = _k.length ? _k : DEFAULT_SLOTS.slice(); if (!_k.length) _P.ready = {}; } return _P;");
   return s;
 }
 
@@ -382,7 +385,7 @@ for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
     .replace(/([A-Za-z0-9_-]+)\.dc\.html/g, (m, n) => '#/' + n);
   template = ren(fix(template)); script = ren(fix(script));
   ({ template, script } = tweak(name, template, script));
-  fs.writeFileSync(path.join(OUT, name + '.js'), 'export default ' + JSON.stringify({ name, template, script }) + ';\n');
+  put(name, template, script);
   names.push(name);
   if (name === 'WorldItalian2M') {
     const rawFull = s.slice(a, b);
@@ -390,7 +393,7 @@ for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
       const nm = 'World' + w.id[0].toUpperCase() + w.id.slice(1) + 'M';
       const tt = fix(inspirationPageM(rawFull, w, i));
       const r = tweak(nm, tt, 'class Component extends DCLogic { renderVals() { return {}; } }');
-      fs.writeFileSync(path.join(OUT, nm + '.js'), 'export default ' + JSON.stringify({ name: nm, template: r.template, script: r.script }) + ';\n');
+      put(nm, r.template, r.script);
       names.push(nm);
     });
   }
@@ -401,7 +404,7 @@ for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith('.dc.html'))) {
       let tt = inspirationPage(rawFull, w, i);
       tt = fix(tt);
       const r = tweak(nm, tt, 'class Component extends DCLogic { renderVals() { return {}; } }');
-      fs.writeFileSync(path.join(OUT, nm + '.js'), 'export default ' + JSON.stringify({ name: nm, template: r.template, script: r.script }) + ';\n');
+      put(nm, r.template, r.script);
       names.push(nm);
     });
   }

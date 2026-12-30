@@ -1,8 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { sb, hasDb } from '../lib/supabase';
-import { WORLDS } from '../lib/themes';
-import { BY_WORLD, toRow } from '../lib/data';
-import bundledWorlds from '../lib/bundledWorlds';
 import AdminContent from './AdminContent';
 
 const box = { maxWidth: 980, margin: '0 auto', padding: 20 };
@@ -44,63 +41,20 @@ function Stats() {
   </>);
 }
 
-const rgbOf = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(','); };
-function Worlds({ onChange }) {
-  const [f, setF] = useState({ name: '', night: '', acc: '#B3202A', pat: 'p', cap: '', cheer: '', table: '', lead: '' }); const [msg, setMsg] = useState('');
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-  const add = async () => {
-    const id = f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const { error } = await sb.from('worlds').insert({ id, ...f, rgb: rgbOf(f.acc), sort: 100 + WORLDS.length });
-    setMsg(error ? error.message : `Added “${f.name}”. Add dishes for it next.`); if (!error) onChange();
-  };
-  const seed = async () => {
-    setMsg('Uploading…');
-    const w = await sb.from('worlds').upsert(bundledWorlds.map((x, i) => ({ id: x.id, name: x.name, night: x.night, acc: x.acc, rgb: x.rgb, pat: x.pat, cap: x.cap, cheer: x.cheer, table: x.table, lead: x.lead, sort: i + 1 })));
-    if (w.error) return setMsg(w.error.message);
-    const all = Object.values(BY_WORLD).flat().map(toRow);
-    const d = await sb.from('dishes').upsert(all);
-    setMsg(d.error ? d.error.message : `Uploaded ${bundledWorlds.length} worlds and ${all.length} dishes.`); onChange();
-  };
-  return (<>
-    <div className="card"><h3>Your worlds</h3>{WORLDS.map((w) => <div key={w.id} className="dish"><span><span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: 7, background: w.acc, marginRight: 8 }} />{w.name}</span><span>{(BY_WORLD[w.id] || []).length} dishes</span></div>)}
-      <p><button className="btn ghost" onClick={seed}>Upload the built-in worlds and dishes to the database</button></p></div>
-    <div className="card"><h3>Add a world</h3>
-      {[['name', 'Name (e.g. Mexican Fiesta)'], ['night', 'Short name (e.g. Fiesta night)'], ['cap', 'One-line caption'], ['cheer', 'Cheer (e.g. salud)'], ['table', 'Menu question (e.g. What goes on the taco table?)'], ['lead', 'Menu subtitle']].map(([k, l]) => <div key={k}><label className="lbl" htmlFor={'w' + k}>{l}</label><input id={'w' + k} className="in" value={f[k]} onChange={set(k)} /></div>)}
-      <label className="lbl" htmlFor="wacc">Colour</label><input id="wacc" type="color" value={f.acc} onChange={set('acc')} />
-      <label className="lbl" htmlFor="wpat">Background pattern</label><select id="wpat" className="in" value={f.pat} onChange={set('pat')}><option value="p">Dots</option><option value="g">Checks</option><option value="s">Stripes</option></select>
-      <p><button className="btn" onClick={add} disabled={!f.name || !f.night}>Add world</button></p></div>
-    {msg && <p>{msg}</p>}
-  </>);
-}
-
-function Dishes({ onChange }) {
-  const [txt, setTxt] = useState(''); const [msg, setMsg] = useState('');
-  const go = async () => {
-    try {
-      const j = JSON.parse(txt); const list = Array.isArray(j) ? j : j.dishes;
-      const { error } = await sb.from('dishes').upsert(list.map(toRow));
-      setMsg(error ? error.message : `Saved ${list.length} dishes.`); if (!error) onChange();
-    } catch (e) { setMsg('That is not valid JSON: ' + e.message); }
-  };
-  return (<div className="card"><h3>Add dishes</h3><p className="sub" style={{ fontSize: 14 }}>Paste a JSON file in the dish format (see docs/dish-schema.md). Existing ids are updated, new ones added. Ask Claude to write the file for a new world, then paste it here.</p>
-    <textarea className="in" rows={12} value={txt} onChange={(e) => setTxt(e.target.value)} placeholder='{ "dishes": [ { "id": "mexican-001", "world": "mexican", ... } ] }' /><p><button className="btn" onClick={go} disabled={!txt}>Save dishes</button></p>{msg && <p>{msg}</p>}</div>);
-}
-
 export default function Admin() {
-  const [session, setSession] = useState(undefined); const [ok, setOk] = useState(null); const [tab, setTab] = useState('content'); const [, bump] = useState(0);
+  const [session, setSession] = useState(undefined); const [ok, setOk] = useState(null); const [tab, setTab] = useState('content'); 
   useEffect(() => { if (!sb) return; sb.auth.getSession().then(({ data }) => setSession(data.session)); const { data } = sb.auth.onAuthStateChange((_e, s) => setSession(s)); return () => data.subscription.unsubscribe(); }, []);
   useEffect(() => { if (session) sb.rpc('is_admin').then(({ data }) => setOk(!!data)); }, [session]);
-  const refresh = useCallback(async () => { const { loadRemote } = await import('../lib/data'); const { setWorlds } = await import('../lib/themes'); await loadRemote(sb, setWorlds); bump((x) => x + 1); }, []);
   if (!hasDb) return <Page><h1 className="t">Admin (offline preview)</h1><p className="sub">The database is not connected, so edits stay in this browser only.</p><AdminContent /></Page>;
   if (session === undefined) return <Page>Loading…</Page>;
   if (!session) return <Login />;
   if (ok === null) return <Page>Checking…</Page>;
   const out = <button className="link" style={{ color: '#FBF3E4' }} onClick={() => sb.auth.signOut()}>Sign out</button>;
   if (!ok) return <Page right={out}><h1 className="t">No access</h1><p>{session.user.email} is not an admin.</p></Page>;
-  const TABS = [['content', 'Content', 'The table behind the site: worlds, dishes, pictures and files'], ['stats', 'Statistics', 'How people use the site'], ['worlds', 'Worlds', 'The party worlds and their colours'], ['dishes', 'Dishes', 'Add or update dishes for a world']];
+  const TABS = [['content', 'Content', 'Everything the site shows about each world'], ['stats', 'Statistics', 'How people use the site']];
   return (<Page right={<><span style={{ fontWeight: 400 }}>{session.user.email}</span>{out}</>}>
     <h1 className="t">Admin</h1>
     <p className="sub" style={{ margin: '0 0 6px' }}>{TABS.find((t) => t[0] === tab)[2]}.</p>
     <div className="tabs">{TABS.map(([k, l]) => <button key={k} className={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{l}</button>)}</div>
-    {tab === 'content' && <AdminContent />}{tab === 'stats' && <Stats />}{tab === 'worlds' && <Worlds onChange={refresh} />}{tab === 'dishes' && <Dishes onChange={refresh} />}</Page>);
+    {tab === 'content' && <AdminContent />}{tab === 'stats' && <Stats />}</Page>);
 }

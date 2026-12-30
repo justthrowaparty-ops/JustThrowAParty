@@ -3,19 +3,16 @@ import { toBlob } from 'html-to-image';
 import { flushSync } from 'react-dom';
 import { Routes, Route, Navigate, useLocation, useParams, useNavigate } from 'react-router-dom';
 import { sb } from './lib/supabase';
-import { loadRemote } from './lib/data';
-import { WORLDS, setWorlds } from './lib/themes';
 import { track, setTrackWorld, startTracking } from './lib/track';
 import { DCPage } from './dc/runtime';
 import PAGES from './dc/pages';
 import Admin from './pages/Admin';
-import { contentReady } from './lib/content';
+import { contentReady, contentVersion, onContent, refreshSoon, WORLD_ORDER } from './lib/content';
 import CalPop from './CalPop';
 import { startInvites } from './invites';
 
 // ---- sign-in state shared with the canvas pages (they read it through window.__jtapGlobals) ----
 const AUTH = { user: null, rows: null, ready: false, admin: false };
-const WNAMES = ['Italian night', 'Greek night', 'Disco night', 'Birthday café', 'Garden party', 'Pink champagne night', 'Old Hollywood night'];
 const fmtDay = (iso) => { try { return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return ''; } };
 const userName = (u) => { const n = (u && (u.user_metadata?.full_name || u.user_metadata?.name)) || (u && u.email ? u.email.split('@')[0] : ''); return (n || '').split(' ')[0]; };
 let afterAuth = () => {};
@@ -36,7 +33,7 @@ if (typeof window !== 'undefined') {
       const past = r.party_date && r.party_date < today;
       return {
         kicker: past ? 'last time' : 'coming up',
-        title: WNAMES[r.world] || WNAMES[0],
+        title: window.__jtapC.names[r.world] || window.__jtapC.names[0],
         meta: [fmtDay(r.party_date), r.guests ? r.guests + ' guests' : '', r.place].filter(Boolean).join(' · '),
         openHref: past ? '#/HomeAfter' : '#/HomeStep6', openLabel: past ? 'See how it went' : 'Open my plan',
         open: () => loadPlan(r.plan),
@@ -68,6 +65,9 @@ const useSize = () => {
 };
 
 function DCRoute() {
+  // a change in the admin redraws the open page
+  const [ver, setVer] = useState(contentVersion());
+  useEffect(() => { setVer(contentVersion()); return onContent(() => setVer(contentVersion())); }, []);
   const { name: raw } = useParams();
   const [w, vh] = useSize();
   const mobile = w < 900;
@@ -102,7 +102,7 @@ function DCRoute() {
     };
     const t = setTimeout(scan, 250), t2 = setTimeout(scan, 900);
     return () => { clearTimeout(t); clearTimeout(t2); };
-  }, [name, fit]);
+  }, [name, fit, ver]);
   // Pinterest board embeds on the inspiration pages (loaded only where a board is shown)
   useEffect(() => {
     const slots = Array.from(document.querySelectorAll('.pinslot'));
@@ -112,16 +112,21 @@ function DCRoute() {
         if (el.firstChild) return;
         const a = document.createElement('a');
         a.setAttribute('data-pin-do', 'embedBoard'); a.setAttribute('data-pin-board-width', el.dataset.w || '1200');
-        a.setAttribute('data-pin-scale-height', '360'); a.setAttribute('data-pin-scale-width', '115'); a.href = (() => { try { const b = window.__jtapC && window.__jtapC.pinterest && window.__jtapC.pinterest[+el.dataset.wi]; if (b && el.dataset.sl) return b.replace(/\/?$/, '/') + (el.dataset.sl === 'board' ? '' : el.dataset.sl + '/'); } catch (e) {} return el.dataset.href; })();
+        a.setAttribute('data-pin-scale-height', '360'); a.setAttribute('data-pin-scale-width', '115'); a.href = el.dataset.href;
         el.appendChild(a);
       });
       if (window.PinUtils) window.PinUtils.build();
+      // Pinterest swaps the link for the board; a section it does not know stays a bare link, so it is left out
+      const t = setTimeout(() => { const secs = slots.map((el) => [el.closest('[data-pinsec]'), !!el.querySelector('a[data-pin-do]')]); if (secs.some((x) => !x[1])) secs.forEach(([d, bare]) => { if (d && bare) d.style.display = 'none'; }); }, 7000);
+      stop = () => clearTimeout(t);
     };
+    let stop = () => {};
     if (window.PinUtils) go();
     else { const sc = document.createElement('script'); sc.async = true; sc.src = 'https://assets.pinterest.com/js/pinit.js'; sc.onload = go; document.body.appendChild(sc); }
-  }, [name]);
+    return () => stop();
+  }, [name, ver]);
   if (!page) return <Stub name={name} />;
-  const board = <div className="dcfade" style={{ width, zoom: scale, flex: 'none', position: 'relative', zIndex: 3 }}><DCPage key={name} page={page} /></div>;
+  const board = <div className="dcfade" style={{ width, zoom: scale, flex: 'none', position: 'relative', zIndex: 3 }}><DCPage key={name + ver} page={page} /></div>;
   if (!fit) return <div style={{ width: width * scale, margin: '0 auto', overflowX: 'clip' }}>{board}</div>;
   // landing pages fit the window height; the green header and scalloped edge carry on at the sides
   const foot = /bottom:0;height:44px;background:#6F9B2B/.test(page.template || '');
@@ -212,7 +217,7 @@ export default function App() {
   useEffect(() => { setMenu(null); }, [loc.pathname]);
   // On a phone every world link opens the one mobile landing page: scroll to that world's card
   useEffect(() => {
-    const ids = { 'Piece-2qpu': 'v-Italian', HomeGreek: 'v-Greek', HomeDisco: 'v-Disco', HomeCafe: 'v-Birthday', HomeGarden: 'v-Garden', HomeWine: 'v-Wine', HomeCoquette: 'v-Old Hollywood' };
+    const ids = Object.fromEntries(['Piece-2qpu', 'HomeGreek', 'HomeDisco', 'HomeCafe', 'HomeGarden', 'HomeWine', 'HomeCoquette'].map((h, i) => [h, 'vibe-' + i]));
     const id = ids[loc.pathname.replace(/^\//, '')];
     if (!id || window.innerWidth >= 900) return undefined;
     let n = 0;
@@ -278,10 +283,11 @@ export default function App() {
   useEffect(() => { if (loc.pathname === '/MyParties' && AUTH.ready && AUTH.reload) AUTH.reload(); }, [loc.pathname]);
   useEffect(() => { if (AUTH.ready && !AUTH.user && loc.pathname === '/MyParties') nav('/Login', { replace: true }); }, [loc.pathname, AUTH.ready, AUTH.user]);
   useEffect(() => { if (AUTH.user && (loc.pathname === '/Login' || loc.pathname === '/Signup')) nav('/MyParties', { replace: true }); }, [loc.pathname, AUTH.user]);
-  useEffect(() => { if (!started) { started = true; startTracking(); } loadRemote(sb, setWorlds).then((ok) => ok && bump((x) => x + 1)); }, []);
+  useEffect(() => { if (!started) { started = true; startTracking(); } }, []);
+  useEffect(() => { refreshSoon(); }, [loc.pathname]);
   useEffect(() => {
     if (loc.pathname.startsWith('/admin')) return;
-    try { const P = JSON.parse(localStorage.getItem('jtap2') || '{}'); setTrackWorld(WORLDS[P.world || 0]?.id); } catch (e) {}
+    try { const P = JSON.parse(localStorage.getItem('jtap2') || '{}'); setTrackWorld(WORLD_ORDER[P.world || 0]); } catch (e) {}
     track('page_view');
   }, [loc.pathname]);
   // the pages read the table (dishes, colours, pictures) when they open, so they wait for it, but never longer than 2 seconds

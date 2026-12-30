@@ -1,6 +1,5 @@
 // Invitation text: your edits stay on every design and when you come back; English / Hebrew switch; host name from the account.
-const HE_WORLD = ['ערב איטלקי', 'ערב יווני', 'ערב דיסקו', 'יום הולדת בבית קפה', 'מסיבת גן', 'ערב שמפניה ורוד', 'ערב הוליווד הישנה'];
-const HE_TAG = ['שולחן אחד ארוך ואף אחד לא הולך', 'שמש, ים ושום מקום למהר אליו', 'מי שנשאר לרקוד מנצח', 'מבקשים משאלה ונשארים', 'דשא רך ורגליים יחפות', 'ורוד, בועות והאנשים שאני אוהבת', 'שחור, פנינים ואודם אדום'];
+const JC = () => window.__jtapC; // names and short lines per world come from the admin
 const HE_RE = /[֐-׿]/;
 const getP = () => { try { return JSON.parse(localStorage.getItem('jtap2') || '{}'); } catch (e) { return {}; } };
 const setP = (patch) => { try { const s = getP(); Object.assign(s, patch); s.t = Date.now(); localStorage.setItem('jtap2', JSON.stringify(s)); } catch (e) {} };
@@ -15,8 +14,8 @@ function defaultText(role, el, P, lg) {
   const nl = /\n/.test(orig);
   if (lg === 'he') {
     if (role === 0) return 'מוזמנים ל';
-    if (role === 1) return HE_WORLD[P.world || 0] || HE_WORLD[0];
-    if (role === 3) return HE_TAG[P.world || 0] || HE_TAG[0];
+    if (role === 1) return JC().namesHe[P.world || 0];
+    if (role === 3) return JC().tagsHe[P.world || 0];
     return 'מארח/ת:' + (nl ? '\n' : ' ') + (name || 'השם שלך');
   }
   if (role === 2) return 'Hosted by' + (nl ? '\n' : ' ') + (name || 'your name');

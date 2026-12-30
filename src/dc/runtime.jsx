@@ -125,8 +125,8 @@ function load(page) {
   const css = Array.from(xdc.querySelectorAll('helmet style')).map((s) => s.textContent).join('\n');
   const render = (() => { const kids = Array.from(xdc.childNodes).map(compile); return (scope) => kids.map((k, i) => <React.Fragment key={i}>{k(scope)}</React.Fragment>); })();
   const make = () => new Function('DCLogic', page.script + '\nreturn Component;')(DCLogic);
-  // pages that read the dishes of the chosen world build their data when the script runs, so they get a fresh copy on every visit
-  const out = { css, render, Component: make(), make, dynamic: /__jtapC\.dishData/.test(page.script) };
+  // pages that read the admin's content do so when the script runs, so they get a fresh copy on every visit
+  const out = { css, render, Component: make(), make, dynamic: /__jtapC/.test(page.script) };
   cache.set(page.name, out);
   return out;
 }
