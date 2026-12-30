@@ -21,6 +21,7 @@
 
 ## Invitation and menu cards
 - Designs are in `scripts/helpers-extra.js`: `DESIGNS` (invitations) and `MCARD` (menus); artwork without text in `public/media/inv-bg` and `public/media/menu-bg`. Every word on them is live: never bake wording into the artwork, and never name dishes in a fixed line (dishes change).
+- `coquette-2` and `coquette-3` belong to the two pictures uploaded in the admin (`1798629904447.png`, `1798630303611.png`). A new upload gets a new file name: add it to `DESIGN_OF`, with cleaned artwork in `inv-bg`, or its words stay fixed.
 - The host's own text is in `inv[lang][role]`: 0 intro, 1 party name, 2 host, 3 short line. Name and short line also show on the menu; the name also goes to the calendar and WhatsApp.
 
 ## Admin = site (do not break this)

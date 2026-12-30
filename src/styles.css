@@ -83,3 +83,22 @@ h1.t{font-size:40px;line-height:1.05;margin:6px 0 4px}
 .invrow .l{flex:0 0 62px;text-align:end;font:600 9.5px 'DM Sans','Heebo',sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .invrow .v{flex:1;min-width:0;font:400 19px/1.15 'Instrument Serif','Frank Ruhl Libre',serif;overflow-wrap:anywhere;max-height:66px;overflow:hidden}
 .invrow .i{font-style:italic}
+.invh{display:none}
+/* Old Hollywood, the lady with the martini: a right-hand column with gold lines */
+.invrows.deco{left:0;right:44px;top:104px;height:auto;display:block}
+.invrows.deco::before,.invrows.deco::after{content:'';position:absolute;top:104px;left:auto;right:0;width:114px;margin:0;border-top:1px solid #C6A868}
+.invrows.deco::after{top:307px}
+.deco .invh{display:block;height:46px;text-align:right;font:400 38px/1.1 'Playfair Display','Frank Ruhl Libre',serif;letter-spacing:.09em;margin-right:-.09em;text-transform:uppercase}
+.deco .invrow{display:block;position:absolute;right:0;top:132px;width:235px;text-align:right}
+.deco .invrow+.invrow{top:222px;width:152px}
+.deco .invrow+.invrow::before{content:'';position:absolute;top:-17px;right:0;width:114px;border-top:1px solid #C6A868}
+.deco .invrow .l{display:block;font:italic 400 18px/1.2 'Playfair Display','Frank Ruhl Libre',serif;letter-spacing:0;text-align:right;margin-bottom:5px}
+.deco .invrow .l::after{content:'?'}
+.deco .invrow .v{font:400 13.5px/1.25 'Playfair Display','Frank Ruhl Libre',serif;max-height:51px}
+.deco.long .invrow .v{font-size:11.5px}
+.deco .invh+.invrow .v>div{display:inline-block}
+.deco .invh+.invrow .i{font-style:normal}
+.deco .invh+.invrow .i::before{content:'|';margin:0 5px}
+.deco .fr{display:none}
+.wearin,.deco .invrow.wear{display:none}
+.deco .wearin{display:block}
