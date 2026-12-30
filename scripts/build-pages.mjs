@@ -318,7 +318,7 @@ const file = (id) => '/blob/' + blobs[id];
 const SEC_TITLE = { board: 'the board', mood: 'the feeling', 'table-setup': 'the table', food: 'the food' };
 const WIDX_OF = (b) => { const k = WLD.findIndex((x) => x.board === b); return k >= 0 ? k + 1 : 0; };
 const secHtml = (acc, slug, boardUrl, first) => `<div style="display:flex;align-items:baseline;gap:18px;margin:${first ? '0' : '50px'} 0 20px"><span style="font-family:'Reenie Beanie',cursive;font-size:56px;line-height:1;transform:rotate(-2deg);display:inline-block;color:#B3202A">${SEC_TITLE[slug]}</span></div><div class="pinslot" data-href="${boardUrl}${slug === 'board' ? '' : slug + '/'}" data-wi="${WIDX_OF(boardUrl)}" data-sl="${slug}" data-w="1300" style="min-height:420px"></div>`;
-const SECS = { cafe: ['board'], garden: ['board'], wine: ['mood', 'table-setup', 'food'], greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'], coquette: ['mood', 'table-setup', 'food'] };
+const SECS = { cafe: ['mood', 'table-setup', 'food'], garden: ['mood', 'table-setup', 'food'], wine: ['mood', 'table-setup', 'food'], greek: ['mood', 'food'], disco: ['mood', 'table-setup', 'food'], coquette: ['mood', 'table-setup', 'food'] };
 function inspirationPage(raw, w, i) {
   const nxt = WLD[(i + 1) % WLD.length];
   let t = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => '/blob/' + blobs[id]);
