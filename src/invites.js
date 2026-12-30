@@ -40,16 +40,34 @@ function style(el, text) {
   el.style.fontWeight = he ? '500' : OWN.get(el).fontWeight;
 }
 
+// designs where the first word of the name has its own look (data-first): it sits in its own block, the text itself does not change
+function firstWord(el) {
+  const st = el.dataset.first; const gen = el.querySelector(':scope > .gen'); if (!st || !gen) return;
+  const text = gen.textContent.replace(/\u00a0/g, ' ').replace(/^\s+/, ''); const m = text.match(/^\S+\s?/); const w = m ? m[0] : ''; // with the space after it, so typing next to it never glues two words
+  const cur = gen.querySelector(':scope > .w1');
+  if (cur ? cur.textContent.replace(/\u00a0/g, ' ') === w && gen.children.length === 1 && gen.firstChild === cur : !w) return;
+  const sel = window.getSelection(); let at = -1;
+  if (sel && sel.rangeCount && gen.contains(sel.anchorNode)) { const r = document.createRange(); r.setStart(gen, 0); r.setEnd(sel.anchorNode, sel.anchorOffset); at = r.toString().length; }
+  gen.textContent = '';
+  if (w) { const s = document.createElement('span'); s.className = 'w1'; s.style.cssText = st; s.textContent = w; gen.appendChild(s); }
+  if (text.length > w.length) gen.appendChild(document.createTextNode(text.slice(w.length)));
+  if (at < 0) return;
+  const tw = document.createTreeWalker(gen, NodeFilter.SHOW_TEXT); let n; let last = null;
+  while ((n = tw.nextNode())) { last = n; if (at <= n.length) break; at -= n.length; }
+  if (last) sel.collapse(last, Math.min(at, last.length));
+}
+
 function fit(el) {
   const p = el.parentElement; if (!p) return;
   const fs0 = parseFloat(el.dataset.fs0 || getComputedStyle(el).fontSize);
   let fs = fs0; el.style.fontSize = fs + 'px';
   const h0 = parseFloat(el.dataset.h0 || el.offsetHeight);
-  const hmax = Math.max(h0 * 1.6, fs0 * 1.3);
+  const hmax = +el.dataset.maxh || Math.max(h0 * 1.6, fs0 * 1.3);
+  const w1 = el.querySelector('.w1');
   const below = Array.from(p.children).filter((c) => c !== el && c.offsetHeight > 0 && (c.textContent || '').trim() && c.offsetTop > el.offsetTop + 20).map((c) => c.offsetTop);
   const limit = Math.min(below.length ? Math.min(...below) : 1e9, p.clientHeight) - 4;
   let n = 0;
-  while ((el.offsetHeight > hmax || el.offsetTop + el.offsetHeight > limit) && fs > fs0 * 0.4 && n++ < 40) { fs *= 0.94; el.style.fontSize = fs + 'px'; }
+  while ((el.offsetHeight > hmax || (w1 && w1.scrollWidth > w1.clientWidth + 1) || el.offsetTop + el.offsetHeight > limit) && fs > fs0 * 0.4 && n++ < 40) { fs *= 0.94; el.style.fontSize = fs + 'px'; }
 }
 
 // plain lines on the card (date, place) that are wider than the card: shrink them, then let them wrap
@@ -75,6 +93,7 @@ function applyEl(el, role, force) {
   let gen = el.querySelector(':scope > .gen');
   if (!gen) { el.textContent = ''; gen = document.createElement('span'); gen.className = 'gen'; gen.style.textDecorationColor = 'currentColor'; el.appendChild(gen); } // typing over everything can drop the span
   if (gen && (force || gen.textContent !== text)) gen.textContent = text;
+  if (el.dataset.first) firstWord(el);
   style(el, text);
   fit(el);
 }
@@ -135,13 +154,14 @@ export function startInvites() {
   const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(init); });
   mo.observe(document.body, { childList: true, subtree: true });
   // innerText follows text-transform, so read it without the capitals of the design
-  const typed = (el) => { const tt = el.style.textTransform; el.style.textTransform = 'none'; const v = el.innerText.replace(/\n+$/, ''); el.style.textTransform = tt; return v; };
+  const typed = (el) => { const tt = el.style.textTransform; el.style.textTransform = 'none'; const v = el.dataset.first ? el.textContent.replace(/\s+/g, ' ') : el.innerText.replace(/\n+$/, ''); el.style.textTransform = tt; return v; };
   const onInput = (e) => {
     const el = e.target && e.target.closest && e.target.closest('[contenteditable="true"][data-role]');
     if (!el) return;
     const role = parseInt(el.dataset.role, 10); const lg = lang();
     const P = getP(); const inv = P.inv || {}; inv[lg] = Object.assign({}, inv[lg], { [role]: typed(el) });
     setP({ inv });
+    if (el.dataset.first && !e.isComposing) { if (!el.querySelector(':scope > .gen')) applyEl(el, role, true); firstWord(el); }
     style(el, el.innerText); fit(el);
   };
   const onClick = (e) => {
