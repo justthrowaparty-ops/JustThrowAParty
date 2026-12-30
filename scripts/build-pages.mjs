@@ -242,6 +242,9 @@ class Component extends DCLogic`);
     t = t.replace(/<div style="margin-top:6px">Date and place come from step 1\. <a [^>]*>Change<\/a><\/div>/, '');
     const pill = (l, tx) => `<span data-invlang="${l}" role="button" style="cursor:pointer;display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:2px solid #2A1F1A;border-radius:999px;font-size:14px;line-height:1">${tx}</span>`;
     t = t.replace('Tap one to change it.</div>', 'Tap one to change it.</div><div style="margin-top:10px;display:flex;align-items:center;gap:8px">' + pill('en', 'English') + pill('he', 'עברית') + '</div>');
+    if (name === 'HomeStep3M' && !t.includes('Tap one to change it.')) {
+      t = t.replace('<div style="height:2px"></div>', '<div style="border:2px dashed #2A1F1A;border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:14.5px;line-height:1.45"><div><span class="gen" style="font-weight:600">Dotted lines</span> are ours. Tap one to change it.</div><div style="margin-top:10px;display:flex;align-items:center;gap:8px">' + pill('en', 'English') + pill('he', 'עברית') + '</div></div>');
+    }
   }
   // special food needs: closed by default
   if (/^HomeFoodM?$/.test(name)) {
