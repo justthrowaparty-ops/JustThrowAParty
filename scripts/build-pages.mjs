@@ -101,7 +101,7 @@ function tweak(name, t, s) {
     for (let i = 1; i < 7; i++) css += `html[data-w="${i}"] [style*="a07f1c67e829"]{background:linear-gradient(${ACC[i]},${ACC[i]}) top/100% 22px no-repeat,linear-gradient(${ACC[i]},${ACC[i]}) bottom/100% 22px no-repeat,#F2EAD8!important}html[data-w="${i}"] [style*="a07f1c67e829"]>div:nth-child(2){font-size:${FS[i]}px!important;top:${44 + Math.round((76 - FS[i]) * 0.55)}px!important}html[data-w="${i}"] [style*="1d3bddb1f277"]{background:linear-gradient(${ACC[i]},${ACC[i]}) top/100% 22px no-repeat,linear-gradient(${ACC[i]},${ACC[i]}) bottom/100% 22px no-repeat,#FBF3E4!important}html[data-w="${i}"] [style*="1d3bddb1f277"] div{color:${INK[i]}!important}`;
     t = '<style>' + css + '</style>' + t;
   }
-  { const HK = { 'Piece-2qpu': 'italian', HomeGreek: 'greek', HomeDisco: 'disco', HomeCafe: 'cafe', HomeGarden: 'garden', HomeWine: 'wine', HomeCoquette: 'coquette' }[name]; if (HK) t = t.split(file(ORIG_BUNT)).join('/blob/bunt-h-' + HK + '.png'); }
+  { const HK = { 'Piece-2qpu': 'italian', HomeGreek: 'greek', HomeDisco: 'disco', HomeCafe: 'cafe', HomeGarden: 'garden', HomeWine: 'wine', HomeCoquette: 'coquette' }[name]; if (false && HK) t = t.split(file(ORIG_BUNT)).join('/blob/bunt-h-' + HK + '.png'); }
   if (name === 'HomeM') {
     ['Italian Summer', 'Greek Summer', 'Disco Night', 'Birthday Caf\u00e9', 'Garden Party', 'Pink Champagne', 'Old Hollywood'].forEach((n, i) => { t = t.replace('<a href="#/HomeStart" aria-label="Pick the ' + n + ' vibe"', '<a href="#/HomeStart" onClick="{{ pick' + i + ' }}" aria-label="Pick the ' + n + ' vibe"'); });
     t = t.replace(/(onClick="\{\{ (pick\d) \}\}"[\s\S]*?<\/a>)<a class="cta" href="#\/HomeStart"/g, '$1<a class="cta" onClick="{{ $2 }}" href="#/HomeStart"');
@@ -123,6 +123,7 @@ function tweak(name, t, s) {
     t = t.replace(/<a class="cta" href="#\/HomeStart"/g, '<a class="cta" onClick="{{ pick }}" href="#/HomeStart"');
     s = s.replace('renderVals() { return {}; }', "renderVals() { return { pick: () => { try { localStorage.setItem('jtap2', JSON.stringify({ world: " + WIDX[name] + ", t: Date.now() })); } catch (e) {} } }; }");
   }
+  if (name === 'WorldItalian2M') t = t.split(file('3c40946c17fc9cfca9dfd1c04276d8e8')).join(file('251ef39a3ea972a3ae52b3e91be936c1'));
   if (name === 'WorldItalian2M') {
     const IB = 'https://www.pinterest.com/justthrowaparty/italian-summer/';
     const a1 = t.indexOf('<div style="padding-top:36px">'), b1 = t.indexOf('<div style="padding:22px 20px 0">');
