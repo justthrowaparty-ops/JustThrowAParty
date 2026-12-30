@@ -23,12 +23,13 @@ function defaultText(role, el, P, lg) {
 }
 
 // Hebrew text gets a Hebrew font; anything else goes back to the design's own look
-const LOOK = ['fontFamily', 'letterSpacing', 'textTransform', 'fontWeight'];
+const LOOK = ['fontFamily', 'fontStyle', 'letterSpacing', 'textTransform', 'fontWeight'];
 const OWN = new WeakMap();
 function hebrewLook(el, he) {
   if (!OWN.has(el)) OWN.set(el, Object.fromEntries(LOOK.map((k) => [k, el.style[k]])));
   const own = OWN.get(el);
   el.style.fontFamily = he ? "'Frank Ruhl Libre','Heebo',serif" : own.fontFamily;
+  el.style.fontStyle = he ? 'normal' : own.fontStyle;
   el.style.letterSpacing = he ? 'normal' : own.letterSpacing;
   el.style.textTransform = he ? 'none' : own.textTransform;
 }
@@ -80,13 +81,15 @@ function applyEl(el, role, force) {
 
 const MON = { january: 'ינואר', february: 'פברואר', march: 'מרץ', april: 'אפריל', may: 'מאי', june: 'יוני', july: 'יולי', august: 'אוגוסט', september: 'ספטמבר', october: 'אוקטובר', november: 'נובמבר', december: 'דצמבר', jan: 'ינו׳', feb: 'פבר׳', mar: 'מרץ', apr: 'אפר׳', jun: 'יוני', jul: 'יולי', aug: 'אוג׳', sep: 'ספט׳', oct: 'אוק׳', nov: 'נוב׳', dec: 'דצמ׳' };
 const DAY = { monday: 'יום שני', tuesday: 'יום שלישי', wednesday: 'יום רביעי', thursday: 'יום חמישי', friday: 'יום שישי', saturday: 'שבת', sunday: 'יום ראשון', mon: 'שני', tue: 'שלישי', wed: 'רביעי', thu: 'חמישי', fri: 'שישי', sat: 'שבת', sun: 'ראשון' };
-const heText = (t) => t
+const heText = (t) => t.replace(/^from (?=\d)/, 'מ-')
   .replace(/(\d{1,2}):(\d{2})\s*(am|pm)/gi, (m, h, mi, ap) => { let H = parseInt(h, 10) % 12; if (/pm/i.test(ap)) H += 12; return String(H).padStart(2, '0') + ':' + mi; })
   .replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\b/gi, (m) => MON[m.toLowerCase()])
   .replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun)\b/gi, (m) => DAY[m.toLowerCase()]);
 const ORIGT = new WeakMap();
 // the date / time / place lines on the card follow the language too
 function localize(card, lg) {
+  card.querySelectorAll('.invrows').forEach((r) => { r.style.direction = lg === 'he' ? 'rtl' : ''; });
+  card.querySelectorAll('[data-he]').forEach((l) => { if (!l.dataset.en) l.dataset.en = l.textContent; l.textContent = lg === 'he' ? l.dataset.he : l.dataset.en; });
   const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
   const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
   nodes.forEach((n) => {

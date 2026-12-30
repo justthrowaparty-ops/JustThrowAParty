@@ -75,3 +75,11 @@ h1.t{font-size:40px;line-height:1.05;margin:6px 0 4px}
 @media (prefers-reduced-motion:reduce){.dcfade{animation:none}}
 
 [contenteditable="true"] { white-space: pre-line !important; overflow-wrap: anywhere; padding-left: 14px; padding-right: 14px; box-sizing: border-box; }
+
+/* invitation with when / where / wear in rows */
+.invrows{position:absolute;left:104px;right:92px;top:226px;height:240px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.invrows::before{content:'';position:absolute;top:4px;left:50%;width:48px;margin-left:-30px;border-top:1px solid currentColor}
+.invrow{display:flex;gap:13px;align-items:baseline}
+.invrow .l{flex:0 0 62px;text-align:end;font:600 9.5px 'DM Sans','Heebo',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.invrow .v{flex:1;min-width:0;font:400 19px/1.15 'Instrument Serif','Frank Ruhl Libre',serif;overflow-wrap:anywhere;max-height:66px;overflow:hidden}
+.invrow .i{font-style:italic}
