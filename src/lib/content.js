@@ -71,7 +71,7 @@ function publish() {
     acc: ws.map((w) => w.colorMain), flags: ws.map((w) => [w.flag1, w.flag2, w.flag3]),
     spotify: ws.map((w) => w.spotify || ''), shein: ws.map((w) => w.shein || ''), pinterest: ws.map((w) => w.pinterest || ''),
     img: Object.fromEntries(ws.map((w) => [w.id, { card: w.cardImg, inv: [w.inv1, w.inv2, w.inv3].filter(Boolean) }])),
-    kit: ws.map((w) => ({ movie: w.movie, gift: w.gift, activity: w.activity, extras: w.extras, drinks: w.drinks, tableDesign: w.tableDesign, labelsImg: w.labelsImg, labelsPdf: w.labelsPdf, signImg: w.signImg, signPdf: w.signPdf, bottlesImg: w.bottlesImg, bottlesPdf: w.bottlesPdf })),
+    kit: ws.map((w) => ({ movie: w.movie, gift: w.gift, activity: w.activity, extras: w.extras, tableDesign: w.tableDesign, labelsImg: w.labelsImg, labelsPdf: w.labelsPdf, signImg: w.signImg, signPdf: w.signPdf, bottlesImg: w.bottlesImg, bottlesPdf: w.bottlesPdf })),
     tableImgs: ws.map((w) => [w.tableMealImg || '', w.tableSnackImg || '']),
     decor: ws.map((w) => { const d = rows('decor').filter((x) => x.world === w.id && x.name); return { table: d.filter((x) => x.type === 'table').map((x) => x.name), decor: d.filter((x) => x.type === 'decor').map((x) => x.name) }; }),
     themeOver: (i) => { const w = ws[i]; if (!w) return {}; const o = {}; if (/^#[0-9a-f]{6}$/i.test(w.colorMain || '')) { const n = parseInt(w.colorMain.slice(1), 16); o.acc = w.colorMain; o.rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(','); } if (w.cardImg && w.cardImg !== 'n/a') o.img = w.cardImg; return o; },
@@ -87,10 +87,13 @@ export const WORLD_FIELDS = [
   { g: 'Links', items: [['pinterest', 'Pinterest board', 'link'], ['pins', 'Pins on the board', 'num'], ['spotify', 'Spotify playlist', 'link'], ['shein', 'Shein cart (use the board\'s Share link)', 'link']] },
   { g: 'World card and invitations', items: [['cardImg', 'World card', 'image'], ['inv1', 'Invitation 1', 'image'], ['inv2', 'Invitation 2', 'image'], ['inv3', 'Invitation 3', 'image'], ['invPdf', 'Her own invitation', 'pdf'], ['invRefs', 'Your invitation pins on Pinterest (links)', 'long']] },
   { g: 'Print files', items: [['menuImg', 'Menu', 'image'], ['menuPdf', 'Menu', 'pdf'], ['labelsImg', 'Food labels', 'image'], ['labelsPdf', 'Food labels', 'pdf'], ['signImg', 'Entrance sign', 'image'], ['signPdf', 'Entrance sign', 'pdf'], ['bottlesImg', 'Bottle labels', 'image'], ['bottlesPdf', 'Bottle labels', 'pdf']] },
-  { g: 'Content', items: [['movie', 'Background movie', 'text'], ['gift', 'End-of-night gift', 'text'], ['activity', 'Suggested activity', 'text'], ['extras', 'Unique extras', 'long'], ['drinks', 'Drinks menu', 'long'], ['cartIdeas', 'Ideas for the Shein cart', 'long'], ['tableMealImg', 'Table photo: full meal', 'image'], ['tableSnackImg', 'Table photo: snacks', 'image'], ['tableDesign', 'Table design', 'long'], ['notes', 'Notes', 'long']] },
+  { g: 'Content', items: [['movie', 'Background movie', 'text'], ['gift', 'End-of-night gift', 'text'], ['activity', 'Suggested activity', 'text'], ['extras', 'Unique extras', 'long'], ['cartIdeas', 'Ideas for the Shein cart', 'long'], ['tableMealImg', 'Table photo: full meal', 'image'], ['tableSnackImg', 'Table photo: snacks', 'image'], ['tableDesign', 'Table design', 'long'], ['notes', 'Notes', 'long']] },
 ];
 export const FILE_FIELDS = WORLD_FIELDS.flatMap((g) => g.items).filter((i) => i[2] === 'image' || i[2] === 'pdf' || i[2] === 'link').map((i) => i[0]);
-export const missing = (w) => WORLD_FIELDS.flatMap((g) => g.items).filter(([k, , t]) => t !== 'num' && t !== 'color' && k !== 'invPdf' && k !== 'invRefs' && k !== 'notes' && !w[k]).length;
+// Required fields (marked with a star in the admin) are what the site needs; "off" fields are hidden until added back from the popup.
+export const FIELD_REQ = new Set(['colorMain', 'cardImg', 'inv1', 'inv2', 'inv3', 'pinterest', 'spotify', 'shein', 'tableMealImg', 'tableSnackImg', 'movie', 'gift', 'activity']);
+export const FIELD_OFF = new Set(['pins', 'invRefs', 'menuImg', 'menuPdf', 'labelsImg', 'labelsPdf', 'signImg', 'signPdf', 'bottlesImg', 'bottlesPdf', 'notes']);
+export const missing = (w) => WORLD_FIELDS.flatMap((g) => g.items).filter(([k]) => FIELD_REQ.has(k) && !w[k]).length;
 
 // World cards: the pictures drawn into the boards are swapped for whatever the table says (admin: World card).
 const ORIG_CARD = { italian: 'f1348c38d3d9dde8960c4ee0a3625f80', greek: 'f8f19836c6920e04d905afeece6c8479', disco: '2534d7fed16a6544f3fc51401c81c4ac', cafe: 'eadef097d819afd71d781a357350d88c', garden: 'b2080b5d08032ad1cbea5cb5c2cf01fe', wine: '911a1fefa771dd356280094c8144c3c6', coquette: '2346eb6139110a2813053e86457c1107' };

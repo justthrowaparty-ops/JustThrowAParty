@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { rows, save, saveNewRow, upload, onContent, WORLD_FIELDS, missing } from '../lib/content';
+import { rows, save, saveNewRow, upload, onContent, WORLD_FIELDS, missing, FIELD_REQ, FIELD_OFF } from '../lib/content';
 import { ingToText } from '../lib/dishes';
 
 const CATS = [['starter', 'Starter'], ['main', 'Main'], ['dessert', 'Dessert'], ['drink', 'Drink'], ['snack', 'Snack']];
@@ -35,31 +35,63 @@ function Cell({ entity, id, k, label, type, value, folder }) {
 
 const Swatches = ({ w }) => <span style={{ display: 'inline-flex', gap: 3, verticalAlign: 'middle' }}>{[w.colorMain, w.flag1, w.flag2, w.flag3].map((c, i) => <span key={i} title={c} style={{ width: 16, height: 16, borderRadius: 8, background: c, border: '1px solid #2A1F1A22' }} />)}</span>;
 
+const ALL_FIELDS = WORLD_FIELDS.flatMap((g) => g.items.map((i) => [...i, g.g]));
+const useShown = () => {
+  const [sh, setSh] = useState(() => { try { return JSON.parse(localStorage.getItem('jtap_admin_show') || '[]'); } catch (e) { return []; } });
+  const add = (k) => { const n = [...new Set([...sh, k])]; setSh(n); try { localStorage.setItem('jtap_admin_show', JSON.stringify(n)); } catch (e) {} };
+  return [sh, add];
+};
+// is this field hidden (not needed / switched off) for this world?
+const isHidden = (k, w, shown) => (na(w[k]) && !shown.includes(k + '@' + w.id) ? true : FIELD_OFF.has(k) && !shown.includes(k));
+
+function AddBack({ w, shown, add, onClose }) {
+  const items = ALL_FIELDS.filter(([k]) => isHidden(k, w, shown));
+  return (<div onClick={onClose} style={{ position: 'fixed', inset: 0, background: '#2A1F1A99', display: 'grid', placeItems: 'center', zIndex: 50 }}>
+    <div className="card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 460, width: '92%', maxHeight: '80vh', overflow: 'auto' }}>
+      <h3 style={{ marginTop: 0 }}>Fields you are not seeing</h3>
+      {items.length === 0 && <div className="lbl">Everything is on the page.</div>}
+      {items.map(([k, l, t, g]) => <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '5px 0', borderTop: '1px solid #2A1F1A22' }}><span>{l}{t === 'pdf' ? ' (PDF)' : ''} <span style={{ fontSize: 12, opacity: .6 }}>· {g}{na(w[k]) ? ' · not needed in this world' : ''}</span></span><button className="chip" onClick={async () => { if (na(w[k])) await save('world', w.id, k, ''); add(na(w[k]) ? k + '@' + w.id : k); }}>Add</button></div>)}
+      <div style={{ marginTop: 10, textAlign: 'right' }}><button className="chip on" onClick={onClose}>Close</button></div>
+    </div></div>);
+}
+
 function Worlds() {
-  const [mode, setMode] = useState('world'); const [sel, setSel] = useState(null); const [grp, setGrp] = useState(0);
+  const [mode, setMode] = useState('world'); const [sel, setSel] = useState(null); const [grp, setGrp] = useState(0); const [pop, setPop] = useState(false);
+  const [shown, add] = useShown();
   const ws = rows('world');
+  const vis = (k, w) => !isHidden(k, w, shown);
   const group = WORLD_FIELDS[grp];
+  const star = (l, k) => (FIELD_REQ.has(k) ? '★ ' + l : l);
   return (<>
     <div className="row" style={{ marginBottom: 10 }}>
       <b style={{ alignSelf: 'center' }}>Show by:</b>
       <button className={'chip' + (mode === 'world' ? ' on' : '')} onClick={() => setMode('world')}>World</button>
       <button className={'chip' + (mode === 'type' ? ' on' : '')} onClick={() => setMode('type')}>Type</button>
       <button className={'chip' + (mode === 'cover' ? ' on' : '')} onClick={() => setMode('cover')}>What is missing</button>
+      <span style={{ flex: 1 }} />
+      <button className="chip" onClick={() => setPop(true)}>+ Add a field back</button>
     </div>
     {mode === 'world' && <>
       <div className="row" style={{ marginBottom: 10 }}>{ws.map((w) => <button key={w.id} className={'chip' + ((sel || ws[0].id) === w.id ? ' on' : '')} onClick={() => setSel(w.id)}><Swatches w={w} /> {w.name}</button>)}</div>
-      {ws.filter((w) => w.id === (sel || ws[0].id)).map((w) => <div key={w.id} className="card"><h3>{w.name} <span style={{ fontWeight: 400, fontSize: 14 }}>· {missing(w)} fields still empty</span></h3>
-        {WORLD_FIELDS.map((g) => <div key={g.g} style={{ marginBottom: 12 }}><h4 style={{ margin: '8px 0 2px' }}>{g.g}</h4>{g.items.map(([k, l, t]) => <Cell key={k} entity="world" id={w.id} k={k} label={l} type={t} value={w[k]} folder={`worlds/${w.id}`} />)}</div>)}</div>)}
+      {ws.filter((w) => w.id === (sel || ws[0].id)).map((w) => {
+        const fields = ALL_FIELDS.filter(([k]) => vis(k, w));
+        const req = fields.filter(([k]) => FIELD_REQ.has(k)); const opt = fields.filter(([k]) => !FIELD_REQ.has(k));
+        const block = (title, list) => list.length > 0 && <div style={{ marginBottom: 12 }}><h4 style={{ margin: '8px 0 2px' }}>{title}</h4>{list.map(([k, l, t]) => <Cell key={k + w.id} entity="world" id={w.id} k={k} label={star(l, k)} type={t} value={w[k]} folder={`worlds/${w.id}`} />)}</div>;
+        return <div key={w.id} className="card"><h3>{w.name} <span style={{ fontWeight: 400, fontSize: 14 }}>· {missing(w)} required fields still empty</span></h3>
+          {block('★ Required', req)}{block('Optional', opt)}
+          {pop && <AddBack w={w} shown={shown} add={add} onClose={() => setPop(false)} />}</div>;
+      })}
     </>}
     {mode === 'type' && <>
       <div className="row" style={{ marginBottom: 10 }}>{WORLD_FIELDS.map((g, i) => <button key={g.g} className={'chip' + (grp === i ? ' on' : '')} onClick={() => setGrp(i)}>{g.g}</button>)}</div>
-      {group.items.map(([k, l, t]) => <div key={k} className="card"><h3>{l}{t === 'pdf' && ' (PDF)'}</h3>
+      {group.items.filter(([k]) => ws.some((w) => vis(k, w))).sort((a, b) => (FIELD_REQ.has(b[0]) ? 1 : 0) - (FIELD_REQ.has(a[0]) ? 1 : 0)).map(([k, l, t]) => <div key={k} className="card"><h3>{star(l, k)}{t === 'pdf' && ' (PDF)'}</h3>
         <div style={{ display: 'grid', gridTemplateColumns: t === 'image' || t === 'pdf' || t === 'color' ? 'repeat(auto-fill,minmax(180px,1fr))' : 'repeat(auto-fill,minmax(300px,1fr))', gap: 10 }}>
-          {ws.map((w) => <div key={w.id}><div style={{ fontWeight: 700, fontSize: 13 }}>{w.name}</div><Cell entity="world" id={w.id} k={k} label={t === 'image' || t === 'pdf' ? '' : ''} type={t} value={w[k]} folder={`worlds/${w.id}`} /></div>)}
+          {ws.filter((w) => vis(k, w)).map((w) => <div key={w.id}><div style={{ fontWeight: 700, fontSize: 13 }}>{w.name}</div><Cell entity="world" id={w.id} k={k} label="" type={t} value={w[k]} folder={`worlds/${w.id}`} /></div>)}
         </div></div>)}
     </>}
-    {mode === 'cover' && <div className="card"><h3>What is still missing</h3><table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}><thead><tr><th style={{ textAlign: 'left' }}>Field</th>{ws.map((w) => <th key={w.id} title={w.name} style={{ fontSize: 11, fontWeight: 600 }}><span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: 7, background: w.colorMain }} /><br />{w.name.split(' ')[0]}</th>)}</tr></thead>
-      <tbody>{WORLD_FIELDS.flatMap((g) => g.items).filter(([k, , t]) => t !== 'color' && t !== 'num').map(([k, l, t]) => <tr key={k} style={{ borderTop: '1px solid #2A1F1A22' }}><td style={{ padding: '3px 0' }}>{l}{t === 'pdf' ? ' (PDF)' : ''}</td>{ws.map((w) => <td key={w.id} style={{ textAlign: 'center' }}>{na(w[k]) ? <span style={{ opacity: .4 }}>—</span> : w[k] ? <span style={{ color: '#4C8A1F' }}>✓</span> : <span style={{ color: '#B3202A' }}>●</span>}</td>)}</tr>)}</tbody></table></div>}
+    {mode === 'cover' && <div className="card"><h3>What is still missing (required fields)</h3><table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}><thead><tr><th style={{ textAlign: 'left' }}>Field</th>{ws.map((w) => <th key={w.id} title={w.name} style={{ fontSize: 11, fontWeight: 600 }}><span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: 7, background: w.colorMain }} /><br />{w.name.split(' ')[0]}</th>)}</tr></thead>
+      <tbody>{ALL_FIELDS.filter(([k, , t]) => FIELD_REQ.has(k) && t !== 'color' && t !== 'num').map(([k, l, t]) => <tr key={k} style={{ borderTop: '1px solid #2A1F1A22' }}><td style={{ padding: '3px 0' }}>★ {l}{t === 'pdf' ? ' (PDF)' : ''}</td>{ws.map((w) => <td key={w.id} style={{ textAlign: 'center' }}>{na(w[k]) ? <span style={{ opacity: .4 }}>—</span> : w[k] ? <span style={{ color: '#4C8A1F' }}>✓</span> : <span style={{ color: '#B3202A' }}>●</span>}</td>)}</tr>)}</tbody></table></div>}
+    {pop && mode !== 'world' && <AddBack w={ws[0]} shown={shown} add={add} onClose={() => setPop(false)} />}
   </>);
 }
 
