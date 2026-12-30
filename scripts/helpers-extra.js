@@ -130,7 +130,6 @@ const INVD = [
     { im: 'cafe-0c', g: [530, 21, F_.brush, '#B3202A', 'transform:rotate(-2deg);'], t: [50, 126, 80, 0.46, F_.brush, '#B3202A', 'transform:rotate(-2deg);', 1.0], i: [28, 20, F_.serif, '#5A3A2A', ''], w: [496, 16, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [580, 14, F_.sans, '#5A3A2A', UP], h: [604, 20, F_.serif, '#5A3A2A', ''] },
     { im: 'cafe-2c', i: [222, 13, F_.sans, '#B3202A', 'font-weight:600;' + UP], t: [248, 138, 56, 0.5, F_.serif, '#5A3A2A', '', 1.02, 290], g: [398, 27, "'Dancing Script','Frank Ruhl Libre',cursive", '#B3202A', ''], w: [458, 14, F_.sans, '#5A3A2A', 'font-weight:600;' + UP], p: [482, 13, F_.sans, '#5A3A2A', UP], h: [520, 17, F_.serif, '#5A3A2A', 'left:84px;right:84px;'] },
     { im: 'cafe-3k', i: [58, 13, F_.sans, '#A3202C', 'font-weight:700;' + UP], t: [74, 230, 96, 0.5, "'Mansalva','Frank Ruhl Libre',cursive", '#A3202C', 'transform:rotate(-2deg);letter-spacing:.02em;', 0.98, 380], w: [522, 16, F_.sans, '#A3202C', 'font-weight:700;' + UP], p: [548, 15, F_.sans, '#A3202C', 'font-weight:600;' + UP], h: [576, 14, F_.sans, '#A3202C', ''], g: [598, 15, F_.sans, '#A3202C', ''] },
-    { im: 'cafe-4g', i: [199, 13, F_.sans, '#9A1F26', 'font-weight:700;' + UP], t: [213, 48, 42, 0.5, F_.brush, '#9A1F26', '', 1.0, 360], w: [294, 17, F_.sans, '#9A1F26', 'font-weight:600;'], p: [368, 17, F_.sans, '#9A1F26', 'font-weight:600;'], h: [450, 16, F_.sans, '#9A1F26', 'white-space:pre-line;'], g: [528, 24, F_.brush, '#9A1F26', ''] },
     poster('#6E3A22', '#FBF3E4', '#E9B97C'),
   ],
   [
