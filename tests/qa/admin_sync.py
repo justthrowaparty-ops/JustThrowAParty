@@ -60,6 +60,13 @@ with sync_playwright() as p:
         for k in range(3): seen.append(site.evaluate("(document.querySelector('.dcfade').outerHTML.match(/table-greek-meal\\.jpeg\\?i=(\\d)/)||[])[1]")); site.locator('[aria-label*="ext"][role=button],[onclick]').count(); site.evaluate("[...document.querySelectorAll('[role=button]')].filter(e=>/next/i.test(e.getAttribute('aria-label')||''))[0]?.click()"); site.wait_for_timeout(60)
         ok(seen == ['1', '2', '3'], f'{w} three invitations {seen}')
         go(site, 'HomeStep6'); ok('table-greek-meal.jpeg?i=1' in site.locator('#invCard').get_attribute('style'), f'{w} plan invitation')
+        # the world's sentence is on every invitation: our designs, the plain one and uploads
+        put(w, 'invLine', f'World line {i}')
+        shown = lambda: site.evaluate("(()=>{const e=document.querySelector('#invCard').lastElementChild;const r=e.getBoundingClientRect(),b=document.querySelector('#invCard').getBoundingClientRect();return [e.innerText.trim(),r.height>0&&r.top>=b.top&&r.bottom<=b.bottom+1]})()")
+        for src in (f'design:{w}-plain' if w != 'italian' else 'design:italian-2', '/media/table-greek-meal.jpeg?i=1'):
+            link(w, 'inv1', '', src)
+            plan(i); go(site, 'HomeStep6'); ok(shown() == [f'World line {i}', True], f'{w} sentence on {src}: {shown()}')
+            if src.startswith('design:'): adm.locator('[data-part=invitation]').get_by_text('Remove', exact=True).first.click(); adm.wait_for_timeout(60)
         # the finished plan: menu, table, playlist, extra categories
         link(w, 'menuBg', '', '/media/table-greek-snacks.jpeg?m'); link(w, 'tableMealImg', '', PNG + 'meal'); link(w, 'tableSnackImg', '', PNG + 'snack'); put(w, 'spotify', 'https://open.spotify.com/playlist/abc' + str(i) + '?si=1')
         first = adm.evaluate(f"window.__jtapC.tableItems({i},1)[0].id"); put(first, 'name', f'Cloth {i}', 'titem'); put(w, 'movie', f'Film A{i}\nFilm B{i}'); link(w, 'movieImg', '', PNG + 'film'); put(w, 'movieLink', 'https://example.com/m'); put(w, 'party', f'Bash {i}'); put(w, 'cheer', f'yay {i}')

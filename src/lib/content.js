@@ -167,7 +167,7 @@ function publish() {
   const V = (i) => memo[i] || (memo[i] = view(ws[i] || ws[0], ws[i] ? i : 0));
   window.__jtapC = {
     version, view: V, names: ws.map((w) => w.party || w.name), namesHe: ws.map((w) => w.partyHe || w.party || w.name),
-    tags: ws.map((w) => w.invLine || ''), tagsHe: ws.map((w) => w.invLineHe || w.invLine || ''), menuTitles: ws.map((w) => w.menuTitle || ''),
+    tags: ws.map((w) => w.invLine || ''), tagsHe: ws.map((w) => (w.invLine ? w.invLineHe || w.invLine : '')), menuTitles: ws.map((w) => w.menuTitle || ''),
     // everything a landing or inspiration page shows for world i
     page: (i) => { const n = (i + 1) % ws.length; return { W: V(i), N: V(n), vibes: ws.map((_, k) => Object.assign({}, V(k), k === i ? { px: 68, sh: 5, cur: true } : { px: 60, sh: 3, cur: false })) }; },
     theme: (i) => { const w = ws[i] || ws[0]; const v = V(i); return { name: w.name, img: v.img, cap: v.cap, acc: v.acc, rgb: v.rgb, pat: w.pat, cheer: w.cheer || '', table: w.menuTitle || '', lead: '' }; },

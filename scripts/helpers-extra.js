@@ -99,11 +99,11 @@ function menuCard(P, menu) {
 }
 // Invitations: our own designs (public/media/inv-bg), with live text on top. Which three a world shows, and in what order, is set in the admin.
 // Numbers are card pixels (440 x 660). t = title: [top, height, biggest size, letter width], the rest: [top, size].
-const poster = (bg, c, a) => ({ bg, t: [118, 300, 112, 0.57, F_.ital, c, 'letter-spacing:-.02em;', 1.0], i: [58, 18, F_.ital, c, UP], w: [452, 22, F_.ital, a, ''], p: [484, 22, F_.ital, a, ''], h: [580, 18, F_.ital, c, UP] });
+const poster = (bg, c, a) => ({ bg, t: [118, 300, 112, 0.57, F_.ital, c, 'letter-spacing:-.02em;', 1.0], i: [58, 18, F_.ital, c, UP], w: [452, 22, F_.ital, a, ''], p: [484, 22, F_.ital, a, ''], g: [532, 20, F_.ital, a, 'font-style:italic;'], h: [580, 18, F_.ital, c, UP] });
 const DESIGNS = {
   'italian-0': { im: 'italian-0', g: [558, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'], t: [420, 60, 40, 0.68, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);', 1.1], i: [388, 21, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], w: [206, 25, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], p: [482, 22, F_.mark, '#FFFFFF', 'transform:rotate(-3deg);'], h: [602, 20, F_.mark, '#FFFFFF', 'transform:rotate(-2deg);'] },
   'italian-1': { im: 'italian-1', g: [530, 18, F_.mark, '#F0C541', 'transform:rotate(-2deg);'], t: [58, 122, 78, 0.45, F_.anton, '#F0C541', 'text-transform:uppercase;', 1.12], i: [32, 18, F_.mark, '#FBF3E4', 'transform:rotate(-2deg);'], w: [498, 16, F_.sans, '#FBF3E4', 'font-weight:600;' + UP], p: [578, 14, F_.sans, '#FBF3E4', UP], h: [604, 14, F_.sans, '#FBF3E4', UP] },
-  'italian-2': { im: 'italian-2', t: [62, 84, 74, 0.45, F_.ital, '#161210', '', 1.05], i: [38, 19, F_.ital, '#161210', ''], w: [574, 17, F_.ital, '#161210', 'font-weight:600;' + UP], p: [632, 16, F_.ital, '#161210', 'letter-spacing:.04em;'], h: [602, 20, F_.ital, '#161210', UP] },
+  'italian-2': { im: 'italian-2', g: [124, 19, F_.ital, '#161210', 'font-style:italic;'], t: [42, 80, 74, 0.45, F_.ital, '#161210', '', 1.05], i: [20, 19, F_.ital, '#161210', ''], w: [574, 17, F_.ital, '#161210', 'font-weight:600;' + UP], p: [632, 16, F_.ital, '#161210', 'letter-spacing:.04em;'], h: [602, 20, F_.ital, '#161210', UP] },
   'greek-0': { im: 'greek-0', g: [532, 18, F_.brush, '#FFFFFF', ''], t: [408, 62, 48, 0.46, F_.brush, '#FFFFFF', '', 1.1], i: [380, 24, F_.brush, '#F6B3D6', ''], w: [482, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [510, 14, F_.sans, '#FFFFFF', UP], h: [562, 21, F_.brush, '#F6B3D6', ''] },
   'greek-1': { im: 'greek-1', g: [486, 18, F_.hand, '#FFD3E8', 'transform:rotate(-1deg);'], t: [358, 84, 66, 0.52, F_.serif, '#FBF3E4', '', 1.05], i: [328, 19, F_.hand, '#FFFFFF', 'transform:rotate(-2deg);'], w: [452, 16, F_.sans, '#FFFFFF', 'font-weight:600;' + UP], p: [544, 14, F_.sans, '#FFFFFF', UP], h: [572, 14, F_.sans, '#FFFFFF', UP] },
   'greek-plain': poster('#2F5DA8', '#FBF3E4', '#F6B3D6'),
@@ -133,10 +133,11 @@ const DESIGNS = {
 // the picture in the admin (with sample words) -> the same design with live words
 const DESIGN_OF = { 'inv-italian-dolcevita.png': 'italian-0', 'inv-italian-2.jpeg': 'italian-1', 'inv-italian-1.jpeg': 'italian-2', 'inv-greek-1.jpeg': 'greek-0', 'inv-greek-2.jpeg': 'greek-1', 'inv-greek-3.jpeg': 'greek-2', 'inv-disco-1.jpeg': 'disco-0', 'inv-disco-2.jpeg': 'disco-2', '2f3afea90d0bc4382df17cd7991048d8.jpg': 'disco-3', 'inv-cafe-5.jpeg': 'cafe-0c', 'inv-cafe-6.jpeg': 'cafe-2c', '1798619780330.png': 'cafe-3k', '1798620509248.png': 'cafe-4i', 'inv-garden-1.jpeg': 'garden-0', 'inv-garden-3.jpeg': 'garden-2n', 'inv-garden-2.jpeg': 'garden-1', 'inv-wine-1.jpeg': 'wine-0', 'inv-wine-1t.jpeg': 'wine-0', 'inv-wine-2.jpeg': 'wine-1', 'inv-wine-3.jpeg': 'wine-1', 'inv-coquette-1.jpeg': 'coquette-0', 'inv-coquette-2.jpeg': 'coquette-1', 'inv-coquette-3.jpeg': 'coquette-1' };
 const HIDE_ = [0, 1, F_.sans, '#000', 'display:none;'];
-// a picture uploaded in the admin: as it is, or with our words on the top, middle or bottom of it
+// Every design has g, the world's sentence: it is on all the invitations of the world (admin: Invitation). Empty in the admin = not there.
+// a picture uploaded in the admin: as it is with the sentence on a small label, or with our words on the top, middle or bottom of it
 function uploaded(v) {
   const y = { top: 40, middle: 210, bottom: 390 }[v.mode]; const c = v.color;
-  if (y == null) return { src: v.src, plain: 1, t: [0, 1, 20, 0.5, F_.sans, '#000', 'display:none;', 1], i: HIDE_, w: HIDE_, p: HIDE_, h: HIDE_ };
+  if (y == null) return { src: v.src, plain: 1, t: [0, 1, 20, 0.5, F_.sans, '#000', 'display:none;', 1], i: HIDE_, w: HIDE_, p: HIDE_, h: HIDE_, g: [618, 17, F_.serif, '#2A1F1A', 'left:50%;right:auto;width:max-content;max-width:380px;box-sizing:border-box;padding:4px 14px;background:#FBF3E4;border-radius:10px;transform:translateX(-50%);'] };
   return { src: v.src, i: [y, 18, F_.serif, c, ''], t: [y + 28, 96, 58, 0.52, F_.serif, c, '', 1.02], w: [y + 134, 16, F_.sans, c, 'font-weight:600;' + UP], p: [y + 158, 14, F_.sans, c, UP], h: [y + 182, 14, F_.sans, c, UP], g: [y + 206, 17, F_.serif, c, ''] };
 }
 const invList = (P) => JC.invites(P.world || 0).map((v) => { const f = v.src.split('?')[0].split('/').pop(); const k = v.src.startsWith('design:') ? v.src.slice(7) : DESIGN_OF[f]; return DESIGNS[k] && !v.mode ? DESIGNS[k] : uploaded(v); });
@@ -158,7 +159,7 @@ function inviteCard(P, n) {
   return {
     box: 'position:relative;width:440px;height:660px;box-sizing:border-box;overflow:hidden;background:' + (d.light || '') + (d.im ? 'url(/media/inv-bg/' + d.im + '.jpeg) center/cover' : d.src ? '#FBF3E4 url("' + d.src + '") center/' + (d.plain ? 'contain' : 'cover') + ' no-repeat' : d.bg),
     rows: d.r ? 'color:' + d.r : '', wear: d.r ? (P.dress || '').trim() : '',
-    intro: line(...d.i), when: line(...d.w), place: line(...d.p), host: line(...d.h), tag: d.g ? line(...d.g) : 'display:none', tagText: TAGS[P.world || 0],
+    intro: line(...d.i), when: line(...d.w), place: line(...d.p), host: line(...d.h), tag: d.g && invText(P, 3).trim() ? line(...d.g) : 'display:none', tagText: TAGS[P.world || 0],
     title: 'position:absolute;outline:none;left:' + L + 'px;width:' + (al === 'left' ? W : W + 16) + 'px;top:' + Math.round(y + pad) + 'px;text-align:' + (al || 'center') + ';font-family:' + f + ';font-weight:400;font-size:' + s + 'px;line-height:' + lh + ';color:' + c + ';' + x,
   };
 }

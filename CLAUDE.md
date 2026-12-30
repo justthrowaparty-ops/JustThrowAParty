@@ -30,7 +30,7 @@
 - Categories on the finished plan are rows (`cats`); a world's content for one is in the fields `<id>`, `<id>Img`, `<id>Pdf`, `<id>Link`. Pinterest sections (`sections`) are shared by all the worlds.
 - `fullMeal` off = snacks only, also for saved plans. Table lists are `titems`. The text under the tags is written from the tags (`tagSentence`). Songs come from the Spotify embed, never from a list of ours.
 - Bunting is coloured in the browser from `flag1..3` (`src/lib/bunting.js`).
-- Invitations: the admin's three pictures, in order. A picture listed in `DESIGN_OF` (`scripts/helpers-extra.js`) gets live words; any other upload shows as it is, or with words where the admin says.
+- Invitations: the admin's three pictures, in order. A picture listed in `DESIGN_OF` (`scripts/helpers-extra.js`) gets live words; any other upload shows as it is, or with words where the admin says. Every design must have `g`, the world's sentence (`invLine`): it is on all the invitations.
 - An open page follows the admin (other tab at once; other device on focus or the next page).
 - After any change here run `python3 tests/qa/admin_sync.py`: it edits every field in every world and checks the site.
 
